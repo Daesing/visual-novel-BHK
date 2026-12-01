@@ -4,7 +4,7 @@ label scene_chapter_01:
     # ---------------------------------------------------------
     scene bg hospital with fade
 
-    sys "2002년 9월 13일 가평 모 병원 병실"
+    sys "2002년 9월 13일 춘천 모 병원 병실"
 
     $ renpy.pause(1.0)
 
@@ -258,7 +258,8 @@ label scene_chapter_01:
     # ==============================================================================
     scene bg outside_court with fade
     sys "2주 뒤, 춘천지방법원 소년재판소."
-    sys "작년까지만 해도 엘리트로 살던 내가 이 곳을 오게 될 줄은 꿈에도 몰랐다"
+    sys "작년까지만 해도 엘리트로 살던 내가 이 곳을 오게 될 줄은 상상도 못했다."
+    sys "차가운 법원 건물의 계단을 오르며, 나는 어린 날의 철없는 행동이 불러온\n인생 최대의 수치심과 부끄러움에 몸서리쳤다."
     # play music "audio/court_ambient.ogg" fadein 2.0
 
     scene bg courtroom with fade
@@ -297,11 +298,11 @@ label scene_chapter_01:
     play music "audio/bisang.ogg" fadein 2.0
     $ renpy.pause(1.2)
 
-    sys "스피커에서 흘러나온 노래는 임재범의 '비상(飛翔)'이었다."
+    sys "스피커에서 흘러나온 노래는 임재범의 '비상'이었다."
 
     sys "『누구나 한 번쯤은 자기만의 세계로 빠져들게 되는 순간이 있지……』"
     sys "『하지만 그 속에서 빠져나오지 못하면……』"
-
+R
     sys "거친 보컬의 노랫말이 가슴팍을 묵직하게 후벼 팠다.\n정말이지 나만의 오만과 쾌락의 세계에 빠져 길을 잃었던 내 꼴 그대로였다."
 
     stop music fadeout 1.0

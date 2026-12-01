@@ -4,7 +4,6 @@
 
 label start:
     # 0. 초기 환경 세팅
-    stop music fadeout 1.0
     scene black with fade
 
     # 1. 오프닝

@@ -21,6 +21,13 @@ init python:
     # 모든 캐릭터(NVL 포함)에 타건음 콜백을 자동 적용
     config.all_character_callbacks.append(play_typing_sound)
 
+    # 메인메뉴에서 본편([시작하기] / [챕터 선택]) 진입 시 메인메뉴 BGM 자동 페이드아웃
+    def stop_main_menu_bgm():
+        if config.main_menu_music and renpy.music.get_playing(channel="music") == config.main_menu_music:
+            renpy.music.stop(channel="music", fadeout=1.0)
+
+    config.start_callbacks.append(stop_main_menu_bgm)
+
 # 시스템 및 독백
 define sys = Character(None, italic=True)
 define nvl_sys = Character(None, kind=nvl)
