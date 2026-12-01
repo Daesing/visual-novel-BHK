@@ -73,7 +73,7 @@ style vslider:
 
 style frame:
     padding gui.frame_borders.padding
-    background Frame("gui/frame.png", gui.frame_borders, tile=gui.frame_tile)
+    background Solid("#141722f5")
 
 
 
@@ -134,7 +134,7 @@ style window:
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Solid("#0e1118d9")
+    background Image("gui/textbox.png", xalign=0.5, yalign=0.5)
 
 style namebox:
     xpos gui.name_xpos
@@ -143,7 +143,7 @@ style namebox:
     ypos gui.name_ypos
     ysize gui.namebox_height
 
-    background Solid("#161b28eb")
+    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile)
     padding gui.namebox_borders.padding
 
 style say_label:
@@ -224,11 +224,15 @@ style choice_vbox:
 
 style choice_button is default:
     properties gui.button_properties("choice_button")
-    idle_background Solid("#141824e6")
-    hover_background Solid("#5c7cfa")
+    idle_background Frame("gui/button/choice_idle_background.png", gui.choice_button_borders, tile=gui.choice_button_tile)
+    hover_background Frame("gui/button/choice_hover_background.png", gui.choice_button_borders, tile=gui.choice_button_tile)
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
+    idle_color "#e9ecef"
+    hover_color "#ffd43b"
+    selected_color "#ffd43b"
+    insensitive_color "#868e96"
 
 
 ## Quick Menu 스크린 ##############################################################
@@ -343,6 +347,10 @@ style navigation_button:
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    idle_color gui.idle_color
+    hover_color gui.hover_color
+    selected_color gui.selected_color
+    insensitive_color gui.insensitive_color
 
 
 ## Main Menu 스크린 ###############################################################
@@ -432,6 +440,8 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     else:
         add gui.game_menu_background
 
+    add Solid("#11131ce6")
+
     frame:
         style "game_menu_outer_frame"
 
@@ -510,8 +520,6 @@ style return_button_text is navigation_button_text
 style game_menu_outer_frame:
     bottom_padding 45
     top_padding 180
-
-    background "gui/overlay/game_menu.png"
 
 style game_menu_navigation_frame:
     xsize 420
@@ -713,6 +721,7 @@ style page_label:
 style page_label_text:
     textalign 0.5
     layout "subtitle"
+    color "#f1f3f5"
     hover_color gui.hover_color
 
 style page_button:
@@ -720,12 +729,22 @@ style page_button:
 
 style page_button_text:
     properties gui.text_properties("page_button")
+    idle_color gui.idle_color
+    hover_color gui.hover_color
+    selected_color gui.selected_color
+    insensitive_color gui.insensitive_color
 
 style slot_button:
     properties gui.button_properties("slot_button")
+    idle_background Frame("gui/button/slot_idle_background.png", gui.slot_button_borders, tile=gui.button_tile)
+    hover_background Frame("gui/button/slot_hover_background.png", gui.slot_button_borders, tile=gui.button_tile)
 
 style slot_button_text:
     properties gui.text_properties("slot_button")
+    idle_color gui.idle_color
+    hover_color gui.hover_color
+    selected_color gui.selected_color
+    insensitive_color gui.insensitive_color
 
 
 ## Preferences 스크린 #############################################################
@@ -860,6 +879,10 @@ style radio_button:
 
 style radio_button_text:
     properties gui.text_properties("radio_button")
+    idle_color gui.idle_color
+    hover_color gui.hover_color
+    selected_color gui.selected_color
+    insensitive_color gui.insensitive_color
 
 style check_vbox:
     spacing gui.pref_button_spacing
@@ -870,6 +893,10 @@ style check_button:
 
 style check_button_text:
     properties gui.text_properties("check_button")
+    idle_color gui.idle_color
+    hover_color gui.hover_color
+    selected_color gui.selected_color
+    insensitive_color gui.insensitive_color
 
 style slider_slider:
     xsize 525
@@ -967,6 +994,7 @@ style history_text:
     min_width gui.history_text_width
     textalign gui.history_text_xalign
     layout ("subtitle" if gui.history_text_xalign else "tex")
+    color "#f1f3f5"
 
 style history_label:
     xfill True
@@ -1124,6 +1152,10 @@ style help_button:
 
 style help_button_text:
     properties gui.text_properties("help_button")
+    idle_color gui.idle_color
+    hover_color gui.hover_color
+    selected_color gui.selected_color
+    insensitive_color gui.insensitive_color
 
 style help_label:
     xsize 375
@@ -1133,6 +1165,9 @@ style help_label_text:
     size gui.text_size
     xalign 1.0
     textalign 1.0
+
+style help_text:
+    color "#f1f3f5"
 
 
 
@@ -1156,7 +1191,7 @@ screen confirm(message, yes_action, no_action):
 
     style_prefix "confirm"
 
-    add "gui/overlay/confirm.png"
+    add Solid("#000000b3")
 
     frame:
 
@@ -1187,7 +1222,7 @@ style confirm_button is gui_medium_button
 style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
+    background Solid("#141722f5")
     padding gui.confirm_frame_borders.padding
     xalign .5
     yalign .5
@@ -1195,12 +1230,17 @@ style confirm_frame:
 style confirm_prompt_text:
     textalign 0.5
     layout "subtitle"
+    color "#f1f3f5"
 
 style confirm_button:
     properties gui.button_properties("confirm_button")
 
 style confirm_button_text:
     properties gui.text_properties("confirm_button")
+    idle_color gui.idle_color
+    hover_color gui.hover_color
+    selected_color gui.selected_color
+    insensitive_color gui.insensitive_color
 
 
 ## Skip indicator 스크린 ##########################################################
@@ -1246,15 +1286,17 @@ style skip_triangle is skip_text
 
 style skip_frame:
     ypos gui.skip_ypos
-    background Frame("gui/skip.png", gui.skip_frame_borders, tile=gui.frame_tile)
+    background Solid("#141722e6")
     padding gui.skip_frame_borders.padding
 
 style skip_text:
     size gui.notify_text_size
+    color "#f1f3f5"
 
 style skip_triangle:
     ## BLACK RIGHT-POINTING SMALL TRIANGLE 글리프가 있는 글꼴을 사용해야 합니다.
     font "DejaVuSans.ttf"
+    color "#ffd43b"
 
 
 ## Notify 스크린 ##################################################################
@@ -1289,11 +1331,12 @@ style notify_text is gui_text
 style notify_frame:
     ypos gui.notify_ypos
 
-    background Frame("gui/notify.png", gui.notify_frame_borders, tile=gui.frame_tile)
+    background Solid("#141722e6")
     padding gui.notify_frame_borders.padding
 
 style notify_text:
     properties gui.text_properties("notify")
+    color "#f1f3f5"
 
 
 ## NVL 스크린 #####################################################################
@@ -1370,7 +1413,7 @@ style nvl_window:
     xfill True
     yfill True
 
-    background "gui/nvl.png"
+    background Solid("#0d0f17e6")
     padding gui.nvl_borders.padding
 
 style nvl_entry:
@@ -1411,6 +1454,10 @@ style nvl_button:
 
 style nvl_button_text:
     properties gui.text_properties("nvl_button")
+    idle_color gui.idle_color
+    hover_color gui.hover_color
+    selected_color gui.selected_color
+    insensitive_color gui.insensitive_color
 
 
 ## Bubble screen ###############################################################
@@ -1548,7 +1595,7 @@ style check_button:
 
 style nvl_window:
     variant "small"
-    background "gui/phone/nvl.png"
+    background Solid("#0d0f17e6")
 
 style main_menu_frame:
     variant "small"
@@ -1556,7 +1603,7 @@ style main_menu_frame:
 
 style game_menu_outer_frame:
     variant "small"
-    background "gui/phone/overlay/game_menu.png"
+    background None
 
 style game_menu_navigation_frame:
     variant "small"
@@ -1622,13 +1669,13 @@ screen chapter_select():
     tag menu
 
     # 배경 어둡게 덮기 (또는 메인 배경 이미지 지정 가능)
-    add "#0d0d0d"
+    add Solid("#141722")
 
     vbox:
         align (0.5, 0.5)
         spacing 25
 
-        text "CHAPTER SELECT" size 52 color "#ffffff" xalign 0.5 bold True
+        text "CHAPTER SELECT" size 52 color "#f59f00" xalign 0.5 bold True
 
         null height 20
 
@@ -1636,29 +1683,29 @@ screen chapter_select():
         textbutton "CHAPTER 01 : 철없던 시절과 소년재판소":
             xalign 0.5
             text_size 32
-            text_idle_color "#cccccc"
-            text_hover_color "#e74c3c"
+            text_idle_color "#e9ecef"
+            text_hover_color "#ffd43b"
             action Start("scene_chapter_01")
 
         textbutton "CHAPTER 02 : 성수고 입학과 지독한 첫사랑":
             xalign 0.5
             text_size 32
-            text_idle_color "#cccccc"
-            text_hover_color "#e74c3c"
+            text_idle_color "#e9ecef"
+            text_hover_color "#ffd43b"
             action Start("scene_chapter_02")
 
         textbutton "CHAPTER 03 : 전설의 성수고 전교회장 자퇴빵":
             xalign 0.5
             text_size 32
-            text_idle_color "#cccccc"
-            text_hover_color "#e74c3c"
+            text_idle_color "#e9ecef"
+            text_hover_color "#ffd43b"
             action Start("scene_chapter_03")
 
         textbutton "CHAPTER FINAL : 전교회장 당선 및 엔딩":
             xalign 0.5
             text_size 32
-            text_idle_color "#cccccc"
-            text_hover_color "#e74c3c"
+            text_idle_color "#e9ecef"
+            text_hover_color "#ffd43b"
             action Start("scene_final")
 
         # 엔딩 클리어(persistent.clear) 시 히든 챕터 해금
@@ -1666,8 +1713,8 @@ screen chapter_select():
             textbutton "CHAPTER HIDDEN : 잊을 수 없는 그 날의 기억":
                 xalign 0.5
                 text_size 32
-                text_idle_color "#cccccc"
-                text_hover_color "#e74c3c"
+                text_idle_color "#e9ecef"
+                text_hover_color "#ffd43b"
                 action Start("scene_hidden_chapter")
 
         null height 30
@@ -1675,6 +1722,6 @@ screen chapter_select():
         textbutton "뒤로 가기":
             xalign 0.5
             text_size 26
-            text_idle_color "#888888"
-            text_hover_color "#ffffff"
+            text_idle_color "#e9ecef"
+            text_hover_color "#ffd43b"
             action Return()

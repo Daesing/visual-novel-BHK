@@ -25,11 +25,11 @@ define config.check_conflicting_properties = True
 ## 인터페이스에서 글자의 색상입니다.
 
 ## 강조 색상은 레이블(label)과 강조된 글자로 인터페이스 전체에서 사용됩니다.
-define gui.accent_color = '#f59f00'
+define gui.accent_color = '#ffd43b'
 
 ## 텍스트 버튼(text button)이 선택(selected)됐거나 커서를 올리지(hovered) 않았을
 ## 때 사용됩니다.
-define gui.idle_color = '#dee2e6'
+define gui.idle_color = '#e9ecef'
 
 ## 작은(small) 색상은 같은 효과를 내기 위해 더 밝거나 어두워야 하는 작은 글자에
 ## 사용됩니다.
@@ -41,10 +41,10 @@ define gui.hover_color = '#ffd43b'
 ## 텍스트 버튼(text button)에 선택됐지만(selected) 포커스되지(focused) 않았을 때
 ## 사용됩니다. 버튼(button)은 현재 화면이거나 설정값인 경우 선택됨(selected)이
 ## 됩니다.
-define gui.selected_color = '#ffffff'
+define gui.selected_color = '#ffd43b'
 
 ## 텍스트 버튼(text button)이 선택되지(selected) 않았을 때 사용됩니다.
-define gui.insensitive_color = '#747d8c7f'
+define gui.insensitive_color = '#868e96'
 
 ## 채워지지 않은 빈 막대(bar)에 사용됩니다. 이것은 바로 사용되지 않지만, 막대
 ## (bar) 이미지 파일이 재생성됐을 때 사용됩니다.
@@ -52,8 +52,8 @@ define gui.muted_color = '#2b3a67'
 define gui.hover_muted_color = '#3b4f8c'
 
 ## 대사(dialogue)와 선택지(menu choice)의 글자에서 사용됩니다.
-define gui.text_color = '#f1f2f6'
-define gui.interface_text_color = '#f1f2f6'
+define gui.text_color = '#f1f3f5'
+define gui.interface_text_color = '#f1f3f5'
 
 
 ## 글자와 글자 크기 ###################################################################
@@ -99,17 +99,17 @@ define gui.game_menu_background = "gui/game_menu.png"
 ## 이러한 변수들은 한 번에 한 줄의 대사가 어떻게 화면에 표시되는지 제어합니다.
 
 ## 대사를 포함하는 텍스트 박스의 높이입니다.
-define gui.textbox_height = 280
+define gui.textbox_height = 240
 
 ## 화면에 텍스트박스를 세로로 배치합니다. 0.0은 최상단, 0.5는 중앙, 그리고 1.0은
 ## 최하단입니다.
-define gui.textbox_yalign = 1.0
+define gui.textbox_yalign = 0.96
 
 
 ## 말하는 캐릭터의 이름을 텍스트 박스를 기준으로 배치합니다. 이것은 좌측이나 최
 ## 상단으로부터 전체 픽셀값의 숫자가 되거나, 0.5로 중앙이 될 수 있습니다.
-define gui.name_xpos = 360
-define gui.name_ypos = 14
+define gui.name_xpos = 180
+define gui.name_ypos = -28
 
 ## 캐릭터들의 이름을 수평으로 정렬합니다. 이것은 0.0으로 좌측 정렬, 0.5로 중앙,
 ## 그리고 1.0으로 우측 정렬될 수 있습니다.
@@ -122,7 +122,7 @@ define gui.namebox_height = None
 
 ## 캐릭터의 이름이 들어 있는 박스의 테두리를 좌측, 상단, 우측, 하단의 순서로 정
 ## 합니다.
-define gui.namebox_borders = Borders(20, 6, 20, 6)
+define gui.namebox_borders = Borders(24, 8, 24, 8)
 
 ## 만약 참(True)이면, 네임박스의 배경은 바둑판식으로 배열(tiled)될 것이고, 거짓
 ## (False)이면, 네임박스의 배경은 채워질(scaled) 것입니다.
@@ -131,11 +131,11 @@ define gui.namebox_tile = False
 
 ## 텍스트박스에서 대사의 위치입니다. These can be a whole number of pixels
 ## relative to the left or top side of the textbox, or 0.5 to center.
-define gui.dialogue_xpos = 360
-define gui.dialogue_ypos = 88
+define gui.dialogue_xpos = 220
+define gui.dialogue_ypos = 58
 
 ## 픽셀값에서 대사의 최대 너비입니다.
-define gui.dialogue_width = 1200
+define gui.dialogue_width = 1480
 
 ## 대사 글자의 수평 정렬입니다. 이것은 0.0으로 좌측 정렬, 0.5로 중앙, 그리고 1.0
 ## 으로 우측 정렬이 될 수 있습니다.
@@ -188,9 +188,10 @@ define gui.confirm_button_text_xalign = 0.5
 
 define gui.page_button_borders = Borders(15, 6, 15, 6)
 
-define gui.quick_button_borders = Borders(15, 6, 15, 0)
+define gui.quick_button_borders = Borders(15, 4, 15, 6)
 define gui.quick_button_text_size = 21
-define gui.quick_button_text_idle_color = gui.idle_small_color
+define gui.quick_button_text_idle_color = '#adb5bd'
+define gui.quick_button_text_hover_color = '#ffd43b'
 define gui.quick_button_text_selected_color = gui.accent_color
 
 ## 당신은 또한 설정된 이름의 변수를 추가함으로써 당신만의 커스텀을 추가할 수 있
@@ -211,9 +212,9 @@ define gui.choice_button_borders = Borders(60, 14, 60, 14)
 define gui.choice_button_text_font = gui.text_font
 define gui.choice_button_text_size = gui.text_size
 define gui.choice_button_text_xalign = 0.5
-define gui.choice_button_text_idle_color = '#e2e6f0'
-define gui.choice_button_text_hover_color = '#ffffff'
-define gui.choice_button_text_insensitive_color = '#747d8c7f'
+define gui.choice_button_text_idle_color = '#e9ecef'
+define gui.choice_button_text_hover_color = '#ffd43b'
+define gui.choice_button_text_insensitive_color = '#868e96'
 
 
 ## 파일 슬롯 버튼 ####################################################################
@@ -228,9 +229,11 @@ define gui.slot_button_height = 309
 define gui.slot_button_borders = Borders(15, 15, 15, 15)
 define gui.slot_button_text_size = 21
 define gui.slot_button_text_xalign = 0.5
-define gui.slot_button_text_idle_color = gui.idle_small_color
-define gui.slot_button_text_selected_idle_color = gui.selected_color
-define gui.slot_button_text_selected_hover_color = gui.hover_color
+define gui.slot_button_text_idle_color = '#e9ecef'
+define gui.slot_button_text_hover_color = '#ffd43b'
+define gui.slot_button_text_selected_idle_color = '#ffd43b'
+define gui.slot_button_text_selected_hover_color = '#ffd43b'
+define gui.slot_button_text_insensitive_color = '#868e96'
 
 ## 저장 슬롯에 사용되는 썸네일의 너비와 높이입니다.
 define config.thumbnail_width = 384

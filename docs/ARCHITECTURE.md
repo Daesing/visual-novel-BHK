@@ -15,8 +15,8 @@ D:\Daesing\visual-novel-BHK\
     ├── script.rpy                   # 메인 진입점 (label start) 및 챕터 라우터
     ├── definition.rpy               # 캐릭터(17명), 전역 변수(2개), 타건음 콜백, 공용 Transform·전환 효과
     ├── options.rpy                  # 게임 메타데이터, 트랜지션, text_cps, 빌드 설정
-    ├── gui.rpy                      # 다크 웹툰·웜 앰버 톤 GUI 설정 (Pretendard-Medium.otf, #f59f00/#dee2e6/#ffd43b, 1200px 중앙 정렬)
-    ├── screens.rpy                  # Ren'Py 기본 스크린 + 다크 텍스트박스/선택지·메인 메뉴(1920x1080·좌측 35% 그라데이션·좌측 상단 타이틀) + chapter_select 스크린
+    ├── gui.rpy                      # 다크 차콜·앰버 골드 톤 GUI 설정 (Pretendard-Medium.otf, 본문 #f1f3f5, 버튼 #e9ecef, 호버/선택 #ffd43b, 비활성 #868e96, 플로팅 대사창 240px·yalign 0.96)
+    ├── screens.rpy                  # Ren'Py 기본 스크린 + 다크 차콜/앰버 골드 전수 통일(`confirm`, `choice`, `nvl`, `notify`, `skip_indicator`, `file_slots`, `history`, `help`, `chapter_select`, `game_menu`, `main_menu`, 플로팅 대사창)
     ├── fonts\
     │   └── Pretendard-Medium.otf    # 본문/이름/UI 공용 한글 폰트 (활성 적용)
     ├── SourceHanSansLite.ttf        # 기존 기본 폰트 (보존)
@@ -32,7 +32,7 @@ D:\Daesing\visual-novel-BHK\
     │   ├── background\              # 배경 및 컷신성 이미지 (34개: .webp 26 / .jpg 6 / .png 2)
     │   └── character\               # 캐릭터 스탠딩 스프라이트 (10개: chunho 5, seojin 5)
     ├── audio\                       # BGM 6개 + SFX 6개 (총 12개: .ogg 11 / .mp3 1)
-    ├── gui\                         # GUI 이미지 리소스 (`main_menu.png` 1920x1080, `overlay/main_menu.png` 672x1080 좌측 35% 다크 그라데이션)
+    ├── gui\                         # GUI 이미지 리소스 (`main_menu.png` 1920x1080, `overlay/main_menu.png` 672x1080, `textbox.png` 1640x230, `namebox.png` 80x40, 다크 차콜·앰버 골드 `button/choice_*`·`button/slot_*`)
     ├── cache\ / saves\ / tl\ / libs\ # 엔진 런타임·세이브·번역·라이브러리 폴더
 ```
 
@@ -101,21 +101,21 @@ flowchart TD
 | --- | --- | --- | ---: | --- |
 | `sys` | `None` (나레이션) | `italic=True` | 483 | 시스템·지문·독백 공용 |
 | `nvl_sys` | `None` (NVL) | `kind=nvl` | 3 | 2장 스터디카페 포스트잇 독백 전용 |
-| `me` | `병연` | `#4a90e2` | 104 | 주인공 (김병연) |
-| `ch` | `천호` | `#50e3c2` | 16 | 절친 (맹천호), 스탠딩 보유 |
-| `sj` | `차서진` | `#ff6b81` | 34 | 전 여자친구, 스탠딩 보유 |
-| `ok` | `옥현` | `#a4b0be` | 3 | 3장 학생회 회장 경쟁 후보 |
-| `yh` | `용화` | `#eccc68` | 3 | 3장 부회장 경쟁 후보 (절친) |
-| `st` | `승태` | `#ffa502` | 5 | 3장·파이널 핵심 조력자 |
-| `t_park` | `선생님 박` | `#747d8c` | 3 | 3장 국제부·출마 권유 교사 |
-| `jh` | `준호` | `#e74c3c` | 4 | 1장 자전거 절도 주도 친구 |
-| `cop` | `이 순경` | `#34495e` | 11 | 1장 춘천경찰서 담당 경찰 |
-| `judge` | `판사` | `#2c3e50` | 5 | 1장 소년재판정 판사 |
-| `lim_teacher` | `임 선생` | `#27ae60` | 2 | 1장 보호관찰소 강사 |
-| `bad_kid_1` | `교육생 A` | `#7f8c8d` | 4 | 1장 보호관찰소 교육생 |
-| `bad_kid_2` | `교육생 B` | `#95a5a6` | 1 | 1장 보호관찰소 교육생 |
-| `pe_head` | `체육부장` | `#e67e22` | 2 | 2장 학생회 체육부장 선배 |
-| `teacher_council` | `학생회 담당 교사` | `#2980b9` | 5 | 3장 학생회 서류 반려/면접 교사 |
+| `me` | `병연` | 기본 화자색 (`#ffd43b`) | 104 | 주인공 (김병연) |
+| `ch` | `천호` | 기본 화자색 (`#ffd43b`) | 16 | 절친 (맹천호), 스탠딩 보유 |
+| `sj` | `차서진` | 기본 화자색 (`#ffd43b`) | 34 | 전 여자친구, 스탠딩 보유 |
+| `ok` | `옥현` | 기본 화자색 (`#ffd43b`) | 3 | 3장 학생회 회장 경쟁 후보 |
+| `yh` | `용화` | 기본 화자색 (`#ffd43b`) | 3 | 3장 부회장 경쟁 후보 (절친) |
+| `st` | `승태` | 기본 화자색 (`#ffd43b`) | 5 | 3장·파이널 핵심 조력자 |
+| `t_park` | `선생님 박` | 기본 화자색 (`#ffd43b`) | 3 | 3장 국제부·출마 권유 교사 |
+| `jh` | `준호` | 기본 화자색 (`#ffd43b`) | 4 | 1장 자전거 절도 주도 친구 |
+| `cop` | `이 순경` | 기본 화자색 (`#ffd43b`) | 11 | 1장 춘천경찰서 담당 경찰 |
+| `judge` | `판사` | 기본 화자색 (`#ffd43b`) | 5 | 1장 소년재판정 판사 |
+| `lim_teacher` | `임 선생` | 기본 화자색 (`#ffd43b`) | 2 | 1장 보호관찰소 강사 |
+| `bad_kid_1` | `교육생 A` | 기본 화자색 (`#ffd43b`) | 4 | 1장 보호관찰소 교육생 |
+| `bad_kid_2` | `교육생 B` | 기본 화자색 (`#ffd43b`) | 1 | 1장 보호관찰소 교육생 |
+| `pe_head` | `체육부장` | 기본 화자색 (`#ffd43b`) | 2 | 2장 학생회 체육부장 선배 |
+| `teacher_council` | `학생회 담당 교사` | 기본 화자색 (`#ffd43b`) | 5 | 3장 학생회 서류 반려/면접 교사 |
 | *(미정의 문자열)* | `"첫째 누나"` | 기본 스타일 | 15 | `scene_hidden_chapter.rpy`에서 문자열 화자로 직접 사용 |
 
 ### 3.2 전역 오디오 콜백 (`game/definition.rpy`)
@@ -125,7 +125,7 @@ flowchart TD
 
 ### 3.3 NVL 스타일 현황
 
-- 커스텀 NVL 스타일은 별도로 추가하지 않았으며, Ren'Py 기본 `gui.rpy` (360~400행, 462~476행) 및 `screens.rpy` (`screen nvl`, `screen nvl_dialogue`, 1347~1403행) 설정을 그대로 사용합니다.
+- `screens.rpy`의 `nvl_window` 배경(PC 및 `small` 변형)을 밝은 기본 이미지(`gui/nvl.png`)에서 다크 반투명 배경(`Solid("#0d0f17e6")`)으로 교체했으며, `nvl_button_text` 대비 색상(`#e9ecef` / `#ffd43b` / `#868e96`)을 명시했습니다.
 - 실제 사용처는 `chapters/scene_chapter_02.rpy:677-687` (`nvl_sys` 3줄 + `nvl clear`) 한 곳뿐입니다.
 
 ### 3.4 변수 목록 (`default` / `persistent` / 주요 `define`)
@@ -141,8 +141,9 @@ flowchart TD
 | `define` | `config.save_directory` | `options.rpy:142` | `"BHK_lifestory-1794362783"` | 세이브 경로 |
 | `define` | `gui.*_font` | `gui.rpy:62,65,68` | `"fonts/Pretendard-Medium.otf"` | 본문·이름·인터페이스 공용 폰트 |
 | `define` | `gui.text_size` / `gui.text_line_spacing` | `gui.rpy:71,72` | `34` / `8` | 대사 글자 크기 및 줄 간격 (`screens.rpy` `say_dialogue`에 바인딩) |
-| `define` | `gui.text_color` / `gui.accent_color` | `gui.rpy:55,28` | `'#f1f2f6'` / `'#f59f00'` | 다크·웜 앰버 톤 기본 텍스트·골드 강조 색상 (`idle '#dee2e6'`, `hover '#ffd43b'`) |
-| `define` | `gui.dialogue_*` / `gui.name_*` / `gui.choice_button_width` | `gui.rpy:110~138,207` | `xpos 360` / `width 1200` | 1920px 화면 중앙 정렬 기준 대사·이름표·선택지 너비/여백 |
+| `define` | `gui.text_color` / `gui.accent_color` | `gui.rpy:55,28` | `'#f1f3f5'` / `'#ffd43b'` | 다크 차콜·앰버 골드 톤 기본 텍스트·화자/강조 색상 (`idle '#e9ecef'`, `hover/selected '#ffd43b'`, `insensitive '#868e96'`) |
+| `define` | `gui.textbox_*` / `gui.name_*` / `gui.dialogue_*` | `gui.rpy:102~138` | `height 240`, `yalign 0.96`, `name (180,-28)`, `dialogue (220,58,w1480)` | 1640×230 플로팅 카드 대사창·경계선 위 이름표·중앙 균형 대사 정렬 |
+| `define` | `gui.quick_button_text_*` | `gui.rpy:191~195` | `idle '#adb5bd'` / `hover '#ffd43b'` | 대사창 하단 여백에 배치되는 퀵 메뉴 가시성·색상 설정 |
 | `transform` | `bounce` / `shiver` | `definition.rpy:55,59` | `yoffset -18` / `xoffset ±8` | 캐릭터 등장·감정 격화 모션 (6곳 시범 적용) |
 | `define` | `flash` / `red_flash` | `definition.rpy:67,68` | `Fade(..., "#ffffff" / "#c0392b")` | 클라이맥스 섬광 전환 효과 (2장 택시·폰·포스트잇 구간 적용) |
 
@@ -204,6 +205,12 @@ flowchart TD
 - [x] **중복 코드 정리:** `options.rpy`의 `default preferences.text_cps` 중복 제거(35만 유지), `scene_chapter_02.rpy` 연속 중복 `stop music` 및 선행 줌인 없는 `camera:` 리셋 제거
 - [x] **잔재 주석 정리:** 튜토리얼성 `menu:` 주석, `.png` 안내 주석, 프롬프트 병합 잔재 주석 정리
 - [x] **타이틀 화면 1920x1080·웜 다크 톤 정비:** `gui/main_menu.png` 1920x1080 리사이징, `gui/overlay/main_menu.png` 좌측 35%(672x1080) 다크 그라데이션 교체, `gui.rpy` 앰버/골드·오프화이트 색상 통일(`#f59f00`, `#dee2e6`, `#ffd43b`), `screens.rpy` `main_menu` 배경 `size (1920, 1080)` 정렬 및 타이틀/버전 좌측 상단 배치
+- [x] **다크 게임 메뉴 오버레이 및 가시성 강화:** `screens.rpy` `game_menu`에서 밝은 `gui/overlay/game_menu.png` 제거 후 다크 반투명 배경(`Solid("#11131ce6")`) 적용, `navigation_button_text`/`radio_button_text`/`check_button_text` 대비 색상 명시, `gui.rpy` 텍스트 색상 정비(`accent '#f59f00'`, `idle '#e9ecef'`, `hover/selected '#ffd43b'`, `insensitive '#868e96'`)
+- [x] **플로팅 카드형 대사창·이름표·퀵 메뉴 리뉴얼:** `gui/textbox.png`(1640×230, `#11131cd9` + 얇은 테두리) 및 `gui/namebox.png`(80×40) 생성·적용, `gui.rpy` 대사창(`height 240`, `yalign 0.96`)·이름표(`xpos 180`, `ypos -28`)·대사(`xpos 220`, `ypos 58`, `width 1480`)·퀵 메뉴(`idle '#adb5bd'`, `hover '#ffd43b'`) 정비, `definition.rpy` 개별 화자 색상 제거로 `gui.accent_color` (`#ffd43b`) 통일
+- [x] **전수 UI 다크 차콜(`#141722`)·앰버 골드(`#f59f00`/`#ffd43b`) 통일:**
+  - `confirm` (`Solid("#000000b3")` 가림막 + `Solid("#141722f5")` 프레임), `frame` (`Solid("#141722f5")`), `nvl` (`Solid("#0d0f17e6")`, 모바일 포함), `notify` / `skip_indicator` (`Solid("#141722e6")`)의 흰색 기본 배경 제거
+  - `choice`·`file_slots` 버튼 리소스 4종(`gui/button/choice_*`, `slot_*`)을 다크 차콜(`#141722e6`) 및 호버 앰버 골드 테두리(`#ffd43b`) 이미지로 교체 및 스타일 바인딩
+  - `history`, `help`, `file_slots`, `chapter_select` 포함 전체 UI 텍스트 대비 일괄 정비(본문 `#f1f3f5`, 일반 버튼 `#e9ecef`, 호버/선택 `#ffd43b`, 비활성 `#868e96`)
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 12종:** 배경 11종(`bg lecture_room` 등) 및 캐릭터 스프라이트 1종(`pe_senior`) — 에셋 추가 또는 기존 배경/텍스트 연출로 대체 필요.
