@@ -13,11 +13,13 @@ D:\Daesing\visual-novel-BHK\
 │   └── ARCHITECTURE.md              # 본 문서 (아키텍처 및 에셋 현황)
 └── game\
     ├── script.rpy                   # 메인 진입점 (label start) 및 챕터 라우터
-    ├── definition.rpy               # 캐릭터(17명), 전역 변수(2개), 타건음 콜백 등록
+    ├── definition.rpy               # 캐릭터(17명), 전역 변수(2개), 타건음 콜백, 공용 Transform·전환 효과
     ├── options.rpy                  # 게임 메타데이터, 트랜지션, text_cps, 빌드 설정
-    ├── gui.rpy                      # Ren'Py 기본 GUI 설정 (SourceHanSansLite.ttf 적용)
-    ├── screens.rpy                  # Ren'Py 기본 스크린 + 커스텀 chapter_select 스크린
-    ├── SourceHanSansLite.ttf        # 본문/이름/UI 공용 한글 폰트
+    ├── gui.rpy                      # 다크 웹툰·웜 앰버 톤 GUI 설정 (Pretendard-Medium.otf, #f59f00/#dee2e6/#ffd43b, 1200px 중앙 정렬)
+    ├── screens.rpy                  # Ren'Py 기본 스크린 + 다크 텍스트박스/선택지·메인 메뉴(1920x1080·좌측 35% 그라데이션·좌측 상단 타이틀) + chapter_select 스크린
+    ├── fonts\
+    │   └── Pretendard-Medium.otf    # 본문/이름/UI 공용 한글 폰트 (활성 적용)
+    ├── SourceHanSansLite.ttf        # 기존 기본 폰트 (보존)
     ├── chapters\                    # 스토리 챕터 스크립트 (7개)
     │   ├── scene_opening.rpy        # 프롤로그 (강당 콜드 오픈)
     │   ├── scene_speech_common.rpy  # 오프닝/파이널 공용 연설 연출 레이블 (3개)
@@ -30,7 +32,7 @@ D:\Daesing\visual-novel-BHK\
     │   ├── background\              # 배경 및 컷신성 이미지 (34개: .webp 26 / .jpg 6 / .png 2)
     │   └── character\               # 캐릭터 스탠딩 스프라이트 (10개: chunho 5, seojin 5)
     ├── audio\                       # BGM 6개 + SFX 6개 (총 12개: .ogg 11 / .mp3 1)
-    ├── gui\                         # Ren'Py 기본 GUI 이미지 리소스
+    ├── gui\                         # GUI 이미지 리소스 (`main_menu.png` 1920x1080, `overlay/main_menu.png` 672x1080 좌측 35% 다크 그라데이션)
     ├── cache\ / saves\ / tl\ / libs\ # 엔진 런타임·세이브·번역·라이브러리 폴더
 ```
 
@@ -137,7 +139,12 @@ flowchart TD
 | `define` | `config.name` / `build.name` | `options.rpy:14, 38` | `"BHK_lifestory"` | 게임 타이틀 및 빌드명 |
 | `define` | `config.version` | `options.rpy:25` | `"1.0"` | 게임 버전 |
 | `define` | `config.save_directory` | `options.rpy:142` | `"BHK_lifestory-1794362783"` | 세이브 경로 |
-| `define` | `gui.*_font` | `gui.rpy:62,65,68` | `"SourceHanSansLite.ttf"` | 본문·이름·인터페이스 폰트 |
+| `define` | `gui.*_font` | `gui.rpy:62,65,68` | `"fonts/Pretendard-Medium.otf"` | 본문·이름·인터페이스 공용 폰트 |
+| `define` | `gui.text_size` / `gui.text_line_spacing` | `gui.rpy:71,72` | `34` / `8` | 대사 글자 크기 및 줄 간격 (`screens.rpy` `say_dialogue`에 바인딩) |
+| `define` | `gui.text_color` / `gui.accent_color` | `gui.rpy:55,28` | `'#f1f2f6'` / `'#f59f00'` | 다크·웜 앰버 톤 기본 텍스트·골드 강조 색상 (`idle '#dee2e6'`, `hover '#ffd43b'`) |
+| `define` | `gui.dialogue_*` / `gui.name_*` / `gui.choice_button_width` | `gui.rpy:110~138,207` | `xpos 360` / `width 1200` | 1920px 화면 중앙 정렬 기준 대사·이름표·선택지 너비/여백 |
+| `transform` | `bounce` / `shiver` | `definition.rpy:55,59` | `yoffset -18` / `xoffset ±8` | 캐릭터 등장·감정 격화 모션 (6곳 시범 적용) |
+| `define` | `flash` / `red_flash` | `definition.rpy:67,68` | `Fade(..., "#ffffff" / "#c0392b")` | 클라이맥스 섬광 전환 효과 (2장 택시·폰·포스트잇 구간 적용) |
 
 ---
 
@@ -183,7 +190,7 @@ flowchart TD
   - BGM: `bgm_daily.mp3`(1), `bgm_dark.ogg`(2), `bgm_mystery.ogg`(3), `bgm_pcbang.ogg`(2), `bgm_sad.ogg`(3, 전부 `play music`), `bisang.ogg`(1)
   - SFX/Ambience: `boom.ogg`(5), `crowded.ogg`(1), `footsteps_stage.ogg`(1), `keyboard.ogg`(전역 콜백), `phone_pickup.ogg`(3), `phone_ring.ogg`(4)
 - **활성 오디오 누락:** **0종** (미구현 4종 7곳 임시 주석 처리 완료)
-- **주석 처리된 미구현 오디오 호출:** 총 **31종 / 47곳** (`bgm_school_life.ogg`, `bgm_troubled_romance.ogg`, `bgm_suspense_daily.ogg`, `bgm_victory_rise.ogg`, `bgm_cold_drone.ogg`, `bgm_rage_awakening.ogg`, `sfx_sub_thud.ogg` 등 챕터 1~히든 전반에 산재).
+- **주석 처리된 미구현 오디오 호출:** 총 **35종 / 52곳** (`bgm_school_life.ogg`, `bgm_troubled_romance.ogg`, `bgm_suspense_daily.ogg`, `bgm_victory_rise.ogg`, `sfx_car_brake.ogg`, `sfx_katalk.ogg`, `sfx_heartbeat.ogg`, `sfx_pen_slam.ogg` 등 챕터 1~히든 전반에 산재).
 
 ---
 
@@ -196,6 +203,7 @@ flowchart TD
 - [x] **오타 및 들여쓰기 수정:** `scene_final.rpy` 거절 선택지(`"타이틀로 돌아간다"`), 줄바꿈 들여쓰기 공백 제거, 인명 오타(`김병연`, `맹천호`) 수정
 - [x] **중복 코드 정리:** `options.rpy`의 `default preferences.text_cps` 중복 제거(35만 유지), `scene_chapter_02.rpy` 연속 중복 `stop music` 및 선행 줌인 없는 `camera:` 리셋 제거
 - [x] **잔재 주석 정리:** 튜토리얼성 `menu:` 주석, `.png` 안내 주석, 프롬프트 병합 잔재 주석 정리
+- [x] **타이틀 화면 1920x1080·웜 다크 톤 정비:** `gui/main_menu.png` 1920x1080 리사이징, `gui/overlay/main_menu.png` 좌측 35%(672x1080) 다크 그라데이션 교체, `gui.rpy` 앰버/골드·오프화이트 색상 통일(`#f59f00`, `#dee2e6`, `#ffd43b`), `screens.rpy` `main_menu` 배경 `size (1920, 1080)` 정렬 및 타이틀/버전 좌측 상단 배치
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 12종:** 배경 11종(`bg lecture_room` 등) 및 캐릭터 스프라이트 1종(`pe_senior`) — 에셋 추가 또는 기존 배경/텍스트 연출로 대체 필요.

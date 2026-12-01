@@ -33,7 +33,7 @@ label scene_chapter_02:
 
     sys "그렇게 천호의 주선으로 마주하게 된 성수여고의 차서진."
 
-    show seojin happy at center with dissolve
+    show seojin happy at center, bounce with dissolve
     
     sj "안녕, 나는 성수여고 다니는 차서진이라고 해. 천호랑은 중학교 때부터 친구라서\n소개시켜준다고 해서 놀러왔어."
     sys "처음엔 그저 셋이 어울려 몇 번 떡볶이나 먹고 노래방이나 가던 사이였다."
@@ -221,7 +221,7 @@ label scene_chapter_02:
     # 팔을 거칠게 뿌리침
     with hpunch
     ch "이거 놓으라고, 씨발!"
-    show chunho angry at center with dissolve
+    show chunho angry at center, shiver with dissolve
     sys "극도의 배신감으로 이글거리는 천호의 눈동자."
     sys "뿌리쳐진 팔이 허공을 갈랐지만, 나는 물러설 수 없었다.\n여기서 놓치면 평생 천호의 얼굴을 보지 못할 거라는 본능적인 공포가 목을 죄었다."
 
@@ -267,7 +267,7 @@ label scene_chapter_02:
 
     sys "그리고 이내——\n천호의 커다란 어깨가 거칠게 들썩이기 시작했다."
 
-    show chunho sad at center with dissolve
+    show chunho sad at center, shiver with dissolve
 
     ch "흐으윽…… 흑, 흐…… 으아아앙……!"
 
@@ -563,7 +563,8 @@ label scene_chapter_02:
 
     sys "서진이의 말에 나는 잠시 망설였지만,\n결국 모자를 눌러쓴 채 집 앞 골목으로 나가 기다렸다."
 
-    scene bg alley_wait_02 with dissolve
+    # play sound "audio/sfx_car_brake.ogg"
+    scene bg alley_wait_02 with flash
     stop music fadeout 1.5
 
     sys "가로등 불빛 아래 서서 기다린 지 얼마 지나지 않아,\n어둠을 가르고 택시 한 대가 집 앞 골목에 멈춰 섰다."
@@ -626,7 +627,8 @@ label scene_chapter_02:
     # ------------------------------------------------------------------------------
     # BGM 칼정지 (적막)
     stop music
-    scene bg bed_phone_02
+    # play sound "audio/sfx_katalk.ogg"
+    scene bg bed_phone_02 with flash
 
     sys "하지만…… 그 의리는 단 며칠 만에 산산조각이 났다."
     sys "친구들이 보여준 증거, 겹치는 지인들의 입을 통해 확인된 진실은 너무나 명백했다."
@@ -636,10 +638,11 @@ label scene_chapter_02:
     camera:
         ease 0.25 zoom 1.4 
 
-    sys "{size=+6}환승연애.{/size}"
+    # play sound "audio/sfx_heartbeat.ogg"
+    sys "{size=+6}환승연애.{/size}" with red_flash
     sys "내가 머리를 밀고 스터디카페에서 썩어가는 동안,\n서진이는 이미 다른 놈과 다리를 걸쳐두고 있었던 것이었다."
 
-    with vpunch
+    with hpunch
     $ renpy.pause(0.5)
 
     sys "‘내가 널 너무 힘들게 해서 헤어지는 거야?’"
@@ -676,15 +679,17 @@ label scene_chapter_02:
     nvl_sys "{cps=15}지금 내가 할 수 있는 것은 아무것도 없다."
     nvl_sys "{cps=15}그저 내가 할 수 있는 유일한 복수는,\n좋은 대학에 가서 누구보다 성공한 삶을 사는 것뿐."
 
-    # 가장 거칠고 날것의 문장: 붉은색 강조 및 화면 흔들림
-    nvl_sys "{cps=10}{size=+8}{color=#c0392b}차서진 나쁜 씨발X.{/color}{/size}" with vpunch
+    # 가장 거칠고 날것의 문장: 붉은색 강조 및 섬광 연출
+    play sound "audio/sfx_heartbeat.mp3"
+    nvl_sys "{cps=10}{size=+8}{color=#c0392b}차서진 나쁜 씨발X.{/color}{/size}" with red_flash
 
     nvl clear
 
     # ------------------------------------------------------------------------------
     # 두 번째 통타, 그리고 괴물의 탄생
     # ------------------------------------------------------------------------------
-    scene bg study_cafe_desk_03 with fade
+    # play sound "audio/sfx_pen_slam.ogg"
+    scene bg study_cafe_desk_03 with hpunch
 
     sys "책상 위에 붙은 그 저주의 문장을 쏘아보며 거친 숨을 몰아쉬었다."
     sys "머리끝부터 발끝까지 주체할 수 없는 살의와 분노가 혈관을 타고 질주했다."

@@ -134,7 +134,7 @@ style window:
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
+    background Solid("#0e1118d9")
 
 style namebox:
     xpos gui.name_xpos
@@ -143,7 +143,7 @@ style namebox:
     ypos gui.name_ypos
     ysize gui.namebox_height
 
-    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
+    background Solid("#161b28eb")
     padding gui.namebox_borders.padding
 
 style say_label:
@@ -158,6 +158,7 @@ style say_dialogue:
     xsize gui.dialogue_width
     ypos gui.dialogue_ypos
 
+    line_spacing gui.text_line_spacing
     adjust_spacing False
 
 ## Input 스크린 ###################################################################
@@ -223,6 +224,8 @@ style choice_vbox:
 
 style choice_button is default:
     properties gui.button_properties("choice_button")
+    idle_background Solid("#141824e6")
+    hover_background Solid("#5c7cfa")
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
@@ -353,9 +356,10 @@ screen main_menu():
     ## 이렇게 하면 다른 메뉴 화면이 모두 교체됩니다.
     tag menu
 
-    add gui.main_menu_background
+    add gui.main_menu_background:
+        size (1920, 1080)
 
-    ## 이 빈 프레임은 기본 메뉴를 어둡게 만듭니다.
+    ## 이 빈 프레임은 좌측 35% 영역에 어두운 그라데이션 오버레이를 적용합니다.
     frame:
         style "main_menu_frame"
 
@@ -382,26 +386,32 @@ style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
 
 style main_menu_frame:
-    xsize 420
+    xsize 672
     yfill True
 
     background "gui/overlay/main_menu.png"
 
 style main_menu_vbox:
-    xalign 1.0
-    xoffset -30
-    xmaximum 1200
-    yalign 1.0
-    yoffset -30
+    xpos gui.navigation_xpos
+    xanchor 0.0
+    ypos 110
+    yanchor 0.0
+    xmaximum 600
+    spacing 6
 
 style main_menu_text:
     properties gui.text_properties("main_menu", accent=True)
+    xalign 0.0
 
 style main_menu_title:
     properties gui.text_properties("title")
+    size 54
+    color "#f59f00"
 
 style main_menu_version:
     properties gui.text_properties("version")
+    size 24
+    color "#dee2e6"
 
 
 ## Game Menu 스크린 ###############################################################
@@ -417,7 +427,8 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     style_prefix "game_menu"
 
     if main_menu:
-        add gui.main_menu_background
+        add gui.main_menu_background:
+            size (1920, 1080)
     else:
         add gui.game_menu_background
 

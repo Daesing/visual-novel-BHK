@@ -69,7 +69,7 @@ label scene_chapter_01:
     sys "하지만 공부만큼은 사립초 시절의 밑천 덕에 너무나 쉬웠고,\n세상은 거칠 것 없이 만만해 보였다."
     sys "그 지독한 적막과 오만을 깨고 불쑥 다가온 녀석이 바로 '천호'였다."
 
-    show chunho normal at center with dissolve
+    show chunho normal at center, bounce with dissolve
     ch "야, 멍때리지 말고 매점 가자. 빵 산다."
     me "……귀찮게 진짜."
     hide chunho normal with dissolve

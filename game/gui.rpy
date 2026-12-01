@@ -25,50 +25,51 @@ define config.check_conflicting_properties = True
 ## 인터페이스에서 글자의 색상입니다.
 
 ## 강조 색상은 레이블(label)과 강조된 글자로 인터페이스 전체에서 사용됩니다.
-define gui.accent_color = '#cc6600'
+define gui.accent_color = '#f59f00'
 
 ## 텍스트 버튼(text button)이 선택(selected)됐거나 커서를 올리지(hovered) 않았을
 ## 때 사용됩니다.
-define gui.idle_color = '#707070'
+define gui.idle_color = '#dee2e6'
 
 ## 작은(small) 색상은 같은 효과를 내기 위해 더 밝거나 어두워야 하는 작은 글자에
 ## 사용됩니다.
-define gui.idle_small_color = '#606060'
+define gui.idle_small_color = '#adb5bd'
 
 ## 버튼(button)과 막대(bar)에 커서를 올렸을 때(hovered) 사용됩니다.
-define gui.hover_color = '#cc6600'
+define gui.hover_color = '#ffd43b'
 
 ## 텍스트 버튼(text button)에 선택됐지만(selected) 포커스되지(focused) 않았을 때
 ## 사용됩니다. 버튼(button)은 현재 화면이거나 설정값인 경우 선택됨(selected)이
 ## 됩니다.
-define gui.selected_color = '#555555'
+define gui.selected_color = '#ffffff'
 
 ## 텍스트 버튼(text button)이 선택되지(selected) 않았을 때 사용됩니다.
-define gui.insensitive_color = '#7070707f'
+define gui.insensitive_color = '#747d8c7f'
 
 ## 채워지지 않은 빈 막대(bar)에 사용됩니다. 이것은 바로 사용되지 않지만, 막대
 ## (bar) 이미지 파일이 재생성됐을 때 사용됩니다.
-define gui.muted_color = '#e0a366'
-define gui.hover_muted_color = '#eac199'
+define gui.muted_color = '#2b3a67'
+define gui.hover_muted_color = '#3b4f8c'
 
 ## 대사(dialogue)와 선택지(menu choice)의 글자에서 사용됩니다.
-define gui.text_color = '#404040'
-define gui.interface_text_color = '#404040'
+define gui.text_color = '#f1f2f6'
+define gui.interface_text_color = '#f1f2f6'
 
 
 ## 글자와 글자 크기 ###################################################################
 
 ## 인-게임 글자에 사용됩니다.
-define gui.text_font = "SourceHanSansLite.ttf"
+define gui.text_font = "fonts/Pretendard-Medium.otf"
 
 ## 캐릭터의 이름에 사용됩니다.
-define gui.name_text_font = "SourceHanSansLite.ttf"
+define gui.name_text_font = "fonts/Pretendard-Medium.otf"
 
 ## 인터페이스에 사용됩니다.
-define gui.interface_text_font = "SourceHanSansLite.ttf"
+define gui.interface_text_font = "fonts/Pretendard-Medium.otf"
 
-## 일반 대사의 글자 크기입니다.
-define gui.text_size = 33
+## 일반 대사의 글자 크기와 줄 간격입니다.
+define gui.text_size = 34
+define gui.text_line_spacing = 8
 
 ## 캐릭터 이름의 글자 크기입니다.
 define gui.name_text_size = 45
@@ -98,7 +99,7 @@ define gui.game_menu_background = "gui/game_menu.png"
 ## 이러한 변수들은 한 번에 한 줄의 대사가 어떻게 화면에 표시되는지 제어합니다.
 
 ## 대사를 포함하는 텍스트 박스의 높이입니다.
-define gui.textbox_height = 278
+define gui.textbox_height = 280
 
 ## 화면에 텍스트박스를 세로로 배치합니다. 0.0은 최상단, 0.5는 중앙, 그리고 1.0은
 ## 최하단입니다.
@@ -108,7 +109,7 @@ define gui.textbox_yalign = 1.0
 ## 말하는 캐릭터의 이름을 텍스트 박스를 기준으로 배치합니다. 이것은 좌측이나 최
 ## 상단으로부터 전체 픽셀값의 숫자가 되거나, 0.5로 중앙이 될 수 있습니다.
 define gui.name_xpos = 360
-define gui.name_ypos = 0
+define gui.name_ypos = 14
 
 ## 캐릭터들의 이름을 수평으로 정렬합니다. 이것은 0.0으로 좌측 정렬, 0.5로 중앙,
 ## 그리고 1.0으로 우측 정렬될 수 있습니다.
@@ -121,7 +122,7 @@ define gui.namebox_height = None
 
 ## 캐릭터의 이름이 들어 있는 박스의 테두리를 좌측, 상단, 우측, 하단의 순서로 정
 ## 합니다.
-define gui.namebox_borders = Borders(5, 5, 5, 5)
+define gui.namebox_borders = Borders(20, 6, 20, 6)
 
 ## 만약 참(True)이면, 네임박스의 배경은 바둑판식으로 배열(tiled)될 것이고, 거짓
 ## (False)이면, 네임박스의 배경은 채워질(scaled) 것입니다.
@@ -130,11 +131,11 @@ define gui.namebox_tile = False
 
 ## 텍스트박스에서 대사의 위치입니다. These can be a whole number of pixels
 ## relative to the left or top side of the textbox, or 0.5 to center.
-define gui.dialogue_xpos = 402
-define gui.dialogue_ypos = 75
+define gui.dialogue_xpos = 360
+define gui.dialogue_ypos = 88
 
 ## 픽셀값에서 대사의 최대 너비입니다.
-define gui.dialogue_width = 1116
+define gui.dialogue_width = 1200
 
 ## 대사 글자의 수평 정렬입니다. 이것은 0.0으로 좌측 정렬, 0.5로 중앙, 그리고 1.0
 ## 으로 우측 정렬이 될 수 있습니다.
@@ -203,16 +204,16 @@ define gui.quick_button_text_selected_color = gui.accent_color
 ##
 ## 선택 버튼은 인-게임 메뉴에 사용됩니다.
 
-define gui.choice_button_width = 1185
+define gui.choice_button_width = 1200
 define gui.choice_button_height = None
 define gui.choice_button_tile = False
-define gui.choice_button_borders = Borders(150, 8, 150, 8)
+define gui.choice_button_borders = Borders(60, 14, 60, 14)
 define gui.choice_button_text_font = gui.text_font
 define gui.choice_button_text_size = gui.text_size
 define gui.choice_button_text_xalign = 0.5
-define gui.choice_button_text_idle_color = '#707070'
-define gui.choice_button_text_hover_color = "#ffffff"
-define gui.choice_button_text_insensitive_color = '#7070707f'
+define gui.choice_button_text_idle_color = '#e2e6f0'
+define gui.choice_button_text_hover_color = '#ffffff'
+define gui.choice_button_text_insensitive_color = '#747d8c7f'
 
 
 ## 파일 슬롯 버튼 ####################################################################
@@ -254,7 +255,7 @@ define gui.skip_ypos = 15
 define gui.notify_ypos = 68
 
 ## 선택지의 메뉴 선택 간의 간격입니다.
-define gui.choice_spacing = 33
+define gui.choice_spacing = 24
 
 ## 메인과 게임 메뉴에서 네비게이션 섹션의 버튼들 간의 간격입니다.
 define gui.navigation_spacing = 6
@@ -272,7 +273,7 @@ define gui.page_spacing = 0
 define gui.slot_spacing = 15
 
 ## 메인 메뉴 글자의 위치입니다.
-define gui.main_menu_text_xalign = 1.0
+define gui.main_menu_text_xalign = 0.0
 
 
 ## 프레임들 ########################################################################

@@ -50,3 +50,19 @@ define teacher_council = Character("학생회 담당 교사", color="#2980b9")
 # 전역 상태 변수
 default bike_choice = ""  # 1장 자전거 사건 경찰 통화 응답 ("honest" / "lie")
 default persistent.clear = False
+
+# 공용 Transform (캐릭터 감정 모션)
+transform bounce:
+    easein 0.12 yoffset -18
+    easeout 0.12 yoffset 0
+
+transform shiver:
+    linear 0.05 xoffset -8
+    linear 0.05 xoffset 8
+    linear 0.05 xoffset -5
+    linear 0.05 xoffset 5
+    linear 0.05 xoffset 0
+
+# 공용 전환 효과 (섬광)
+define flash = Fade(0.1, 0.0, 0.3, color="#ffffff")
+define red_flash = Fade(0.1, 0.0, 0.4, color="#c0392b")

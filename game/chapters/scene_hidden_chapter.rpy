@@ -85,7 +85,7 @@ label scene_hidden_chapter:
     sys "누나는 비명 대신 숨을 들이켜며 문을 열자마자 곧바로 쾅—! 하고 닫아버렸고, 다급한 발소리를 남긴 채 자기 방으로 도망치듯 사라졌다."
 
     # 패닉에 빠진 서진이의 반응
-    show seojin sad at center with hpunch
+    show seojin sad at center, shiver with hpunch
     sj "야, 야...! 방금 뭐야?! 누구야?! 문 열린 거 아니야?!"
     sys "이불을 황급히 끌어당기며 사색이 된 서진이의 목소리가 떨렸다."
     me "......망했다. 우리 큰누나야."

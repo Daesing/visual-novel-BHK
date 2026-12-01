@@ -95,7 +95,7 @@ label scene_final:
     sys "나는 기호 1번 옥현을 꺾고, 성수고등학교 전교회장의 자리를 거머쥐게 되었다." with vpunch
 
     # 맹천호의 축하 반응
-    show chunho happy at center with dissolve
+    show chunho happy at center, bounce with dissolve
     ch "야, 김병연!! 됐어! 우리가 이겼다고!! 80표 차이다, 미친놈아!!" with hpunch
 
     me "......하."
