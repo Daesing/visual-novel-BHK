@@ -23,7 +23,7 @@ label scene_hidden_chapter:
     sys "완벽했다. 아빠는 일 때문에 사무실에, 엄마는 교회 권사 모임에 나가셔서 당분간 집에 아무도 들어오지 않는다는 것을 확인했다."
     sys "나는 안심하고 서진이를 집으로 들였다."
 
-    # 집 배경 전환 및 서진이 등장 (파일명: seojin normal.png / seojin happy.png)
+    # 집 배경 전환 및 서진이 등장
     scene bg bedroom with fade
     show seojin happy at center with dissolve
 
@@ -44,7 +44,6 @@ label scene_hidden_chapter:
     # 분위기 암전 연출 (수위 조절 및 다음 사건 암시)
     hide seojin with dissolve
     scene black with fade
-    # 앞선 암전(scene black with fade) 이후, 텐션을 극한으로 끌어올리는 구간
 
     sys "시간이 얼마나 흘렀는지도 모른 채, 좁은 방 안은 두 사람의 가쁜 숨소리와 살결이 부딪히는 소리만으로 가득 찼다."
     sys "서로의 체온이 얽히고, 땀에 젖은 숨결이 귓가를 스칠 때마다 이성의 끈은 한 올씩 끊어져 갔다."
@@ -91,16 +90,12 @@ label scene_hidden_chapter:
     sys "이불을 황급히 끌어당기며 사색이 된 서진이의 목소리가 떨렸다."
     me "......망했다. 우리 큰누나야."
 
-    # 앞선 대사(me "......망했다. 우리 큰누나야.") 직후부터 이어지는 스크립트
-
     hide seojin with dissolve
     sys "나는 생각할 새도 없이 바닥에 흩어진 옷을 주워 입고, 곧장 큰누나의 방으로 달려갔다."
 
     # 누나 방으로 화면 전환
     scene bg sister_room with fade
     # play sound "audio/door_open.ogg"
-
-    # 누나 방에 들어간 직후부터 교체
 
     sys "조심스럽게 누나 방 문을 열었을 때, 나를 기다리고 있던 건—"
     sys "8월 한여름 무더위인데도 불구하고, 이불을 머리끝까지 푹 뒤집어쓰고 있는 누나였다."
@@ -201,7 +196,7 @@ label scene_hidden_chapter:
     sys "지금 와서 돌이켜보면 그저 철없던 어린 날의 해프닝이었지만, 당시의 내게는 한동안 방문 소리만 나도 심장이 철렁 내려앉는 트라우마로 남을 만큼 강렬한 사건이었다."
 
     # 마지막 반전 (엄마의 생일 선물)
-    scene bg modern_izakaya with fade
+    scene bg izakaya with fade
     sys "그리고 그 이후, 내 기억 속에 남아 있는 한 가지 웃픈 후일담이 있다."
     sys "얼마 지나지 않아 맞이한 내 생일—"
     sys "나는 생일 선물로, 다름 아닌 엄마에게서 '콘돔'을 받았다." with vpunch

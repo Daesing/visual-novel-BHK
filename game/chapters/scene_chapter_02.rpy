@@ -5,7 +5,7 @@ label scene_chapter_02:
     # ==============================================================================
     stop music fadeout 1.5
     scene bg highschool_gate with fade
-    play music "audio/bgm_school_life.ogg" fadein 2.0
+    # play music "audio/bgm_school_life.ogg" fadein 2.0
 
     sys "보호관찰소의 퀴퀴한 강의실에서 그 지옥 같은 현타를 맛본 뒤로 2년이 흘렀다."
     sys "‘다시는 그딴 밑바닥 놈들과 엮이지 않겠다.’\n‘하늘을 우러러 부끄럽지 않게 살겠다.’"
@@ -162,9 +162,8 @@ label scene_chapter_02:
     # ==============================================================================
     # 7. 비밀 연애, 그리고 불가피했던 들통
     # ==============================================================================
-    stop music fadeout 1.5
     scene bg highschool_hallway with fade
-    play music "audio/bgm_troubled_romance.ogg" fadein 2.0
+    # play music "audio/bgm_troubled_romance.ogg" fadein 2.0
 
     sys "서진이와 사귀기로 했지만, 도저히 천호에게 사실대로 털어놓을 용기가 나지 않았다."
     sys "천호가 서진이를 어떤 눈빛으로 바라보았는지 누구보다 잘 알고 있었으니까."
@@ -225,10 +224,6 @@ label scene_chapter_02:
     show chunho angry at center with dissolve
     sys "극도의 배신감으로 이글거리는 천호의 눈동자."
     sys "뿌리쳐진 팔이 허공을 갈랐지만, 나는 물러설 수 없었다.\n여기서 놓치면 평생 천호의 얼굴을 보지 못할 거라는 본능적인 공포가 목을 죄었다."
-
-    # 카메라 줌 풀리며 감정 폭발
-    camera:
-        ease 0.5 zoom 1.0 xoffset 0 yoffset 0
 
     menu:
         "천호의 등을 향해 목이 터져라 소리친다."
@@ -301,7 +296,7 @@ label scene_chapter_02:
 
     show pe_senior at center with dissolve
 
-    pe_head "야, 이병연. 너 성격도 서글서글하고 일 잘하더라?"
+    pe_head "야, 김병연. 너 성격도 서글서글하고 일 잘하더라?"
     pe_head "이번에 학생회 새로 꾸리는데, 체육차장 자리 하나 비거든. 면접 볼래?"
 
     me "체육차장이요? 정말입니까 선배님? 열심히 하겠습니다!"
@@ -331,7 +326,7 @@ label scene_chapter_02:
     # ==============================================================================
     # 11. 시험 전날의 전화: "그깟 시험이 나보다 중요해?"
     # ==============================================================================
-    scene bg study_cafe_desk_night_01 with fade
+    scene bg study_cafe_desk_01 with fade
     play music "audio/bgm_dark.ogg" fadein 2.0
 
     sys "학생회의 꿈이 박살 났지만 주저앉아 있을 시간은 없었다."
@@ -432,7 +427,7 @@ label scene_chapter_02:
     # ==============================================================================
     stop music fadeout 1.5
     scene bg highend with fade
-    play music "audio/bgm_suspense_daily.ogg" fadein 2.0
+    # play music "audio/bgm_suspense_daily.ogg" fadein 2.0
 
     sys "공부로 바닥을 기어 다니던 그 시절,\n내 손아귀를 채워주던 또 다른 은밀한 도파민이 있었다."
     sys "바로 번개장터와 중고나라를 넘나드는 '중고 명품 되팔이'였다."
@@ -539,7 +534,7 @@ label scene_chapter_02:
     # ==============================================================================
     stop music fadeout 1.5
     scene bg highschool_hallway with fade
-    play sound "audio/bgm_sad.ogg" fadein 1.0
+    play music "audio/bgm_sad.ogg" fadein 1.0
 
     sys "명품 양아치라는 꼬리표, 복도마다 수군거리는 경멸 어린 시선들."
     sys "억울함에 피가 거꾸로 솟았지만, 변명할 힘조차 남아있지 않았다."
@@ -548,7 +543,7 @@ label scene_chapter_02:
     sys "그 알량한 자존심을 모조리 도려내듯, 나는 미용실 의자에 앉아 머리를 바짝 밀어버렸다."
     sys "바닥으로 후두둑 떨어져 내리는 머리카락과 함께,\n지난 1년간의 헛된 방황도 다 잘라내 버리겠노라 이를 악물었다."
 
-    scene bg study_cafe_desk_night with fade
+    scene bg study_cafe_desk_01 with fade
     sys "까까머리를 모자로 푹 눌러쓴 채, 매일같이 스터디카페로 출근 도장을 찍었다."
     sys "잡생각을 지우기 위해 펜을 쥐었고, 새벽 공기를 마시며 집으로 돌아오는 날들이 이어졌다."
     sys "오직 성적으로 증명해내겠다는 오기 하나로 하루하루를 버티고 있었다."
@@ -559,7 +554,7 @@ label scene_chapter_02:
     # ==============================================================================
     # 전화 진동음
     
-    scene bg alley_wait_01 with fade
+    scene bg waiting_01 with fade
     #play sound "audio/phone_ring.ogg"
     $ renpy.pause(2.0)
     

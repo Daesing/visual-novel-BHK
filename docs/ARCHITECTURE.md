@@ -1,0 +1,205 @@
+# ARCHITECTURE.md — BHK_lifestory (성수고 피카레스크)
+
+> 최종 분석 기준: `D:\Daesing\visual-novel-BHK\game\` 전수 조사 (`.rpy` 12개, 배경 34개, 캐릭터 스프라이트 10개, 오디오 12개)
+
+---
+
+## 1. 전체 폴더 및 파일 트리 구조
+
+```text
+D:\Daesing\visual-novel-BHK\
+├── AGENTS.md                        # 프로젝트 개발 규칙 (포니테일 법칙)
+├── docs\
+│   └── ARCHITECTURE.md              # 본 문서 (아키텍처 및 에셋 현황)
+└── game\
+    ├── script.rpy                   # 메인 진입점 (label start) 및 챕터 라우터
+    ├── definition.rpy               # 캐릭터(17명), 전역 변수(2개), 타건음 콜백 등록
+    ├── options.rpy                  # 게임 메타데이터, 트랜지션, text_cps, 빌드 설정
+    ├── gui.rpy                      # Ren'Py 기본 GUI 설정 (SourceHanSansLite.ttf 적용)
+    ├── screens.rpy                  # Ren'Py 기본 스크린 + 커스텀 chapter_select 스크린
+    ├── SourceHanSansLite.ttf        # 본문/이름/UI 공용 한글 폰트
+    ├── chapters\                    # 스토리 챕터 스크립트 (7개)
+    │   ├── scene_opening.rpy        # 프롤로그 (강당 콜드 오픈)
+    │   ├── scene_speech_common.rpy  # 오프닝/파이널 공용 연설 연출 레이블 (3개)
+    │   ├── scene_chapter_01.rpy     # 1장: 삼육초와 중학교의 방황 (354줄)
+    │   ├── scene_chapter_02.rpy     # 2장: 고교 진학, 멘헤라 연애, 나락 (719줄)
+    │   ├── scene_chapter_03.rpy     # 3장: 전교회장 선거전 (425줄)
+    │   ├── scene_final.rpy          # 마지막장: 전교회장 당선 및 엔딩 (192줄)
+    │   └── scene_hidden_chapter.rpy # 히든 챕터: 잊을 수 없는 그 날의 기억 (220줄)
+    ├── images\
+    │   ├── background\              # 배경 및 컷신성 이미지 (34개: .webp 26 / .jpg 6 / .png 2)
+    │   └── character\               # 캐릭터 스탠딩 스프라이트 (10개: chunho 5, seojin 5)
+    ├── audio\                       # BGM 6개 + SFX 6개 (총 12개: .ogg 11 / .mp3 1)
+    ├── gui\                         # Ren'Py 기본 GUI 이미지 리소스
+    ├── cache\ / saves\ / tl\ / libs\ # 엔진 런타임·세이브·번역·라이브러리 폴더
+```
+
+### 리소스 요약
+
+| 구분 | 경로 | 파일 수 | 비고 |
+| --- | --- | ---: | --- |
+| 스크립트 | `game/*.rpy`, `game/chapters/*.rpy` | 12 | 코어 5 + 챕터 7 |
+| 배경 이미지 | `game/images/background/` | 34 | `bg ` 접두사 사용 (컷신성 이미지 포함) |
+| 이벤트 CG (`cg_`) | `game/images/` | 0 | 현재 `cg_` 접두사 파일 없음 |
+| 캐릭터 스프라이트 | `game/images/character/` | 10 | `chunho` 5종, `seojin` 5종 |
+| 오디오 | `game/audio/` | 12 | BGM 6 + SFX 6 (전부 활성 사용) |
+
+---
+
+## 2. 챕터 / 레이블(label) 흐름도
+
+선형 스토리 진행(`script.rpy` → `call` 체인)과 `screens.rpy`의 `chapter_select` 스크린(단독 챕터 시작) 및 `persistent.clear` 기반 히든 챕터 해금 구조로 이루어져 있습니다.
+
+```mermaid
+flowchart TD
+    Title["타이틀 화면 (screen main_menu)"] -->|"시작하기: Start()"| Start["label start (script.rpy)"]
+    Title -->|"챕터 선택: ShowMenu('chapter_select')"| ChSelect["screen chapter_select (screens.rpy)"]
+
+    Start -->|call| Opening["label scene_opening"]
+    Opening -->|call| Common1["speech_announce → speech_stage → speech_doubt"]
+    Opening --> Ch1["label scene_chapter_01 (1장)"]
+    Ch1 --> Ch2["label scene_chapter_02 (2장)"]
+    Ch2 --> Ch3["label scene_chapter_03 (3장)"]
+    Ch3 --> Final["label scene_final (마지막장)"]
+
+    Final -->|call| Common2["speech_announce → speech_doubt → speech_stage"]
+    Final --> ClearFlag["$ persistent.clear = True"]
+    ClearFlag -->|"선택: 히든챕터 플레이"| Hidden["label scene_hidden_chapter"]
+    ClearFlag -->|"선택: 거절(return)"| EndTitle["타이틀 복귀"]
+    Hidden -->|return| EndTitle
+
+    ChSelect -->|"Start('scene_chapter_01~03 / scene_final')"| DirectPlay["해당 챕터 단독 실행 후 return → 타이틀"]
+    ChSelect -->|"if persistent.clear"| Hidden
+```
+
+### 레이블 상세 목록
+
+| 레이블명 | 정의 위치 | 호출 위치 | 역할 |
+| --- | --- | --- | --- |
+| `start` | `script.rpy:5` | 메인 메뉴 `Start()` | 전체 선형 스토리 순차 `call` 라우터 |
+| `scene_opening` | `chapters/scene_opening.rpy:1` | `script.rpy:11` | 프롤로그 (강당 연설 콜드 오픈 및 내면 독백) |
+| `speech_announce` | `chapters/scene_speech_common.rpy:6` | `scene_opening.rpy:5`, `scene_final.rpy:14` | 사회자 호명 및 강당 함성 공통 연출 |
+| `speech_stage` | `chapters/scene_speech_common.rpy:15` | `scene_opening.rpy:6`, `scene_final.rpy:17` | 단상 등단 및 발걸음 연출 (`last_line` 인자 지원) |
+| `speech_doubt` | `chapters/scene_speech_common.rpy:27` | `scene_opening.rpy:11`, `scene_final.rpy:16` | 암전 정적 및 내면 독백 공통 연출 |
+| `scene_chapter_01` | `chapters/scene_chapter_01.rpy:1` | `script.rpy:14`, `screens.rpy:1630` | 1장: 삼육초, 가출, 자전거 절도, 소년재판, 보호관찰소 |
+| `scene_chapter_02` | `chapters/scene_chapter_02.rpy:1` | `script.rpy:17`, `screens.rpy:1637` | 2장: 성수고 입학, 차서진 연애, 4.9등급, 환승이별·각성 |
+| `scene_chapter_03` | `chapters/scene_chapter_03.rpy:1` | `script.rpy:20`, `screens.rpy:1644` | 3장: 학종·학생회 1등 합격, 전교회장 자퇴빵, 3학년 유세 |
+| `scene_final` | `chapters/scene_final.rpy:1` | `script.rpy:23`, `screens.rpy:1651` | 마지막장: 공약발표, 개표 승리, 뒤풀이, 현재 회고 및 `persistent.clear` 해금 |
+| `scene_hidden_chapter` | `chapters/scene_hidden_chapter.rpy:1` | `scene_final.rpy:185`, `screens.rpy:1660` | 히든 챕터: 고1 여름방학 에피소드 (`persistent.clear` 해금 대상) |
+
+> **참고:** `chapter_select`에서 `Start("scene_chapter_01")` 등으로 챕터를 직접 시작할 경우, 해당 레이블이 `return`으로 끝나므로 다음 챕터로 이어지지 않고 타이틀로 복귀합니다. 또한 `scene_opening`은 `speech_announce → speech_stage → speech_doubt` 순으로, `scene_final`은 `speech_announce → speech_doubt → speech_stage` 순으로 호출합니다.
+
+---
+
+## 3. 캐릭터, NVL 스타일 및 변수 목록
+
+### 3.1 정의된 캐릭터 (`game/definition.rpy`)
+
+| 변수명 | 표시 이름 | 색상 / 속성 | 대사 수 | 비고 |
+| --- | --- | --- | ---: | --- |
+| `sys` | `None` (나레이션) | `italic=True` | 483 | 시스템·지문·독백 공용 |
+| `nvl_sys` | `None` (NVL) | `kind=nvl` | 3 | 2장 스터디카페 포스트잇 독백 전용 |
+| `me` | `병연` | `#4a90e2` | 104 | 주인공 (김병연) |
+| `ch` | `천호` | `#50e3c2` | 16 | 절친 (맹천호), 스탠딩 보유 |
+| `sj` | `차서진` | `#ff6b81` | 34 | 전 여자친구, 스탠딩 보유 |
+| `ok` | `옥현` | `#a4b0be` | 3 | 3장 학생회 회장 경쟁 후보 |
+| `yh` | `용화` | `#eccc68` | 3 | 3장 부회장 경쟁 후보 (절친) |
+| `st` | `승태` | `#ffa502` | 5 | 3장·파이널 핵심 조력자 |
+| `t_park` | `선생님 박` | `#747d8c` | 3 | 3장 국제부·출마 권유 교사 |
+| `jh` | `준호` | `#e74c3c` | 4 | 1장 자전거 절도 주도 친구 |
+| `cop` | `이 순경` | `#34495e` | 11 | 1장 춘천경찰서 담당 경찰 |
+| `judge` | `판사` | `#2c3e50` | 5 | 1장 소년재판정 판사 |
+| `lim_teacher` | `임 선생` | `#27ae60` | 2 | 1장 보호관찰소 강사 |
+| `bad_kid_1` | `교육생 A` | `#7f8c8d` | 4 | 1장 보호관찰소 교육생 |
+| `bad_kid_2` | `교육생 B` | `#95a5a6` | 1 | 1장 보호관찰소 교육생 |
+| `pe_head` | `체육부장` | `#e67e22` | 2 | 2장 학생회 체육부장 선배 |
+| `teacher_council` | `학생회 담당 교사` | `#2980b9` | 5 | 3장 학생회 서류 반려/면접 교사 |
+| *(미정의 문자열)* | `"첫째 누나"` | 기본 스타일 | 15 | `scene_hidden_chapter.rpy`에서 문자열 화자로 직접 사용 |
+
+### 3.2 전역 오디오 콜백 (`game/definition.rpy`)
+
+- `renpy.music.register_channel("type_sfx", mixer="sfx", loop=True)`
+- `play_typing_sound`: `config.all_character_callbacks`에 등록되어 모든 캐릭터(NVL 포함) 대사 출력 시 `audio/keyboard.ogg` 재생, 출력 종료(`slow_done`, `end`) 시 `fadeout=0.1` 정지.
+
+### 3.3 NVL 스타일 현황
+
+- 커스텀 NVL 스타일은 별도로 추가하지 않았으며, Ren'Py 기본 `gui.rpy` (360~400행, 462~476행) 및 `screens.rpy` (`screen nvl`, `screen nvl_dialogue`, 1347~1403행) 설정을 그대로 사용합니다.
+- 실제 사용처는 `chapters/scene_chapter_02.rpy:677-687` (`nvl_sys` 3줄 + `nvl clear`) 한 곳뿐입니다.
+
+### 3.4 변수 목록 (`default` / `persistent` / 주요 `define`)
+
+| 종류 | 변수명 | 선언 위치 | 초기값 | 사용 현황 |
+| --- | --- | --- | --- | --- |
+| `default` | `bike_choice` | `definition.rpy:51` | `""` | `scene_chapter_01.rpy:178,183,190` (1장 분기 1회 사용 후 미참조) |
+| `default` (`persistent`) | `persistent.clear` | `definition.rpy:52` | `False` | `scene_final.rpy:179`에서 `True` 설정, `screens.rpy:1654`에서 히든 챕터 버튼 해금 조건으로 참조 |
+| `default` | `preferences.text_cps` | `options.rpy:200` | `35` | 기본 텍스트 출력 속도 (중복 선언 정리 완료) |
+| `default` | `preferences.afm_time` | `options.rpy:119` | `15` | 기본 자동 넘김 지연 시간 |
+| `define` | `config.name` / `build.name` | `options.rpy:14, 38` | `"BHK_lifestory"` | 게임 타이틀 및 빌드명 |
+| `define` | `config.version` | `options.rpy:25` | `"1.0"` | 게임 버전 |
+| `define` | `config.save_directory` | `options.rpy:142` | `"BHK_lifestory-1794362783"` | 세이브 경로 |
+| `define` | `gui.*_font` | `gui.rpy:62,65,68` | `"SourceHanSansLite.ttf"` | 본문·이름·인터페이스 폰트 |
+
+---
+
+## 4. 에셋 호출 현황 및 누락 / 미사용 목록
+
+### 4.1 배경 (`bg `) 현황
+
+- **보유 파일:** 34개 (`game/images/background/`)
+- **정상 매칭 사용:** **34개 전부 사용** (파일명 불일치 8종 매칭 완료, 미사용 배경 **0개**)
+
+#### 누락된 배경 호출 목록 (총 11종 / 16회 — 미제작 에셋)
+
+| 호출된 이미지명 | 호출 위치 | 비고 |
+| --- | --- | --- |
+| `bg lecture_room` | `scene_chapter_01.rpy:285` | 미제작 (보호관찰소 강의실) |
+| `bg seojin_room_night` | `scene_chapter_02.rpy:391` | 미제작 (서진의 방 밤) |
+| `bg highschool_desk` | `scene_chapter_02.rpy:397` | 미제작 (시험장 책상) |
+| `bg teachers_office` | `scene_chapter_03.rpy:46, 98, 239` | 미제작 (교무실) |
+| `bg student_council_room` | `scene_chapter_03.rpy:149`, `scene_final.rpy:51` | 미제작 (학생회실) |
+| `bg rooftop_sunset` | `scene_chapter_03.rpy:201` | 미제작 (학교 옥상 노을) |
+| `bg third_grade_classroom` | `scene_chapter_03.rpy:381` | 미제작 (3학년 교실) |
+| `bg counting_room` | `scene_final.rpy:64` | 미제작 (개표실) |
+| `bg pub_night` | `scene_final.rpy:105` | 미제작 (뒤풀이 술집) |
+| `bg bedroom` | `scene_hidden_chapter.rpy:27, 65, 126` | 미제작 (주인공 방 낮) |
+| `bg sister_room` | `scene_hidden_chapter.rpy:97, 136` | 미제작 (큰누나 방) |
+
+### 4.2 이벤트 컷신 (`cg_`) 현황
+
+- 현재 `game/images/` 내 `cg_` 접두사를 가진 파일은 **0개**입니다.
+- 실제 컷신 성격의 이미지(`bg court_summon.webp`, `bg police_call.webp`, `bg park_call.webp`, `bg alley_wait_02.png`, `bg bed_phone_01.jpg`, `bg bed_phone_02.jpg`, `bg study_cafe_desk_01~03` 등)는 모두 `images/background/`에 `bg ` 접두사로 저장·호출되고 있습니다.
+
+### 4.3 캐릭터 스탠딩 스프라이트 현황
+
+- **보유 파일 (10개):**
+  - `chunho`: `normal`(3회), `serious`(6회), `angry`(2회), `sad`(1회), `happy`(3회) — **전부 사용**
+  - `seojin`: `happy`(4회), `normal`(4회), `sad`(2회), `shy`(1회, `.jpg`), **`angry`(0회 — 미사용)**
+- **미사용 스프라이트 (1개):** `game/images/character/seojin angry.webp`
+- **누락된 스프라이트 호출 (1종):** `pe_senior` (`scene_chapter_02.rpy:302` `show pe_senior`, `309` `hide pe_senior`)
+
+### 4.4 오디오 현황
+
+- **보유 파일 (12개 — 전부 활성 사용, 미사용 0개):**
+  - BGM: `bgm_daily.mp3`(1), `bgm_dark.ogg`(2), `bgm_mystery.ogg`(3), `bgm_pcbang.ogg`(2), `bgm_sad.ogg`(3, 전부 `play music`), `bisang.ogg`(1)
+  - SFX/Ambience: `boom.ogg`(5), `crowded.ogg`(1), `footsteps_stage.ogg`(1), `keyboard.ogg`(전역 콜백), `phone_pickup.ogg`(3), `phone_ring.ogg`(4)
+- **활성 오디오 누락:** **0종** (미구현 4종 7곳 임시 주석 처리 완료)
+- **주석 처리된 미구현 오디오 호출:** 총 **31종 / 47곳** (`bgm_school_life.ogg`, `bgm_troubled_romance.ogg`, `bgm_suspense_daily.ogg`, `bgm_victory_rise.ogg`, `bgm_cold_drone.ogg`, `bgm_rage_awakening.ogg`, `sfx_sub_thud.ogg` 등 챕터 1~히든 전반에 산재).
+
+---
+
+## 5. 포니테일 법칙 기준 정리 대상 목록
+
+### 완료된 항목 (1차 정리 반영)
+- [x] **누락 활성 오디오 4종(7곳) 임시 주석 처리:** `bgm_school_life.ogg`, `bgm_troubled_romance.ogg`, `bgm_suspense_daily.ogg`, `bgm_victory_rise.ogg`
+- [x] **BGM 채널 오기 수정:** `scene_chapter_02.rpy`의 `play sound "audio/bgm_sad.ogg"` → `play music`
+- [x] **배경 파일명 불일치 8종 매칭:** `bg waiting_01`, `bg study_cafe_desk_01`, `bg room_night`, `bg auditorium`, `bg highschool_hallway`, `bg izakaya`로 스크립트 호출부 통일 (미사용 배경 0개)
+- [x] **오타 및 들여쓰기 수정:** `scene_final.rpy` 거절 선택지(`"타이틀로 돌아간다"`), 줄바꿈 들여쓰기 공백 제거, 인명 오타(`김병연`, `맹천호`) 수정
+- [x] **중복 코드 정리:** `options.rpy`의 `default preferences.text_cps` 중복 제거(35만 유지), `scene_chapter_02.rpy` 연속 중복 `stop music` 및 선행 줌인 없는 `camera:` 리셋 제거
+- [x] **잔재 주석 정리:** 튜토리얼성 `menu:` 주석, `.png` 안내 주석, 프롬프트 병합 잔재 주석 정리
+
+### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
+1. **미제작 에셋 12종:** 배경 11종(`bg lecture_room` 등) 및 캐릭터 스프라이트 1종(`pe_senior`) — 에셋 추가 또는 기존 배경/텍스트 연출로 대체 필요.
+2. **미사용 스프라이트 1개:** `game/images/character/seojin angry.webp` (보존 중).
+3. **`screens.rpy` `chapter_select` 버튼 스타일 중복:** 5개 `textbutton`의 반복 속성을 `style_prefix` 등으로 단순화 가능.
+4. **소소한 코드 일관성:** `scene_chapter_01.rpy:75`(`hide chunho normal`), `scene_chapter_02.rpy:437,446`(동일 배경 중복 전환), `$renpy.pause(...)` 공백 스타일, 미등록 화자 `"첫째 누나"` `Character` 등록 여부.
+5. **주석 처리된 미구현 오디오 47곳:** 추후 사운드 제작 계획에 따라 활성화 또는 일괄 정리 검토.

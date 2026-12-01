@@ -1650,7 +1650,7 @@ screen chapter_select():
             text_hover_color "#e74c3c"
             action Start("scene_final")
 
-        # [방법 A] 4개 모두 깼을 때만 아예 버튼이 새로 나타나는 방식 (서프라이즈 연출 추천)
+        # 엔딩 클리어(persistent.clear) 시 히든 챕터 해금
         if persistent.clear:
             textbutton "CHAPTER HIDDEN : 잊을 수 없는 그 날의 기억":
                 xalign 0.5

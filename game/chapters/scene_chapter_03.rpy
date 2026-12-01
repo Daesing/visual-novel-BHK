@@ -5,7 +5,7 @@ label scene_chapter_03:
     # ==============================================================================
     stop music fadeout 1.5
     scene bg highschool_classroom with fade
-    play music "audio/bgm_school_life.ogg" fadein 2.0
+    # play music "audio/bgm_school_life.ogg" fadein 2.0
 
     sys "스터디카페 책상에 저주의 포스트잇을 박아 넣은 뒤, 계절이 바뀌어 2학년이 되었다."
     sys "뼈를 깎는 심정으로 펜을 잡았지만, 1학년 때 처참하게 말아먹은 내신 성적표는\n이미 엎질러진 물처럼 주워 담을 수가 없었다."
@@ -136,7 +136,7 @@ label scene_chapter_03:
     # ==============================================================================
     stop music fadeout 1.5
     scene bg highschool_classroom with fade
-    play music "audio/bgm_school_life.ogg" fadein 2.0
+    # play music "audio/bgm_school_life.ogg" fadein 2.0
 
     sys "학생회에 입성한 뒤, 나는 말 그대로 물 만난 고기처럼 학교를 휘젓고 다녔다."
     sys "밤잠을 줄여가며 성적표를 끌어올리는 동시에,\n학생회 기획안부터 각종 행사, 동아리 활동까지 생활기록부의 빈칸을 빽빽하게 채워 넣었다."
@@ -277,7 +277,7 @@ label scene_chapter_03:
     # ==============================================================================
     stop music fadeout 1.5
     scene bg highschool_hallway with fade
-    play music "audio/bgm_suspense_daily.ogg" fadein 2.0
+    # play music "audio/bgm_suspense_daily.ogg" fadein 2.0
 
     sys "용화의 자퇴 선언으로 판이 흉흉하게 달아오르던 무렵,\n우리 학년에는 양쪽 진영 모두가 눈독을 들이던 거대한 변수가 하나 있었다."
     sys "바로 2학년과 3학년 전체의 인맥을 쥐고 흔드는 핵심 카드, '승태'였다."
@@ -285,7 +285,7 @@ label scene_chapter_03:
     sys "나와 용화 둘 모두와 막역하게 지냈던 승태는\n어느 한쪽의 손을 들어주지 않은 채 철저하게 중립을 지키고 있었다."
     sys "하지만…… 영원할 것 같던 그 균형은, 어이없는 균열 하나로 산산조각이 났다."
 
-    scene bg my_room_night with fade
+    scene bg room_night with fade
 
     sys "승태에게는 3학년 선배 중에 남몰래 진심으로 짝사랑하던 누나가 한 명 있었다."
     sys "그런데…… 용화가 뒤에서 그 누나를 험담하고 깠다는 소문이 승태의 귀에 들어가 버린 것이었다."
@@ -328,7 +328,7 @@ label scene_chapter_03:
     # ==============================================================================
     # 12. 냉혹한 판세 분석: 1학년의 배신과 달콤한 포퓰리즘
     # ==============================================================================
-    scene bg study_cafe_desk_night with fade
+    scene bg study_cafe_desk_01 with fade
     # play music "audio/bgm_strategy_tension.ogg" fadein 2.0
 
     sys "이제는 감정이 아니라 철저한 전략으로 싸워야 할 때였다.\n나와 천호는 늦은 밤 책상 앞에 머리를 맞대고 1학년부터 3학년까지의 표심을 냉정하게 뜯어보았다."
@@ -391,7 +391,7 @@ label scene_chapter_03:
 
     sys "문제집을 풀다 고개를 든 3학년 형, 누나들의 피곤하고 싸늘한 시선이 쏟아졌다.\n나는 평소처럼 목청을 높이는 대신, 최대한 조용하고 정중한 목소리로 입을 열었다."
 
-    me "기호 2번 회장 후보 김병연, 부회장 후보 김천호입니다."
+    me "기호 2번 회장 후보 김병연, 부회장 후보 맹천호입니다."
     me "선배님들 소중한 시간 뺏어서 정말 죄송합니다. 딱 10초만 들어가겠습니다."
     me "저희 기호 2번이고, 관심 한 번씩만 가져주십시오. 바쁘시니까 공약은 칠판 옆에 조용히 붙여두고 바로 나가겠습니다. 감사합니다!"
 
@@ -403,7 +403,7 @@ label scene_chapter_03:
     # ------------------------------------------------------------------------------
     # 환호 및 박수 효과음 + BGM 상승 전환
     # play sound "audio/sfx_applause_cheer.ogg"
-    play music "audio/bgm_victory_rise.ogg" fadein 1.5
+    # play music "audio/bgm_victory_rise.ogg" fadein 1.5
     with vpunch
 
     sys "내 말이 채 끝나기도 전에 교실 문을 닫고 나오려는 그 찰나——"
@@ -416,7 +416,7 @@ label scene_chapter_03:
     # ==============================================================================
     # 14. 운명의 날: 강당 전교회장 공약발표회 (오프닝으로 연결)
     # ==============================================================================
-    scene bg auditorium_stage with fade
+    scene bg auditorium with fade
 
     sys "그렇게 피 말리는 유세 기간이 지나고——"
     sys "수많은 학생들의 자퇴와 자존심이 걸린 운명의 결승선,\n전교생이 모인 강당에서의 {size=+6}전교회장 공약발표일{/size}이 마침내 밝았다."

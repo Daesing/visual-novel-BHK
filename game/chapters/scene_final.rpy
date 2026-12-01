@@ -17,7 +17,7 @@ label scene_final:
     call speech_stage(last_line="단상 위, 핀 조명 아래에 서서 마이크를 쥐었을 때")
 
     # 단상 위로 걸어 올라가는 발걸음 연출
-    scene bg auditorium_podium with dissolve
+    scene bg auditorium with dissolve
 
     sys "수군거리는 소리가 파도처럼 번졌다."
     sys "저 미친놈이 진짜 나왔네, 쟤 그 삭발한 애 아니야? 하는 수군거림."
@@ -94,7 +94,7 @@ label scene_final:
     sys "3학년에서의 압도적인 승리에 힘입어, 최종 합산 대략 80표 차이."
     sys "나는 기호 1번 옥현을 꺾고, 성수고등학교 전교회장의 자리를 거머쥐게 되었다." with vpunch
 
-    # 맹천호의 축하 반응 (이미지 파일명이 chunho happy.png 인 경우)
+    # 맹천호의 축하 반응
     show chunho happy at center with dissolve
     ch "야, 김병연!! 됐어! 우리가 이겼다고!! 80표 차이다, 미친놈아!!" with hpunch
 
@@ -107,8 +107,7 @@ label scene_final:
     # play sound "audio/glass_clink.ogg"
 
     sys "선거가 끝난 그날 밤, 나는 승태, 천호와 함께 술잔을 기울이며 뒤풀이를 가졌다."
-    sys "물론 우린 고등학생이고 술을 마실 수 없었지만, 워낙에 어릴 때 술을 접했고\n
-    춘천에선 암암리에 마셨기에 크게 문제가 되진 않았다."
+    sys "물론 우린 고등학생이고 술을 마실 수 없었지만, 워낙에 어릴 때 술을 접했고\n춘천에선 암암리에 마셨기에 크게 문제가 되진 않았다."
     sys "그동안 쌓였던 압박감과 긴장이 풀리자, 시원한 술기운이 온몸으로 퍼져 나갔다."
 
     show chunho happy at center with dissolve
@@ -123,7 +122,7 @@ label scene_final:
 
     # 2. 용화의 떠남과 공약 100% 이행
     hide chunho with dissolve
-    scene bg school_hallway with fade
+    scene bg highschool_hallway with fade
 
     sys "하지만 그 기쁨도 잠시였다."
     sys "그 무렵, 나의 가장 친한 친구 용화는 그렇게 고등학교를 떠나게 되었다."
@@ -184,7 +183,7 @@ label scene_final:
         "히든챕터 \"잊을 수 없는 그 날의 기억\"을 플레이한다 ":
             call scene_hidden_chapter
 
-        "발뺌한다":
+        "타이틀로 돌아간다":
             return
     
     
