@@ -14,13 +14,13 @@ label scene_chapter_03:
 
     # 카메라 서서히 줌인 (집중 연출)
     camera:
-        ease 0.8 zoom 1.25 yoffset -40
+        ease 0.8 zoom 1.5 xoffset -500 yoffset -100
 
     sys "{size=+6}학생부종합전형—— 이른바 '학종'.{/size}"
     sys "단순한 시험 점수가 아니라, 학교생활기록부(생기부)에 찍힌 서사와 활동의 밀도로 승부하는 전형."
 
     camera:
-        ease 0.6 zoom 1.0 yoffset 0
+        ease 0.6 zoom 1.0 xoffset 0 yoffset 0
 
     sys "방향이 잡히자 망설임 따위는 없었다.\n그날부터 나는 생기부 한 줄을 채우기 위해서라면 눈앞에 닥치는 건 모조리 집어삼키는 괴물이 되었다."
 
@@ -28,6 +28,7 @@ label scene_chapter_03:
     # 2. 감투 독식: 반장, 국제부 초대부장, 봉사부장
     # ==============================================================================
     scene bg highschool_hallway with fade
+    play music "audio/bgm_suspense_daily.mp3" fadeout 1.5 fadein 1.5
 
     sys "학기 초 반장 선거, 망설임 없이 손을 들고 나가 반장 완장을 찼다."
 
@@ -45,7 +46,7 @@ label scene_chapter_03:
             show chunho normal at center with dissolve
             me "……천호야, 나 방금 너무 센 척했나? 사실 지금 심장 터질 것 같은데."
             ch "야, 방금 전까지 세상 다 집어삼킬 눈빛으로 큰소리쳐놓고 이제 와서 쫄면 어떡하냐?"
-            ch "이미 엎질러진 물이야. 일단 질렀으면 수습은 네 몫이지, 힘내라 설계자님."
+            ch "이미 엎질러진 물이야. 일단 질렀으면 수습은 네 몫이지."
             sys "천호의 어이없다는 팩폭에 정신이 번쩍 들었다. 결국 도망칠 곳은 없었다."
             hide chunho with dissolve
 
@@ -57,7 +58,6 @@ label scene_chapter_03:
     # 3. 1년 전의 설욕: 학생회 재도전과 잔인한 반려
     # ==============================================================================
     scene bg teachers_office with fade
-    # play music "audio/bgm_suspense_daily.ogg" fadeout 1.5 fadein 1.5
 
     sys "그러던 어느 날, 게시판에 붙은 공고문 하나가 시선을 사로잡았다.\n[[제2학기 학생회 임원 모집]."
     sys "순간 1학년 때 복도에서 꽁냥거리다 체육차장 면접에서 어이없이 미끄러졌던 굴욕이 떠올랐다."
@@ -77,9 +77,7 @@ label scene_chapter_03:
     teacher_council "거기에 국제부 동아리 부장에, 봉사부장까지 맡고 있잖아.\n이미 감투가 너무 많아. 학생회까지 하면 감당이 안 돼. 이건 반려할게."
 
     # 서브 베이스 쿵 효과음 + 순간 줌인
-    # play sound "audio/sfx_sub_bass_drop.ogg"
-    camera:
-        ease 0.2 zoom 1.3 yoffset -50
+    play sound "audio/boom.ogg"
 
     sys "머리를 한 대 얻어맞은 듯 멍해졌다."
     sys "‘감투가 너무 많아서 탈락이라고? 면접 기회조차 주지 않고 서류 컷이라고?’"
@@ -91,14 +89,13 @@ label scene_chapter_03:
     # 4. 4시간의 광기: A4 용지 2장을 가득 채운 야망
     # ==============================================================================
     scene bg highschool_classroom with fade
-    # play music "audio/bgm_rage_awakening.ogg" fadein 2.0
 
     sys "하지만…… 포스트잇에 피를 토하듯 복수를 다짐했던 나에게,\n고작 그딴 이유로 멈춰 설 여유 따위는 없었다."
 
     sys "억울함을 곱씹을 새도 없이 빈 교실 책상으로 달려가 A4 용지를 꺼내 들었다."
 
     # 펜 긁는 효과음
-    # play sound "audio/sfx_pen_scratch.ogg"
+    play sound "audio/sfx_pen_scratch.ogg"
 
     sys "‘내가 왜 학생회에 들어가야만 하는가.’\n‘기존 임원들과 무엇이 다르고, 이 학교를 어떻게 바꿀 수 있는가.’"
 
@@ -108,6 +105,7 @@ label scene_chapter_03:
     # ==============================================================================
     # 5. "너 야망이 있구나" — 면접 1등 합격
     # ==============================================================================
+    stop sound fadeout 0.5
     scene bg teachers_office with fade
 
     sys "해 질 무렵, 잉크 냄새가 가시지 않은 A4 두 장을 들고 다시 교무실로 향했다."
@@ -130,10 +128,6 @@ label scene_chapter_03:
 
     sys "그렇게 기적처럼 뚫어낸 면접 기회."
     sys "이미 4시간 동안 논리를 갈고닦은 내 앞에서 면접관들의 질문은 거칠 것이 없었다."
-
-    # 카메라 서서히 줌인
-    camera:
-        ease 0.8 zoom 1.25 yoffset -40
 
     sys "며칠 뒤 발표된 최종 합격자 명단."
     sys "결과는 당연히—— {size=+8}전체 1등 합격.{/size}" with vpunch
@@ -212,11 +206,12 @@ label scene_chapter_03:
     # 9. 베스트 프렌드 천호의 승부수, 그리고 전격 후보 등록
     # ==============================================================================
     scene bg rooftop_sunset with fade
+    play music "audio/bgm awakening.mp3" fadeout 1.0 fadein 1.5
 
     sys "그런데 그날 방과 후——\n초등학교부터 중학교, 고등학교까지 내 인생의 모든 밑바닥과 영광을 함께한 베스트 프렌드, 천호가 나를 옥상으로 불렀다."
 
     # 천호는 핵심 4인 캐릭터이므로 스프라이트 출력
-    show chunho serious at center with dissolve
+    show chunho normal at center with dissolve
 
     ch "야, 김병연. 너 진짜 옥현이 저 새끼 전교회장 되는 꼴 그냥 보고만 있을 거냐?"
     me "야, 어쩔 수 없잖아. 학생회 라인으로 이미 단독 출마 확정인데."
@@ -229,13 +224,13 @@ label scene_chapter_03:
     # 서브 베이스 쿵 효과음 + 줌인
     # play sound "audio/sfx_sub_bass_drop.ogg"
     camera:
-        ease 0.25 zoom 1.3 yoffset -50
+        ease 0.25 zoom 1.3 xoffset -300 yoffset -50
 
     sys "당시 성수고 선거 규정상 전교회장단 출마는 반드시 회장·부회장 2인 1조 세트로만 등록할 수 있었다."
     sys "내 성격을 누구보다 잘 아는 천호가 판을 엎기 위해 직접 러닝메이트를 자처하고 나선 것이었다."
 
     camera:
-        ease 0.6 zoom 1.0 yoffset 0
+        ease 0.6 zoom 1.0 xoffset 0 yoffset 0
 
     hide chunho with dissolve
 
@@ -250,7 +245,6 @@ label scene_chapter_03:
     # 다음 날 전격 등록
     # ------------------------------------------------------------------------------
     scene bg teachers_office with fade
-    # play music "audio/bgm_rage_awakening.ogg" fadeout 1.0 fadein 1.5
 
     sys "결심이 서자 망설임은 사치였다.\n쇠뿔도 단김에 빼라고, 나는 다음 날 아침 1교시가 시작되기도 전에 교무실로 직행해 후보 등록 서류를 내리꽂았다."
 
@@ -263,6 +257,9 @@ label scene_chapter_03:
 
     sys "후보 등록 공고가 붙자마자 학교 전체가 발칵 뒤집혔다."
     sys "그리고 그 소식을 접한 부회장 경쟁 후보 용화는 하얗게 질린 얼굴로 나를 찾아왔다."
+
+    stop music fadeout 1.0
+    $ renpy.pause(0.5)
 
     # 용화 대사 (단역: 스프라이트 없음)
     yh "야, 김병연…… 너 진짜 출마한 거야? 나랑 천호랑 붙는다고?!"
@@ -289,8 +286,8 @@ label scene_chapter_03:
     # 11. 핵심 카드 '승태'의 변심과 새벽의 전화
     # ==============================================================================
     stop music fadeout 1.5
-    scene bg highschool_hallway with fade
     # play music "audio/bgm_suspense_daily.ogg" fadein 2.0
+    scene black with fade
 
     sys "용화의 자퇴 선언으로 판이 흉흉하게 달아오르던 무렵,\n우리 학년에는 양쪽 진영 모두가 눈독을 들이던 거대한 변수가 하나 있었다."
     sys "바로 2학년과 3학년 전체의 인맥을 쥐고 흔드는 핵심 카드, '승태'였다."
@@ -298,17 +295,15 @@ label scene_chapter_03:
     sys "나와 용화 둘 모두와 막역하게 지냈던 승태는\n어느 한쪽의 손을 들어주지 않은 채 철저하게 중립을 지키고 있었다."
     sys "하지만…… 영원할 것 같던 그 균형은, 어이없는 균열 하나로 산산조각이 났다."
 
-    scene bg room_night with fade
-
     sys "승태에게는 3학년 선배 중에 남몰래 진심으로 짝사랑하던 누나가 한 명 있었다."
     sys "그런데…… 용화가 뒤에서 그 누나를 험담하고 깠다는 소문이 승태의 귀에 들어가 버린 것이었다."
     sys "지금 돌이켜보면 사소한 가십에 불과했을지 모르나,\n사랑에 눈이 멀어 있던 열여덟 살 사내놈에게 그것은 믿었던 친구에게 뒤통수를 맞은 치명적인 배신이었다."
 
     # 새벽 전화 진동음
-    # play sound "audio/sfx_phone_vibration.ogg"
-    $ renpy.pause(0.8)
-
+    play sound "audio/phone_ring.ogg"
     sys "그 사실을 알게 된 바로 다음 날 새벽.\n어두운 방 안, 내 휴대폰이 요란하게 울렸다. 발신자는 승태였다."
+    play sound "audio/phone_pickup.ogg"
+    $ renpy.pause(1.0)
 
     me "……여보세요? 승태야, 이 새벽에 무슨 일이야?"
 
@@ -321,7 +316,7 @@ label scene_chapter_03:
     st "너 이번 선거 무조건 이겨야 한다. 내가 2, 3학년 내 인맥 싹 다 끌어모아서 너 밀어줄게."
 
     # 서브 베이스 쿵 효과음 + 줌인
-    # play sound "audio/sfx_sub_bass_drop.ogg"
+    play sound "audio/boom.ogg"
     camera:
         ease 0.25 zoom 1.35 xoffset -280 yoffset -180
 
@@ -415,7 +410,7 @@ label scene_chapter_03:
     # 폭발하는 3학년 교실의 반응
     # ------------------------------------------------------------------------------
     # 환호 및 박수 효과음 + BGM 상승 전환
-    # play sound "audio/sfx_applause_cheer.ogg"
+    play sound "audio/sfx_applause_cheer.ogg"
     # play music "audio/bgm_victory_rise.ogg" fadein 1.5
     with vpunch
 
@@ -429,7 +424,7 @@ label scene_chapter_03:
     # ==============================================================================
     # 14. 운명의 날: 강당 전교회장 공약발표회 (오프닝으로 연결)
     # ==============================================================================
-    scene bg auditorium with fade
+    scene black with fade
 
     sys "그렇게 피 말리는 유세 기간이 지나고——"
     sys "수많은 학생들의 자퇴와 자존심이 걸린 운명의 결승선,\n전교생이 모인 강당에서의 {size=+6}전교회장 공약발표일{/size}이 마침내 밝았다."

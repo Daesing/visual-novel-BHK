@@ -206,14 +206,14 @@ label scene_chapter_02:
 
     $ renpy.pause(1.0)
     # 발소리 효과음
-    # play sound "audio/sfx_footsteps_stairs.ogg"
+    play sound "audio/sfx_footsteps_stairs.ogg"
 
     show chunho serious at center with dissolve
     sys "얼마 지나지 않아, 식판을 비운 천호가 느릿느릿 계단을 밟고 내려왔다."
     sys "계단 밑에 서 있는 나를 발견한 천호의 미간이 찰나에 구겨졌고,\n그는 역시나 못 본 척 고개를 돌린 채 옆을 스쳐 지나가려 했다."
     hide chunho with dissolve
     # 거칠게 팔을 낚아챔
-    # play sound "audio/sfx_grab.ogg"
+    play sound "audio/sfx_grab.ogg"
 
     me "천호야, 진짜 잠깐만! 나 진짜 할 말 있어……!"
 
@@ -360,19 +360,19 @@ label scene_chapter_02:
     $ renpy.pause(1.0)
     
 
-    sj "{size=+4}{color=#c0392b}……너 진짜 너무한다.{/color}{/size}"
+    sj "{size=+4}{color=#c0392b}{cps=10}……너 진짜 너무한다.{/color}{/size}"
     me "……어?"
 
     # 카메라 줌인
     camera:
         ease 0.25 zoom 1.35 xoffset -280 yoffset -180
     play sound "audio/boom.ogg"
-    sj "{size=+6}{color=#c0392b}그깟 시험이 나보다 중요해?!{/color}{/size}"
+    sj "{size=+6}{color=#c0392b}{cps=10}그깟 시험이 나보다 중요해?!{/color}{/size}"
     sj "내가 이렇게 아파서 죽어갈 것 같은데, 넌 그 빌어먹을 시험공부가 먼저야?!"
     sj "됐어. 넌 날 사랑하는 게 아니었어. 끊어!"
 
     # 뚝 끊기는 통화음
-    # play sound "audio/sfx_phone_beep.ogg"
+    play sound "audio/sfx_phone_beep.ogg"
     camera:
         ease 0.5 zoom 1.0 xoffset 0 yoffset 0
 
@@ -400,13 +400,10 @@ label scene_chapter_02:
     sys "눈앞이 흐릿하게 번졌고, 시험지의 지문은 외계어처럼 흩어졌다."
     sys "결과는 말할 것도 없는 대참패였다."
 
-    # 성적표 공개 씬: 묵직한 서브 쿵 효과음
-    # play sound "audio/sfx_sub_thud.ogg"
-    camera:
-        ease 0.3 zoom 1.3 yoffset -50
+    scene black with fade
 
     sys "며칠 뒤 손에 쥐어진 1학년 기말 성적표."
-    sys "내신 평균 등급—— {size=+8}{color=#c0392b}4.9등급.{/color}{/size}"
+    sys "내신 평균 등급{size=+8}{color=#c0392b}{w=1.0} 4.9등급.{/color}{/size}"
 
     with vpunch
     $ renpy.pause(0.5)
@@ -433,8 +430,6 @@ label scene_chapter_02:
 
     sys "플랫폼의 허점과 시세 차익을 노려 상태 좋은 정품을 헐값에 매입하고,\n사진을 그럴싸하게 찍어 제값을 받고 넘기는 식의 쏠쏠한 용돈벌이."
     sys "덕분에 내 옷장에는 팔려 나가기를 기다리는 고가의 스톤아일랜드니, 톰브라운이니 하는 명품들이 수시로 걸려 있었다."
-
-    scene bg highschool_hallway with fade
 
     sys "문제는…… 구매자가 나타나기 전까지 그 명품들을 내가 직접 입고 등교했다는 점이었다."
     sys "내 딴에는 '팔기 전에 잠깐 걸치는 옷'에 불과했지만,\n주변 친구들의 눈에는 매주 다른 명품을 휘감고 나타나는 '돈 많은 놈'으로 비쳤을 터였다."
@@ -467,7 +462,7 @@ label scene_chapter_02:
     me "장난이야, 장난! 내가 널 털어먹을 일 있냐?"
     me "나 그런 거 다 필요 없고, 학교 앞 아리랑 떡볶이 가서 너랑 라볶이에 튀김 한 끼 배 터지게 먹는 게 내 생일 선물이야."
 
-    show seojin normal with dissolve
+    show seojin happy with dissolve
     sj "치…… 진짜지? 난 또 진짜 사달라는 줄 알고 쫄았잖아. 알았어, 떡볶이는 내가 쏜다!"
 
     sys "그렇게 가벼운 웃음과 함께 유쾌하게 넘어간 줄로만 알았다.\n적어도 내 생각엔 그랬다."
@@ -488,6 +483,7 @@ label scene_chapter_02:
 
     # 서진의 목소리만 울려 퍼짐 (싸늘한 앰비언스)
     # play sound "audio/sfx_whisper_gossip.ogg" loop
+    show seojin normal with dissolve
     sj "야, 말도 마. 병연이 걔 내 생일 선물로 꼼데가르송 명품 신발 사달라더라?"
 
     sys "‘뭐? 진짜? 고등학생 여친한테 그걸 사달라고 해?’"
@@ -554,9 +550,9 @@ label scene_chapter_02:
     # 전화 진동음
     
     scene bg waiting_01 with fade
-    #play sound "audio/phone_ring.ogg"
-    $ renpy.pause(2.0)
-    
+    play sound "audio/phone_ring.ogg"
+    $ renpy.pause(3.0)
+    play sound "audio/phone_pickup.ogg"
     sj "……병연아, 혹시 지금 집이야?"
     sj "‘잠깐 볼 수 있어? 너희 집 앞으로 갈게.’"
 
@@ -569,11 +565,11 @@ label scene_chapter_02:
     sys "가로등 불빛 아래 서서 기다린 지 얼마 지나지 않아,\n어둠을 가르고 택시 한 대가 집 앞 골목에 멈춰 섰다."
 
     # 차 문 닫히는 소리
-    # play sound "audio/sfx_car_door.ogg"
+    play sound "audio/sfx_car_door.ogg"
 
     sys "조용히 문을 열고 내린 것은 서진이었다."
 
-    show seojin normal at center with dissolve
+    show seojin outside at center with dissolve
 
     sys "가로등 불빛을 등진 서진이의 얼굴은 전에 없이 굳어 있었고,\n공기 중에는 묘한 긴장감이 감돌았다."
 
@@ -626,7 +622,7 @@ label scene_chapter_02:
     # ------------------------------------------------------------------------------
     # BGM 칼정지 (적막)
     stop music
-    # play sound "audio/sfx_katalk.ogg"
+    play sound "audio/sfx_katalk.ogg"
     scene bg bed_phone_02 with flash
 
     sys "하지만…… 그 의리는 단 며칠 만에 산산조각이 났다."
@@ -635,9 +631,9 @@ label scene_chapter_02:
     # 묵직한 서브 쿵 효과음
     play sound "audio/boom.ogg"
     camera:
-        ease 0.25 zoom 1.4 
+        ease 0.25 zoom 1.4 xoffset -400 yoffset -180
 
-    # play sound "audio/sfx_heartbeat.ogg"
+    play sound "audio/sfx_heartbeat.ogg"
     sys "{size=+6}환승연애.{/size}" with red_flash
     sys "내가 머리를 밀고 스터디카페에서 썩어가는 동안,\n서진이는 이미 다른 놈과 다리를 걸쳐두고 있었던 것이었다."
 
@@ -648,7 +644,7 @@ label scene_chapter_02:
     sys "그 가증스럽고 위선적인 주둥이로 뱉어낸 이별 통보는,\n그저 새 남자로 갈아타기 위한 추악한 명분에 불과했다."
 
     camera:
-        ease 0.8 zoom 1.0 yoffset 0
+        ease 0.5 zoom 1.0 xoffset 0 yoffset 0
 
     sys "살면서 남에게 큰 소리 한번 쳐본 적 없었고, 웬만하면 욕도 입에 담지 않는 나였다."
     sys "하지만 그 순간, 가슴 밑바닥에서부터 억누를 수 없는 용암 같은 분노가 치밀어 올랐다."
@@ -665,14 +661,14 @@ label scene_chapter_02:
     menu:
         "스탠드 불빛 아래 홀로 앉은 독서실 책상. 지금 이 순간, 나는 무엇을 선택할 것인가."
 
-        "붉은 펜을 쥐고 포스트잇에 『차서진 나쁜 XX』를 적는다.":
+        "붉은 펜을 쥐고 포스트잇에 다짐을 적는다.":
             pass
 
         "다 부질없다. 그냥 가방 싸서 PC방이나 가자.":
             jump bad_end_02
 
     # 필기구 거칠게 꺼내는 소리
-    # play sound "audio/sfx_pen_scratch.ogg"
+    play sound "audio/sfx_pen_scratch.ogg"
 
     sys "노란색 포스트잇 한 장을 거칠게 뜯어 책상 정중앙에 붙였다."
     sys "그리고 볼펜을 부러뜨릴 듯이 쥐고, 종이가 찢어지도록 한 글자 한 글자 눌러 담아 써 내려갔다."
@@ -681,6 +677,7 @@ label scene_chapter_02:
     # NVL 모드 전환: 피 끓는 독백과 원문 그대로의 포스트잇
     # ------------------------------------------------------------------------------
     nvl clear
+    stop sound fadeout 0.5
     scene black with fade
     # play music "audio/bgm_rage_awakening.ogg" fadein 2.0
 
@@ -702,9 +699,6 @@ label scene_chapter_02:
     sys "책상 위에 붙은 그 저주의 문장을 쏘아보며 거친 숨을 몰아쉬었다."
     sys "머리끝부터 발끝까지 주체할 수 없는 살의와 분노가 혈관을 타고 질주했다."
 
-    # 카메라 서서히 줌인 (눈빛 집중)
-    camera:
-        ease 1.5 zoom 1.25
 
     sys "중학교 시절, 소년재판정의 차가운 바닥에서 첫 번째 둔기로 대가리를 얻어맞았다면——"
     sys "이날 스터디카페에서 확인한 진실은 내 영혼을 후려친 두 번째 해머였다."

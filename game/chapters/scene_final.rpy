@@ -1,7 +1,5 @@
 label scene_final:
 
-    scene bg auditorium with fade
-
     sys "성수고등학교 강당. 전교생 수백 명의 시선이 단상 위로 쏠려 있다."
     sys "방금 전, 기호 1번 옥현의 공약 발표가 끝났다."
     sys "평소 반듯하고 모범생 이미지였던 옥현마저 이 엄청난 인파 앞에서는 다리가 풀렸는지, 마이크를 잡은 손이 떨리고 중간에 말까지 더듬었다."
@@ -13,7 +11,6 @@ label scene_final:
 
     call speech_announce
 
-    call speech_doubt
     call speech_stage(last_line="단상 위, 핀 조명 아래에 서서 마이크를 쥐었을 때")
 
     # 단상 위로 걸어 올라가는 발걸음 연출
@@ -58,8 +55,7 @@ label scene_final:
     sys "단순한 학생회장 선거가 아니라, 진짜 목숨을 건 판으로 끌고 들어가는 순간이었다."
 
     scene bg student_council_room with fade
-    # 시계 초침 소리 등 긴장감 있는 효과음이 있다면 주석 해제 후 사용
-    # play sound "audio/clock_ticking.ogg" loop
+    play sound "audio/clock_ticking.ogg" loop
 
     sys "그 이후, 본격적인 투표가 시작되었다."
     sys "각 반을 돌며 투표함이 채워지는 동안, 내가 할 수 있는 건 그저 긴장하며 학생회실에서 기도하는 것뿐이었다."
@@ -71,7 +67,7 @@ label scene_final:
 
     # 다음 날 개표 시작
     scene bg counting_room with dissolve
-    # stop sound
+    stop sound
 
     sys "다음 날, 마침내 개표가 시작되었다."
     sys "한 표, 두 표. 차가운 종이 스치는 소리와 함께 투표 결과가 집계되기 시작했다."
@@ -247,9 +243,9 @@ label ending_letter:
     nvl clear
     nvl hide dissolve
 
-    "후임" "형 인생의 1막을 이렇게나마 담아봤는데 재밌게 하셨을지 모르겠네요. 밖에서도 늘 꽃길만 걸으시고, 나중에 시간 맞으면 꼭 밖에서 맛있는 거 먹으면서 또 봅시다!"
-    "후임" "내일이 바로 크리스마스인데 따뜻한 연말 잘 보내시고, 곧 다가올 2027년 새해 복도 많이 받으세요!"
-    "후임" "PS. 내년에 결혼하시면 청첩장 꼭 보내주셔야 합니다. 무조건 보러 갈게요!"
+    "대성" "형 인생의 1막을 이렇게나마 담아봤는데 재밌게 하셨을지 모르겠네요. 밖에서도 늘 꽃길만 걸으시고, 나중에 시간 맞으면 꼭 밖에서 맛있는 거 먹으면서 또 봅시다!"
+    "대성" "내일이 바로 크리스마스인데 따뜻한 연말 잘 보내시고, 곧 다가올 2027년 새해 복도 많이 받으세요!"
+    "대성" "PS. 전역하고 나중에 결혼하시면 청첩장 꼭 보내주셔야 합니다. 무조건 보러 갈게요!"
 
     scene black with fade
     centered "[[2026. 12. 24. 병장 김병연 만기 전역을 진심으로 축하합니다 - Fin.]"

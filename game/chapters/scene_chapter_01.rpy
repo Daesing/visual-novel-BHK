@@ -265,7 +265,7 @@ label scene_chapter_01:
     scene bg courtroom with fade
     sys "차가운 공기, 양측 소송대리인의 딱딱하고 메마른 변론이 오가는 동안\n나는 고개를 처박은 채 내 숨소리조차 제대로 내지 못했다."
     # 판사의 발언
-    # play sound "audio/gavel_bang.ogg"
+    play sound "audio/gavel_bang.ogg"
     judge "피고인!!!"
     with vpunch # 화면 흔들림 연출
     sys "높다란 판사석에서 내려다보는 차가운 시선이 정수리에 내리꽂혔다."

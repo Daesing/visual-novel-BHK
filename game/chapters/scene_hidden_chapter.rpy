@@ -16,7 +16,7 @@ label scene_hidden_chapter:
 
     # 부모님 동선 확인 (빠른 전화 연출)
     sys "전화를 끊자마자 나는 머릿속을 빠르게 굴리며 곧바로 아빠와 엄마에게 전화를 걸었다."
-    # play sound "audio/phone_dial.ogg"
+    play sound "audio/phone_dial.ogg"
     me "어, 아빠. 오늘 몇 시쯤 들어오셔? 아, 일 때문에 사무실에 계신다고?"
     me "응, 알겠어. 엄마는? 교회 권사 모임? 아, 늦게 들어오시는구나. 알겠어!"
 

@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — BHK_lifestory (성수고 피카레스크)
 
-> 최종 분석 기준: `D:\Daesing\visual-novel-BHK\game\` 전수 조사 (`.rpy` 12개, 배경 45개, 캐릭터 스프라이트 11개, 오디오 18개)
+> 최종 분석 기준: `D:\Daesing\visual-novel-BHK\game\` 전수 조사 (`.rpy` 12개, 배경 45개, 캐릭터 스프라이트 11개, 오디오 28개)
 
 ---
 
@@ -31,7 +31,7 @@ D:\Daesing\visual-novel-BHK\
     ├── images\
     │   ├── background\              # 배경 및 컷신성 이미지 (45개: 전원 1920x1080 .webp)
     │   └── character\               # 캐릭터 스탠딩 스프라이트 (11개: chunho 5, seojin 6 / 700x1000 RGBA, .webp 10 + .png 1)
-    ├── audio\                       # BGM 7개 + SFX 11개 (총 18개: 전원 .ogg)
+    ├── audio\                       # BGM 7개 + SFX 21개 (총 28개: 전원 .ogg)
     ├── gui\                         # GUI 이미지 리소스 (`main_menu.png` 1920x1080, `overlay/main_menu.png` 672x1080, `textbox.png` 1640x230, `namebox.png` 80x40, 다크 차콜·앰버 골드 `button/choice_*`·`button/slot_*`)
     ├── cache\ / saves\ / tl\ / libs\ # 엔진 런타임·세이브·번역·라이브러리 폴더
 ```
@@ -44,7 +44,7 @@ D:\Daesing\visual-novel-BHK\
 | 배경 이미지 | `game/images/background/` | 45 | `bg ` 접두사, 전원 `1920x1080 .webp` 통일 |
 | 이벤트 CG (`cg_`) | `game/images/` | 0 | 현재 `cg_` 접두사 파일 없음 |
 | 캐릭터 스프라이트 | `game/images/character/` | 11 | `chunho` 5종, `seojin` 6종 (`seojin outside.webp` 포함) |
-| 오디오 | `game/audio/` | 18 | BGM 7 + SFX 11 (전원 `.ogg` 통일, 전부 활성 사용) |
+| 오디오 | `game/audio/` | 28 | BGM 7 + SFX 21 (전원 `.ogg` 통일, 전부 활성 사용) |
 
 ---
 
@@ -179,11 +179,11 @@ flowchart TD
 
 ### 4.4 오디오 현황
 
-- **보유 파일 (18개 — 전원 `.ogg` 통일, 전부 활성 사용, 미사용 0개):**
+- **보유 파일 (28개 — 전원 `.ogg` 통일, 전부 활성 사용, 미사용 0개):**
   - BGM (7개): `bgm_daily.ogg`, `bgm_dark.ogg`, `bgm_main_menu.ogg`, `bgm_mystery.ogg`, `bgm_pcbang.ogg`, `bgm_sad.ogg`, `bisang.ogg`
-  - SFX/Ambience (11개): `boom.ogg`, `crowded.ogg`, `door_slam_close.ogg`, `door_slam_open.ogg`, `doorlock_open.ogg`, `footsteps_stage.ogg`, `keyboard.ogg`(전역 콜백), `phone_pickup.ogg`, `phone_ring.ogg`, `sfx_click.ogg`, `sfx_heartbeat.ogg`
-- **활성 오디오 누락:** **0종** (`scene_final.rpy:150`의 `audio/main_menu.mp3` 오기 → `audio/bgm_main_menu.ogg` 수정 완료)
-- **주석 처리된 미구현 오디오 호출:** 총 **35종 / 52곳** (`bgm_school_life.ogg`, `bgm_troubled_romance.ogg`, `bgm_suspense_daily.ogg`, `bgm_victory_rise.ogg`, `sfx_car_brake.ogg`, `sfx_katalk.ogg`, `sfx_heartbeat.ogg`, `sfx_pen_slam.ogg` 등 챕터 1~히든 전반에 산재).
+  - SFX/Ambience (21개): `boom.ogg`, `clock_ticking.ogg`, `crowded.ogg`, `door_slam_close.ogg`, `door_slam_open.ogg`, `doorlock_open.ogg`, `footsteps_stage.ogg`, `gavel_bang.ogg`, `keyboard.ogg`(전역 콜백), `phone_dial.ogg`, `phone_pickup.ogg`, `phone_ring.ogg`, `sfx_applause_cheer.ogg`, `sfx_car_door.ogg`, `sfx_click.ogg`, `sfx_footsteps_stairs.ogg`, `sfx_grab.ogg`, `sfx_heartbeat.ogg`, `sfx_katalk.ogg`, `sfx_pen_scratch.ogg`, `sfx_phone_beep.ogg`
+- **활성 오디오 누락:** **0종** (단, 로컬 미커밋 변경분 `scene_final.rpy:149`의 `audio/main_menu.mp3` 확인 필요)
+- **주석 처리된 미구현 오디오 호출:** 총 **20종 / 33곳** (`bgm_school_life.ogg`, `bgm_troubled_romance.ogg`, `bgm_suspense_daily.ogg`, `bgm_victory_rise.ogg`, `sfx_car_brake.ogg`, `sfx_pen_slam.ogg` 등 챕터 1~히든 전반에 산재).
 
 ---
 
@@ -218,10 +218,13 @@ flowchart TD
   - `game/audio/` `.mp3` 7종을 `.ogg`로 일괄 변환·원본 정리 (총 18종 `.ogg` 통일)
   - `game/images/character/seojin outside.jpg` 외곽 flood-fill 투명화 후 `700x1000 RGBA .webp` 변환·원본 삭제
   - `options.rpy`, `screens.rpy`, `scene_chapter_02.rpy`, `scene_final.rpy`, `scene_hidden_chapter.rpy` 내 오디오 경로 8곳 `.ogg` 전환 (`scene_final.rpy:150` 누락 경로 수정 포함)
+- [x] **신규 SFX 10종 일괄 `.ogg` 변환 및 스크립트 적용:**
+  - `game/audio/` 신규 `.mp3` 10종(`clock_ticking`, `gavel_bang`, `phone_dial`, `sfx_applause_cheer`, `sfx_car_door`, `sfx_footsteps_stairs`, `sfx_grab`, `sfx_katalk`, `sfx_pen_scratch`, `sfx_phone_beep`)을 `.ogg`로 변환·원본 정리 (총 28종 `.ogg` 통일, 미사용 0개)
+  - 5개 챕터(`scene_chapter_01~03.rpy`, `scene_final.rpy`, `scene_hidden_chapter.rpy`) 주석 처리 호출 13곳(신규 11곳 + 기존 보유 `phone_ring.ogg`/`sfx_heartbeat.ogg` 2곳) 활성화 및 루프/장시간 효과음(`clock_ticking.ogg`, `sfx_pen_scratch.ogg`) 정지 구문 반영
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.
 2. **미사용 스프라이트 2개:** `game/images/character/seojin angry.webp`, `game/images/character/seojin outside.webp` (보존 중).
 3. **`screens.rpy` `chapter_select` 버튼 스타일 중복:** 5개 `textbutton`의 반복 속성을 `style_prefix` 등으로 단순화 가능.
 4. **소소한 코드 일관성:** `scene_chapter_01.rpy:75`(`hide chunho normal`), `scene_chapter_02.rpy:437,446`(동일 배경 중복 전환), `$renpy.pause(...)` 공백 스타일, 미등록 화자 `"첫째 누나"` `Character` 등록 여부.
-5. **주석 처리된 미구현 오디오 47곳:** 추후 사운드 제작 계획에 따라 활성화 또는 일괄 정리 검토.
+5. **주석 처리된 미구현 오디오 33곳:** 추후 사운드 제작 계획에 따라 활성화 또는 일괄 정리 검토.
