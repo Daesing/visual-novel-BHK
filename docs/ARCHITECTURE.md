@@ -12,11 +12,11 @@ D:\Daesing\visual-novel-BHK\
 ├── docs\
 │   └── ARCHITECTURE.md              # 본 문서 (아키텍처 및 에셋 현황)
 └── game\
-    ├── script.rpy                   # 메인 진입점 (label start) 및 챕터 라우터
-    ├── definition.rpy               # 캐릭터(17명), 전역 변수(2개), 타건음 콜백, 공용 Transform·전환 효과
-    ├── options.rpy                  # 게임 메타데이터, 메인메뉴 BGM 정지 콜백(config.label_callbacks), 트랜지션, text_cps, 빌드 설정
+    ├── script.rpy                   # 메인 진입점 (`label start`), 챕터 라우터, 손편지 보너스 엔딩 (`label ending_letter`)
+    ├── definition.rpy               # 캐릭터(17명), 전역 변수(4개), 타건음 콜백, 공용 Transform·전환 효과
+    ├── options.rpy                  # 게임 메타데이터, 메인메뉴 BGM 정지 콜백(config.label_callbacks, `ending_letter` 예외), 트랜지션, text_cps, 빌드 설정
     ├── gui.rpy                      # 다크 차콜·앰버 골드 톤 GUI 설정 (Pretendard-Medium.otf, 본문 #f1f3f5, 버튼 #e9ecef, 호버/선택 #ffd43b, 비활성 #868e96, 플로팅 대사창 240px·yalign 0.96)
-    ├── screens.rpy                  # Ren'Py 기본 스크린 + 다크 차콜/앰버 골드 전수 통일(`confirm`, `choice`, `nvl`, `notify`, `skip_indicator`, `file_slots`, `history`, `help`, `chapter_select`, `game_menu`, `main_menu`, 플로팅 대사창)
+    ├── screens.rpy                  # Ren'Py 기본 스크린 + 다크 차콜/앰버 골드 전수 통일(`confirm`, `choice`, `nvl`, `notify`, `skip_indicator`, `file_slots`, `history`, `help`, `chapter_select`, `password_input_modal`, `game_menu`, `main_menu`, 플로팅 대사창)
     ├── fonts\
     │   └── Pretendard-Medium.otf    # 본문/이름/UI 공용 한글 폰트 (활성 적용)
     ├── SourceHanSansLite.ttf        # 기존 기본 폰트 (보존)
@@ -29,6 +29,7 @@ D:\Daesing\visual-novel-BHK\
     │   ├── scene_final.rpy          # 마지막장: 전교회장 당선 및 엔딩 (192줄)
     │   └── scene_hidden_chapter.rpy # 히든 챕터: 잊을 수 없는 그 날의 기억 (220줄)
     ├── images\
+    │   ├── end_letter.webp          # 엔딩 보너스 손편지 이미지 (1920x1080 .webp)
     │   ├── background\              # 배경 및 컷신성 이미지 (45개: 전원 1920x1080 .webp)
     │   └── character\               # 캐릭터 스탠딩 스프라이트 (11개: chunho 5, seojin 6 / 700x1000 RGBA, .webp 10 + .png 1)
     ├── audio\                       # BGM 7개 + SFX 21개 (총 28개: 전원 .ogg)
@@ -42,7 +43,7 @@ D:\Daesing\visual-novel-BHK\
 | --- | --- | ---: | --- |
 | 스크립트 | `game/*.rpy`, `game/chapters/*.rpy` | 12 | 코어 5 + 챕터 7 |
 | 배경 이미지 | `game/images/background/` | 45 | `bg ` 접두사, 전원 `1920x1080 .webp` 통일 |
-| 이벤트 CG (`cg_`) | `game/images/` | 0 | 현재 `cg_` 접두사 파일 없음 |
+| 보너스/CG 이미지 | `game/images/` | 1 | `end_letter.webp` (`1920x1080 .webp`, `ending_letter` 전용) |
 | 캐릭터 스프라이트 | `game/images/character/` | 11 | `chunho` 5종, `seojin` 6종 (`seojin outside.webp` 포함) |
 | 오디오 | `game/audio/` | 28 | BGM 7 + SFX 21 (전원 `.ogg` 통일, 전부 활성 사용) |
 
@@ -56,6 +57,11 @@ D:\Daesing\visual-novel-BHK\
 flowchart TD
     Title["타이틀 화면 (screen main_menu)"] -->|"시작하기: Start()"| Start["label start (script.rpy)"]
     Title -->|"챕터 선택: ShowMenu('chapter_select')"| ChSelect["screen chapter_select (screens.rpy)"]
+    Title -->|"persistent.ending_cleared == False: 🔒 ??? (비활성)"| Title
+    Title -->|"persistent.ending_cleared == True: 🔓 대성이의 편지"| PwModal["screen password_input_modal (261224)"]
+    PwModal -->|"일치: persistent.letter_unlocked = True"| EndingLetter["label ending_letter (script.rpy: end_letter + 대성 멘트 + 전역 축하)"]
+    Title -->|"if persistent.letter_unlocked: 바로 실행"| EndingLetter
+    EndingLetter -->|return| Title
 
     Start -->|call| Opening["label scene_opening"]
     Opening -->|call| Common1["speech_announce → speech_stage → speech_doubt"]
@@ -70,9 +76,8 @@ flowchart TD
     Final -->|"NORMAL END (찌질함은 영원하다)"| EndTitle
     Final --> ClearFlag["$ persistent.clear = True"]
     ClearFlag -->|"선택: 히든챕터 플레이"| Hidden["label scene_hidden_chapter"]
-    ClearFlag -->|"선택: 타이틀로 돌아간다"| EndingLetter["label ending_letter (전역 축하 에필로그)"]
-    Hidden -->|call| EndingLetter
-    EndingLetter -->|return| EndTitle["타이틀 복귀"]
+    ClearFlag -->|"선택: 타이틀로 돌아간다 (ending_cleared + 비밀번호 안내)"| EndTitle["타이틀 복귀"]
+    Hidden -->|"ending_cleared + 비밀번호 안내 → return"| EndTitle
 
     ChSelect -->|"[Stop('music', fadeout=1.0), Start('scene_chapter_01~03 / scene_final')]"| DirectPlay["해당 챕터 단독 실행 후 return → 타이틀"]
     ChSelect -->|"if persistent.clear"| Hidden
@@ -83,17 +88,17 @@ flowchart TD
 | 레이블명 | 정의 위치 | 호출 위치 | 역할 |
 | --- | --- | --- | --- |
 | `start` | `script.rpy:5` | 메인 메뉴 `Start()` | 전체 선형 스토리 순차 `call` 라우터 |
+| `ending_letter` | `script.rpy:27` | `screens.rpy:310,1741` (`Start`) | 손편지(`images/end_letter.webp`) 전체화면 감상 + `"대성"` 마무리 멘트 + 전역 축하 문구 후 타이틀 복귀 |
 | `scene_opening` | `chapters/scene_opening.rpy:1` | `script.rpy:11` | 프롤로그 (강당 연설 콜드 오픈 및 내면 독백) |
-| `speech_announce` | `chapters/scene_speech_common.rpy:6` | `scene_opening.rpy:5`, `scene_final.rpy:14` | 사회자 호명 및 강당 함성 공통 연출 |
-| `speech_stage` | `chapters/scene_speech_common.rpy:15` | `scene_opening.rpy:6`, `scene_final.rpy:17` | 단상 등단 및 발걸음 연출 (`last_line` 인자 지원) |
-| `speech_doubt` | `chapters/scene_speech_common.rpy:27` | `scene_opening.rpy:11`, `scene_final.rpy:16` | 암전 정적 및 내면 독백 공통 연출 |
-| `scene_chapter_01` | `chapters/scene_chapter_01.rpy:1` | `script.rpy:14`, `screens.rpy:1630` | 1장: 삼육초, 가출, 자전거 절도, 소년재판, 보호관찰소 |
-| `scene_chapter_02` | `chapters/scene_chapter_02.rpy:1` | `script.rpy:17`, `screens.rpy:1637` | 2장: 성수고 입학, 차서진 연애, 4.9등급, 환승이별·각성 |
-| `scene_chapter_03` | `chapters/scene_chapter_03.rpy:1` | `script.rpy:20`, `screens.rpy:1644` | 3장: 학종·학생회 1등 합격, 전교회장 자퇴빵, 3학년 유세 |
-| `scene_final` | `chapters/scene_final.rpy:1` | `script.rpy:23`, `screens.rpy:1651` | 마지막장: 공약발표, 개표 승리, 뒤풀이, 현재 회고 및 `persistent.clear` 해금 |
-| `scene_hidden_chapter` | `chapters/scene_hidden_chapter.rpy:1` | `scene_final.rpy:210`, `screens.rpy:1719` | 히든 챕터: 고1 여름방학 에피소드 (`persistent.clear` 해금 대상) |
-| `bad_end_01` | `chapters/scene_final.rpy:219` | `scene_final.rpy:33` (`jump`) | BAD END 01: 전교생 앞 이불킥 엔딩 (강당 연설 돌발 자폭 → 타이틀 복귀) |
-| `ending_letter` | `chapters/scene_final.rpy:236` | `scene_final.rpy:213`, `scene_hidden_chapter.rpy:215` (`call`) | 전역 축하 감동 에필로그 (본편 진엔딩 종료 분기 및 히든 챕터 클리어 직후 실행 → 타이틀 복귀) |
+| `speech_announce` | `chapters/scene_speech_common.rpy:6` | `scene_opening.rpy:5`, `scene_final.rpy:12` | 사회자 호명 및 강당 함성 공통 연출 |
+| `speech_stage` | `chapters/scene_speech_common.rpy:15` | `scene_opening.rpy:6`, `scene_final.rpy:14` | 단상 등단 및 발걸음 연출 (`last_line` 인자 지원) |
+| `speech_doubt` | `chapters/scene_speech_common.rpy:27` | `scene_opening.rpy:11` | 암전 정적 및 내면 독백 공통 연출 |
+| `scene_chapter_01` | `chapters/scene_chapter_01.rpy:1` | `script.rpy:14`, `screens.rpy:1694` | 1장: 삼육초, 가출, 자전거 절도, 소년재판, 보호관찰소 |
+| `scene_chapter_02` | `chapters/scene_chapter_02.rpy:1` | `script.rpy:17`, `screens.rpy:1701` | 2장: 성수고 입학, 차서진 연애, 4.9등급, 환승이별·각성 |
+| `scene_chapter_03` | `chapters/scene_chapter_03.rpy:1` | `script.rpy:20`, `screens.rpy:1708` | 3장: 학종·학생회 1등 합격, 전교회장 자퇴빵, 3학년 유세 |
+| `scene_final` | `chapters/scene_final.rpy:1` | `script.rpy:23`, `screens.rpy:1715` | 마지막장: 공약발표, 개표 승리, 뒤풀이, 현재 회고 및 `persistent.clear`·`persistent.ending_cleared` 해금 |
+| `scene_hidden_chapter` | `chapters/scene_hidden_chapter.rpy:1` | `scene_final.rpy:206`, `screens.rpy:1724` | 히든 챕터: 고1 여름방학 에피소드 (`persistent.clear` 해금 대상, 종료 시 `persistent.ending_cleared` 설정) |
+| `bad_end_01` | `chapters/scene_final.rpy:216` | `scene_final.rpy:30` (`jump`) | BAD END 01: 전교생 앞 이불킥 엔딩 (강당 연설 돌발 자폭 → 타이틀 복귀) |
 | `bad_end_02` | `chapters/scene_chapter_02.rpy:729` | `scene_chapter_02.rpy:672` (`jump`) | BAD END 02: PC방 밤샘과 재수 엔딩 (배신 직후 도피 → 타이틀 복귀) |
 
 > **참고:** `chapter_select`에서 `Start("scene_chapter_01")` 등으로 챕터를 직접 시작할 경우, 해당 레이블이 `return`으로 끝나므로 다음 챕터로 이어지지 않고 타이틀로 복귀합니다. 또한 `scene_opening`은 `speech_announce → speech_stage → speech_doubt` 순으로, `scene_final`은 `speech_announce → speech_doubt → speech_stage` 순으로 호출합니다. `bad_end_02`는 본편 `call` 체인 중 3장으로 넘어가지 않도록 `$ renpy.full_restart()`로 타이틀에 복귀하며, `scene_final`의 `bad_end_01`과 `NORMAL END`는 `return`으로 타이틀에 복귀합니다(히든 챕터 `persistent.clear` 해금은 진엔딩 루트 유지).
@@ -129,19 +134,21 @@ flowchart TD
 
 - `renpy.music.register_channel("type_sfx", mixer="sfx", loop=True)` (`definition.rpy`)
 - `play_typing_sound` (`definition.rpy`): `config.all_character_callbacks`에 등록되어 모든 캐릭터(NVL 포함) 대사 출력 시 `audio/keyboard.ogg` 재생, 출력 종료(`slow_done`, `end`) 시 `fadeout=0.1` 정지.
-- `stop_main_menu_bgm` (`options.rpy`): `config.label_callbacks`에 등록되어 메인메뉴 관련 레이블(`_` 접두사, `"main_menu"` 포함, `main_menu` 전역 변수 활성 상태)을 제외한 어떤 레이블로 진입하든 `config.main_menu_music`이 재생 중이면 `fadeout=1.0`으로 페이드아웃 정지. (`screens.rpy` `chapter_select` 버튼의 `Stop("music", fadeout=1.0)`과 함께 이중 안전장치 구성)
+- `stop_main_menu_bgm` (`options.rpy`): `config.label_callbacks`에 등록되어 메인메뉴 관련 레이블(`_` 접두사, `"main_menu"` 포함, `main_menu` 전역 변수 활성 상태) 및 손편지 보너스 엔딩(`"ending_letter"`)을 제외한 어떤 레이블로 진입하든 `config.main_menu_music`이 재생 중이면 `fadeout=1.0`으로 페이드아웃 정지. (`screens.rpy` `chapter_select` 버튼의 `Stop("music", fadeout=1.0)`과 함께 이중 안전장치 구성)
 
 ### 3.3 NVL 스타일 현황
 
 - `screens.rpy`의 `nvl_window` 배경(PC 및 `small` 변형)을 밝은 기본 이미지(`gui/nvl.png`)에서 다크 반투명 배경(`Solid("#0d0f17e6")`)으로 교체했으며, `nvl_button_text` 대비 색상(`#e9ecef` / `#ffd43b` / `#868e96`)을 명시했습니다.
-- 실제 사용처는 `chapters/scene_chapter_02.rpy:677-687` (`nvl_sys` 3줄 + `nvl clear`) 및 `chapters/scene_final.rpy:240-248` (`ending_letter` 내 `nvl_narrator` 5줄 + `nvl clear` + `nvl hide dissolve`) 두 곳입니다.
+- 실제 사용처는 `chapters/scene_chapter_02.rpy:677-687` (`nvl_sys` 3줄 + `nvl clear`) 한 곳입니다.
 
 ### 3.4 변수 목록 (`default` / `persistent` / 주요 `define`)
 
 | 종류 | 변수명 | 선언 위치 | 초기값 | 사용 현황 |
 | --- | --- | --- | --- | --- |
 | `default` | `bike_choice` | `definition.rpy:51` | `""` | `scene_chapter_01.rpy:178,183,190` (1장 분기 1회 사용 후 미참조) |
-| `default` (`persistent`) | `persistent.clear` | `definition.rpy:52` | `False` | `scene_final.rpy:179`에서 `True` 설정, `screens.rpy:1654`에서 히든 챕터 버튼 해금 조건으로 참조 |
+| `default` (`persistent`) | `persistent.clear` | `definition.rpy:52` | `False` | `scene_final.rpy:200`에서 `True` 설정, `screens.rpy:1718`에서 히든 챕터 버튼 해금 조건으로 참조 |
+| `default` (`persistent`) | `persistent.ending_cleared` | `definition.rpy:53` | `False` | `scene_final.rpy:209`, `scene_hidden_chapter.rpy:215`에서 `True` 설정, `screens.rpy:309`에서 메인메뉴 `🔒 ???` → `🔓 대성이의 편지` 해금 조건으로 참조 |
+| `default` (`persistent`) | `persistent.letter_unlocked` | `definition.rpy:54` | `False` | `screens.rpy:310,1739`에서 비밀번호(`261224`) 해제 완료 여부 저장 및 `Start("ending_letter")` 직행 조건으로 참조 |
 | `default` | `preferences.text_cps` | `options.rpy:200` | `35` | 기본 텍스트 출력 속도 (중복 선언 정리 완료) |
 | `default` | `preferences.afm_time` | `options.rpy:119` | `15` | 기본 자동 넘김 지연 시간 |
 | `define` | `config.name` / `build.name` | `options.rpy:14, 38` | `"BHK_lifestory"` | 게임 타이틀 및 빌드명 |
@@ -209,9 +216,11 @@ flowchart TD
   - 선택지 2 (`scene_final.rpy:26` → `label bad_end_01` at `:218`): 강당 연설 직전 마이크 자폭 분기 (`[BAD END 01. 전교생 앞 이불킥 엔딩]`)
   - 선택지 3 (`scene_chapter_02.rpy:665` → `label bad_end_02` at `:729`): 스터디카페 포스트잇 각성 직전 도피 분기 (`[BAD END 02. PC방 밤샘과 재수 엔딩]`, `bg pc_bang` 활용)
   - 선택지 4 (`scene_final.rpy:176`): 결말 정리 직전 마지막 한마디 분기 (진엔딩 및 `persistent.clear` 해금 유지 vs `[NORMAL END. 찌질함은 영원하다]`)
-- [x] **전역 축하 감동 에필로그(`label ending_letter`) 추가 (새 파일 미생성):**
-  - `chapters/scene_final.rpy:236`에 메인메뉴 책상 배경(`gui/main_menu.png`)·`config.main_menu_music` 수미상관, `nvl_narrator` 편지 5줄(`nvl clear` + `nvl hide dissolve`), `"후임"` 일반 대사창 마무리, 최종 축하 문구(`centered`) 구성으로 정의
-  - 본편 진엔딩 `"타이틀로 돌아간다"` 분기(`scene_final.rpy:213`) 및 히든 챕터 클리어 직후(`scene_hidden_chapter.rpy:215`)에 `call ending_letter` 연결 (배드/노멀 엔딩 미호출, 히든 챕터 연속 플레이 시 중복 재생 방지)
+- [x] **텍스트 에필로그 폐지 및 손편지 잠금/비밀번호/보너스 엔딩 시스템 구현 (새 파일 미생성):**
+  - 기존 `chapters/scene_final.rpy`의 NVL 텍스트 에필로그(`label ending_letter`) 전면 제거, 진엔딩(`scene_final.rpy:209`) 및 히든엔딩(`scene_hidden_chapter.rpy:215`) 종료 시 `persistent.ending_cleared = True` 설정 및 비밀번호(`261224`) 안내 `centered` 출력
+  - `definition.rpy`에 `persistent.ending_cleared`·`persistent.letter_unlocked` 추가, `screens.rpy` `navigation`(`if main_menu:`)에 잠금 비활성 버튼(`🔒 ???`) / 해금 버튼(`🔓 대성이의 편지`) 및 비밀번호 검증 모달 `screen password_input_modal` 구현
+  - `script.rpy:27`에 `label ending_letter` 리뉴얼(`config.main_menu_music` `if_changed` 유지 + `options.rpy` `stop_main_menu_bgm` 예외 처리, `images/end_letter.webp` 전체화면 감상, `"대성"` 마무리 멘트 3줄, 최종 전역 축하 문구 출력 후 타이틀 복귀)
+  - `game/images/end_letter.jpg`(`2752x1536`)을 `game/images/end_letter.webp`(`1920x1080 .webp`)로 변환·원본 정리 및 `script.rpy` 경로 동기화 완료
 
 - [x] **리소스 규격 일괄 통일 및 코드 경로 호환성 정비:**
   - `game/images/background/` 비규격 19종(`.jpg` 18, `.png` 1)을 `1920x1080 .webp`로 일괄 변환·원본 정리 (총 45종 규격 통일)

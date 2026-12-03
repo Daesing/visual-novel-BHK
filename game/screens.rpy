@@ -306,6 +306,11 @@ screen navigation():
             textbutton _("시작하기") action Start()
             textbutton _("챕터 선택") action ShowMenu("chapter_select")
 
+            if persistent.ending_cleared:
+                textbutton _("🔓 대성이의 편지") action (Start("ending_letter") if persistent.letter_unlocked else Show("password_input_modal"))
+            else:
+                textbutton _("🔒 ???") action None
+
         else:
 
             textbutton _("대사록") action ShowMenu("history")
@@ -1726,3 +1731,80 @@ screen chapter_select():
             text_idle_color "#e9ecef"
             text_hover_color "#ffd43b"
             action Return()
+
+
+init python:
+    def _check_letter_pw(pw):
+        if pw == "261224":
+            persistent.letter_unlocked = True
+            renpy.save_persistent()
+            renpy.run([Hide("password_input_modal"), Start("ending_letter")])
+        else:
+            sc = renpy.get_screen("password_input_modal")
+            if sc:
+                sc.scope["pw_error"] = True
+            renpy.restart_interaction()
+
+    class _LetterPwInput(ScreenVariableInputValue):
+        def enter(self):
+            _check_letter_pw(self.get_text())
+
+
+screen password_input_modal():
+    modal True
+    zorder 200
+
+    default pw_input = ""
+    default pw_error = False
+
+    add Solid("#000000b3")
+
+    frame:
+        background Solid("#141722f5")
+        padding (60, 50)
+        align (0.5, 0.5)
+        xsize 680
+
+        vbox:
+            xalign 0.5
+            spacing 28
+
+            text "비밀번호를 입력하세요." size 34 color "#ffd43b" bold True xalign 0.5
+
+            frame:
+                background Solid("#0d0f17")
+                xsize 360
+                ysize 72
+                xalign 0.5
+                padding (20, 12)
+
+                input:
+                    id "pw"
+                    value _LetterPwInput("pw_input", default=True, returnable=False)
+                    allow "0123456789"
+                    length 6
+                    color "#ffd43b"
+                    size 38
+                    xalign 0.5
+                    yalign 0.5
+
+            if pw_error:
+                text "비밀번호가 일치하지 않습니다." size 24 color "#ff6b6b" xalign 0.5
+
+            hbox:
+                xalign 0.5
+                spacing 90
+
+                textbutton _("확인"):
+                    text_size 28
+                    text_idle_color "#e9ecef"
+                    text_hover_color "#ffd43b"
+                    action Function(_check_letter_pw, pw_input)
+
+                textbutton _("취소"):
+                    text_size 28
+                    text_idle_color "#adb5bd"
+                    text_hover_color "#ffd43b"
+                    action Hide("password_input_modal")
+
+    key "game_menu" action Hide("password_input_modal")

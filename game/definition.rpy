@@ -50,6 +50,8 @@ define teacher_council = Character("학생회 담당 교사")
 # 전역 상태 변수
 default bike_choice = ""  # 1장 자전거 사건 경찰 통화 응답 ("honest" / "lie")
 default persistent.clear = False
+default persistent.ending_cleared = False
+default persistent.letter_unlocked = False
 
 # 공용 Transform (캐릭터 감정 모션)
 transform bounce:

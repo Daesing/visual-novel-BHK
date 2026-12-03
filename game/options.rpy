@@ -63,7 +63,7 @@ define config.main_menu_music = "audio/bgm_main_menu.ogg"
 
 init python:
     def stop_main_menu_bgm(name, abnormal):
-        if name.startswith("_") or "main_menu" in name or main_menu:
+        if name.startswith("_") or "main_menu" in name or name == "ending_letter" or main_menu:
             return
         if config.main_menu_music and renpy.music.get_playing(channel="music") == config.main_menu_music:
             renpy.music.stop(channel="music", fadeout=1.0)

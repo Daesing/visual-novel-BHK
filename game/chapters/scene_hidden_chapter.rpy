@@ -209,8 +209,9 @@ label scene_hidden_chapter:
     sys "사실 그날 이후 엄마와 누나 사이에 어떤 대화가 오갔는지는, 아직까지도 정확한 진실을 알 수 없다."
     sys "다만 확실한 건— 그 아찔했던 한여름의 대참사 덕분에, 나는 조금 더 일찍 어른이 되는 법을 배웠다는 것이다."
 
-    # 히든 챕터 종료 및 에필로그 연결 후 타이틀 복귀
+    # 히든 챕터 종료 후 보너스 메뉴 해금 안내 및 타이틀 복귀
     scene black with fade
     centered "{size=+10}HIDDEN CHAPTER CLEAR{/size}\n\n잊을 수 없는 그날의 기록"
-    call ending_letter
+    $ persistent.ending_cleared = True
+    centered "{color=#ffd43b}[[CLEAR! 모든 이야기가 기록되었습니다]{/color}\n\n메인화면에 보너스 메뉴가 해금되었습니다.\n비밀번호 : {b}{color=#ffd43b}261224{/color}{/b}"
     return
