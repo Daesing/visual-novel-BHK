@@ -444,7 +444,7 @@ label scene_chapter_02:
     # 14. 다가온 생일, 꼼데가르송 농담과 아리랑 떡볶이
     # ==============================================================================
     scene bg highschool_hallway with fade
-    play music "audio/bgm_daily.mp3" fadein 1.5
+    play music "audio/bgm_daily.ogg" fadein 1.5
 
     sys "어느덧 서진이와도 계절을 함께하며 꽤나 돈독하고 깊은 사이가 되었을 무렵,\n내 생일이 찾아왔다."
 
@@ -688,7 +688,7 @@ label scene_chapter_02:
     nvl_sys "{cps=15}그저 내가 할 수 있는 유일한 복수는,\n좋은 대학에 가서 누구보다 성공한 삶을 사는 것뿐."
 
     # 가장 거칠고 날것의 문장: 붉은색 강조 및 섬광 연출
-    play sound "audio/sfx_heartbeat.mp3"
+    play sound "audio/sfx_heartbeat.ogg"
     nvl_sys "{cps=10}{size=+8}{color=#c0392b}차서진 나쁜 씨발X.{/color}{/size}" with red_flash
 
     nvl clear

@@ -55,13 +55,13 @@ label scene_hidden_chapter:
     sys "엄마와 아빠의 동향은 완벽하게 파악해 놨지만... 평소 집에 잘 붙어 있지 않던 누나들의 귀가 시간까지는 계산에 넣지 못했던 것이다."
 
     # 청각적 대비 (집중 vs 현관 소리)
-    play sound "audio/doorlock_open.mp3"
+    play sound "audio/doorlock_open.ogg"
     sys "그때, 저 멀리 현관 쪽에서 작게 띠리릭— 하고 도어락이 열리는 소리가 울렸다."
     sys "그러나 귓가를 울리는 심장 박동과 서로의 거친 신음에 파묻혀, 그 불길한 전조는 우리 둘 중 누구의 귀에도 닿지 못했다."
     sys "복도를 가로질러 내 방문 앞까지 다가오는 발소리조차 눈치채지 못한 채, 우리는 어느덧 가장 격렬한 절정을 향해 달려가고 있었다."
 
     # 0.1초의 정적 후 터지는 대참사 (vpunch + hpunch 교차 타격)
-    play sound "audio/door_slam_open.mp3"
+    play sound "audio/door_slam_open.ogg"
     scene bg bedroom with vpunch
     sys "바로 그 순간— 내 방문이 쾅—! 하고 거칠게 열렸다." with vpunch
 
@@ -80,7 +80,7 @@ label scene_hidden_chapter:
     sys "우리는 비명조차 지르지 못한 채, 마치 시간이 멈춘 것처럼 그 자리에서 그대로 석상처럼 굳어버렸다."
 
     # 정적을 깨는 쾅! 소리
-    play sound "audio/door_slam_close.mp3"
+    play sound "audio/door_slam_close.ogg"
     sys "그 영원 같던 1초의 정적이 깨진 건, 누나의 다급한 손길이었다." with vpunch
     sys "누나는 비명 대신 숨을 들이켜며 문을 열자마자 곧바로 쾅—! 하고 닫아버렸고, 다급한 발소리를 남긴 채 자기 방으로 도망치듯 사라졌다."
 
@@ -209,7 +209,8 @@ label scene_hidden_chapter:
     sys "사실 그날 이후 엄마와 누나 사이에 어떤 대화가 오갔는지는, 아직까지도 정확한 진실을 알 수 없다."
     sys "다만 확실한 건— 그 아찔했던 한여름의 대참사 덕분에, 나는 조금 더 일찍 어른이 되는 법을 배웠다는 것이다."
 
-    # 히든 챕터 종료 및 타이틀 복귀
+    # 히든 챕터 종료 및 에필로그 연결 후 타이틀 복귀
     scene black with fade
     centered "{size=+10}HIDDEN CHAPTER CLEAR{/size}\n\n잊을 수 없는 그날의 기록"
+    call ending_letter
     return

@@ -59,7 +59,16 @@ define config.has_voice = True
 ## 처리를 제거하십시오. 이 파일은 중지되거나 다른 파일이 재생 될 때까지 계속 재
 ## 생합니다.
 
-define config.main_menu_music = "audio/bgm_main_menu.mp3"
+define config.main_menu_music = "audio/bgm_main_menu.ogg"
+
+init python:
+    def stop_main_menu_bgm(name, abnormal):
+        if name.startswith("_") or "main_menu" in name or main_menu:
+            return
+        if config.main_menu_music and renpy.music.get_playing(channel="music") == config.main_menu_music:
+            renpy.music.stop(channel="music", fadeout=1.0)
+
+    config.label_callbacks.append(stop_main_menu_bgm)
 
 
 ## 번역 ##########################################################################

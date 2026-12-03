@@ -147,7 +147,7 @@ label scene_final:
     # 3. 현재 시점 복귀 — 소주 한 잔과 회고 (엔딩)
     scene bg izakaya with fade
     # 잔 따르는 소리 등 잔잔한 BGM 전환 추천
-    play music "audio/main_menu.mp3" fadein 2.0
+    play music "audio/bgm_main_menu.ogg" fadein 2.0
 
     sys "......"
     sys "그리고 다시, 현재의 나로 돌아왔다."
@@ -210,6 +210,7 @@ label scene_final:
             call scene_hidden_chapter
 
         "타이틀로 돌아간다":
+            call ending_letter
             return
     
     
@@ -230,5 +231,27 @@ label bad_end_01:
 
     scene black with fade
     centered "[[BAD END 01. 전교생 앞 이불킥 엔딩]"
+    return
+
+label ending_letter:
+    scene expression "gui/main_menu.png" with fade
+    play music config.main_menu_music fadein 2.0
+
+    nvl clear
+    nvl_narrator "{cps=28}학창시절의 치열하고 엉뚱했던 시간들을 지나,\n어느새 국방의 의무를 마치고 새로운 출발선 앞에 선 형의 이야기를 이렇게 게임으로 만들어봤어요."
+    nvl_narrator "{cps=28}처음 들어왔을 때 아무것도 모르던 저를 이것저것 잘 챙겨주셔서 진짜 고마웠습니다."
+    nvl_narrator "{cps=28}친해지면서 제가 평소 버릇없이 굴거나 선 넘은 적도 꽤 많았는데,\n그때마다 별말 없이 웃으면서 다 받아주셔서 늘 감사한 마음이었어요."
+    nvl_narrator "{cps=28}같이 놀아주고 맛있는 밥도 많이 사주신 덕분에,\n돌이켜보면 짧은 시간이었지만 형이랑 같이 있어서 정말 재밌고 든든하게 지냈던 것 같습니다."
+    nvl_narrator "{cps=28}이제 지긋지긋한 이곳을 벗어나 진짜 민간인이 되셨네요.\n{color=#ffd43b}2026년 12월 24일, 크리스마스이브 전역 진심으로 축하드립니다!{/color}"
+
+    nvl clear
+    nvl hide dissolve
+
+    "후임" "형 인생의 1막을 이렇게나마 담아봤는데 재밌게 하셨을지 모르겠네요. 밖에서도 늘 꽃길만 걸으시고, 나중에 시간 맞으면 꼭 밖에서 맛있는 거 먹으면서 또 봅시다!"
+    "후임" "내일이 바로 크리스마스인데 따뜻한 연말 잘 보내시고, 곧 다가올 2027년 새해 복도 많이 받으세요!"
+    "후임" "PS. 내년에 결혼하시면 청첩장 꼭 보내주셔야 합니다. 무조건 보러 갈게요!"
+
+    scene black with fade
+    centered "[[2026. 12. 24. 병장 김병연 만기 전역을 진심으로 축하합니다 - Fin.]"
     return
 

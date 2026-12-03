@@ -344,7 +344,7 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
-    activate_sound "audio/sfx_click.mp3"
+    activate_sound "audio/sfx_click.ogg"
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
@@ -1680,34 +1680,34 @@ screen chapter_select():
 
         null height 20
 
-        # 각 버튼 클릭 시 해당 챕터의 label로 즉시 게임 시작
+        # 각 버튼 클릭 시 메인메뉴 BGM을 페이드아웃하고 해당 챕터의 label로 즉시 게임 시작
         textbutton "CHAPTER 01 : 철없던 시절과 소년재판소":
             xalign 0.5
             text_size 32
             text_idle_color "#e9ecef"
             text_hover_color "#ffd43b"
-            action Start("scene_chapter_01")
+            action [Stop("music", fadeout=1.0), Start("scene_chapter_01")]
 
         textbutton "CHAPTER 02 : 성수고 입학과 지독한 첫사랑":
             xalign 0.5
             text_size 32
             text_idle_color "#e9ecef"
             text_hover_color "#ffd43b"
-            action Start("scene_chapter_02")
+            action [Stop("music", fadeout=1.0), Start("scene_chapter_02")]
 
         textbutton "CHAPTER 03 : 전설의 성수고 전교회장 자퇴빵":
             xalign 0.5
             text_size 32
             text_idle_color "#e9ecef"
             text_hover_color "#ffd43b"
-            action Start("scene_chapter_03")
+            action [Stop("music", fadeout=1.0), Start("scene_chapter_03")]
 
         textbutton "CHAPTER FINAL : 전교회장 당선 및 엔딩":
             xalign 0.5
             text_size 32
             text_idle_color "#e9ecef"
             text_hover_color "#ffd43b"
-            action Start("scene_final")
+            action [Stop("music", fadeout=1.0), Start("scene_final")]
 
         # 엔딩 클리어(persistent.clear) 시 히든 챕터 해금
         if persistent.clear:
@@ -1716,7 +1716,7 @@ screen chapter_select():
                 text_size 32
                 text_idle_color "#e9ecef"
                 text_hover_color "#ffd43b"
-                action Start("scene_hidden_chapter")
+                action [Stop("music", fadeout=1.0), Start("scene_hidden_chapter")]
 
         null height 30
 

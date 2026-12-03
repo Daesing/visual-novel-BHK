@@ -130,6 +130,12 @@
                 "settings": {
                     "foreground": "#c0392b"
                 }
+            },
+            {
+                "scope": "renpy.meta.color.#ffd43b",
+                "settings": {
+                    "foreground": "#ffd43b"
+                }
             }
         ]
     }
