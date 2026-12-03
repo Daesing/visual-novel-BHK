@@ -393,7 +393,7 @@ label scene_chapter_02:
     sys "밤새 물수건을 갈아주고, 약을 먹이고, 투정 어린 손을 잡아주며 뜬눈으로 밤을 지새웠다."
     sys "시곗바늘이 새벽 4시, 5시를 넘어갈 때마다\n머릿속에서 내일 풀어야 할 공식들이 모래알처럼 스르륵 빠져나가는 것이 느껴졌다."
 
-    scene bg highschool_desk with fade
+    scene bg highschool_test with fade
 
     sys "다음 날 아침."
     sys "세수도 제대로 하지 못한 퀭한 눈으로 시험장에 털썩 주저앉았다."

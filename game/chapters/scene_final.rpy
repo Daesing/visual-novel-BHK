@@ -147,7 +147,7 @@ label scene_final:
     # 3. 현재 시점 복귀 — 소주 한 잔과 회고 (엔딩)
     scene bg izakaya with fade
     # 잔 따르는 소리 등 잔잔한 BGM 전환 추천
-    # play music "audio/ending_bgm.ogg" fadein 2.0
+    play music "audio/main_menu.mp3" fadein 2.0
 
     sys "......"
     sys "그리고 다시, 현재의 나로 돌아왔다."
