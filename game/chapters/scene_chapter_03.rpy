@@ -4,7 +4,7 @@ label scene_chapter_03:
     # 1. 엎질러진 물, 그리고 '학종'이라는 돌파구
     # ==============================================================================
     scene bg highschool_classroom with fade
-    # play music "audio/bgm_school_life.ogg" fadein 2.0
+    play music "audio/bgm_suspense_daily.mp3" fadeout 1.5 fadein 1.5
 
     sys "스터디카페 책상에 저주의 포스트잇을 박아 넣은 뒤, 계절이 바뀌어 2학년이 되었다."
     sys "뼈를 깎는 심정으로 펜을 잡았지만, 1학년 때 처참하게 말아먹은 내신 성적표는\n이미 엎질러진 물처럼 주워 담을 수가 없었다."
@@ -28,7 +28,6 @@ label scene_chapter_03:
     # 2. 감투 독식: 반장, 국제부 초대부장, 봉사부장
     # ==============================================================================
     scene bg highschool_hallway with fade
-    play music "audio/bgm_suspense_daily.mp3" fadeout 1.5 fadein 1.5
 
     sys "학기 초 반장 선거, 망설임 없이 손을 들고 나가 반장 완장을 찼다."
 
@@ -123,8 +122,7 @@ label scene_chapter_03:
     teacher_council "좋다. 네 그 독기 인정해주마. 내일 면접장에 들어와."
 
     # 면접 합격 연출
-    scene bg highschool_hallway with fade
-    # play music "audio/bgm_victory_rise.ogg" fadeout 1.5 fadein 1.5
+    scene bg student_council_room with fade
 
     sys "그렇게 기적처럼 뚫어낸 면접 기회."
     sys "이미 4시간 동안 논리를 갈고닦은 내 앞에서 면접관들의 질문은 거칠 것이 없었다."
@@ -177,15 +175,8 @@ label scene_chapter_03:
     ok "야, 솔직히 이 학교에 우리 말고 학생회 할 만한 인재가 어딨냐?"
     ok "성수고 진짜 개쉽다니까. 어차피 단독 후보라 내가 전교회장 확정이야, 확정."
 
-    # 카메라 줌인 (분노 억누름)
-    camera:
-        ease 0.25 zoom 1.25 yoffset -40
-
     sys "‘저딴 쓰레기 같은 마인드를 가진 놈이 우리 학교의 얼굴이 된다고?’"
     sys "피가 거꾸로 솟는 듯한 불쾌감이 목구멍까지 치밀어 올랐다."
-
-    camera:
-        ease 0.5 zoom 1.0 yoffset 0
 
     # ------------------------------------------------------------------------------
     # 박 선생님의 은밀한 제안
@@ -206,7 +197,7 @@ label scene_chapter_03:
     # 9. 베스트 프렌드 천호의 승부수, 그리고 전격 후보 등록
     # ==============================================================================
     scene bg rooftop_sunset with fade
-    play music "audio/bgm awakening.mp3" fadeout 1.0 fadein 1.5
+    play music "audio/bgm awakening.mp3" fadeout 1.0 fadein 1.0
 
     sys "그런데 그날 방과 후——\n초등학교부터 중학교, 고등학교까지 내 인생의 모든 밑바닥과 영광을 함께한 베스트 프렌드, 천호가 나를 옥상으로 불렀다."
 
