@@ -480,7 +480,7 @@ label scene_chapter_02:
 
     # 서진의 목소리만 울려 퍼짐 (싸늘한 앰비언스)
     # play sound "audio/sfx_whisper_gossip.ogg" loop
-    show seojin normal with dissolve
+    show seojin angry with dissolve
     sj "야, 말도 마. 병연이 걔 내 생일 선물로 꼼데가르송 명품 신발 사달라더라?"
 
     sys "‘뭐? 진짜? 고등학생 여친한테 그걸 사달라고 해?’"

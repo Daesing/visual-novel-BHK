@@ -31,7 +31,7 @@ D:\Daesing\visual-novel-BHK\
     ├── images\
     │   ├── end_letter.webp          # 엔딩 보너스 손편지 이미지 (1920x1080 .webp)
     │   ├── background\              # 배경 및 컷신성 이미지 (45개: 전원 1920x1080 .webp)
-    │   └── character\               # 캐릭터 스탠딩 스프라이트 (11개: chunho 5, seojin 6 / 700x1000 RGBA, .webp 10 + .png 1)
+    │   └── character\               # 캐릭터 스탠딩 스프라이트 (11개: chunho 5, seojin 6 / 전원 700x1000 RGBA .webp)
     ├── audio\                       # BGM 7개 + SFX 21개 (총 28개: 전원 .ogg)
     ├── gui\                         # GUI 이미지 리소스 (`main_menu.png` 1920x1080, `overlay/main_menu.png` 672x1080, `textbox.png` 1640x230, `namebox.png` 80x40, 다크 차콜·앰버 골드 `button/choice_*`·`button/slot_*`)
     ├── cache\ / saves\ / tl\ / libs\ # 엔진 런타임·세이브·번역·라이브러리 폴더
@@ -178,10 +178,10 @@ flowchart TD
 
 ### 4.3 캐릭터 스탠딩 스프라이트 현황
 
-- **보유 파일 (11개, 전원 `700x1000 RGBA`):**
+- **보유 파일 (11개, 전원 `700x1000 RGBA .webp`):**
   - `chunho`: `normal`(4회), `serious`(6회), `angry`(2회), `sad`(1회), `happy`(3회) — **전부 사용** (`.webp`)
-  - `seojin`: `happy`(4회), `normal`(4회), `sad`(2회), `shy`(1회, `.png`), **`angry`(0회 — 미사용)**, **`outside`(0회 — 미사용, `.webp` 투명화 완료)**
-- **미사용 스프라이트 (2개):** `game/images/character/seojin angry.webp`, `game/images/character/seojin outside.webp`
+  - `seojin`: `happy`(4회), `normal`(3회), `sad`(2회), `shy`(1회), `angry`(1회), **`outside`(0회 — 미사용)** (전원 `.webp`)
+- **미사용 스프라이트 (1개):** `game/images/character/seojin outside.webp`
 - **누락된 스프라이트 호출 (1종):** `pe_senior` (`scene_chapter_02.rpy:296` `show pe_senior`, `303` `hide pe_senior`)
 
 ### 4.4 오디오 현황
