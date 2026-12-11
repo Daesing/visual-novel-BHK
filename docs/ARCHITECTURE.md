@@ -174,7 +174,7 @@ flowchart TD
 ### 4.2 이벤트 컷신 (`cg_`) 현황
 
 - 현재 `game/images/` 내 `cg_` 접두사를 가진 파일은 **0개**입니다.
-- 실제 컷신 성격의 이미지(`bg court_summon.webp`, `bg police_call.webp`, `bg park_call.webp`, `bg alley_wait_02.webp`, `bg bed_phone_01.webp`, `bg bed_phone_02.webp`, `bg study_cafe_desk_01~03.webp` 등)는 모두 `images/background/`에 `bg ` 접두사(`1920x1080 .webp`)로 저장·호출되고 있습니다.
+- 실제 컷신 성격의 이미지(`bg court_summon.webp`, `bg police_call.webp`, `bg park_sunset 02.webp`, `bg alley_wait_02.webp`, `bg bed_phone_01.webp`, `bg bed_phone_02.webp`, `bg study_cafe_desk_01~03.webp` 등)는 모두 `images/background/`에 `bg ` 접두사(`1920x1080 .webp`)로 저장·호출되고 있습니다.
 
 ### 4.3 캐릭터 스탠딩 스프라이트 현황
 
@@ -230,6 +230,9 @@ flowchart TD
 - [x] **신규 SFX 10종 일괄 `.ogg` 변환 및 스크립트 적용:**
   - `game/audio/` 신규 `.mp3` 10종(`clock_ticking`, `gavel_bang`, `phone_dial`, `sfx_applause_cheer`, `sfx_car_door`, `sfx_footsteps_stairs`, `sfx_grab`, `sfx_katalk`, `sfx_pen_scratch`, `sfx_phone_beep`)을 `.ogg`로 변환·원본 정리 (총 28종 `.ogg` 통일, 미사용 0개)
   - 5개 챕터(`scene_chapter_01~03.rpy`, `scene_final.rpy`, `scene_hidden_chapter.rpy`) 주석 처리 호출 13곳(신규 11곳 + 기존 보유 `phone_ring.ogg`/`sfx_heartbeat.ogg` 2곳) 활성화 및 루프/장시간 효과음(`clock_ticking.ogg`, `sfx_pen_scratch.ogg`) 정지 구문 반영
+- [x] **배경 이미지 교체분 19종 `1920x1080 .webp` 일괄 변환 및 동기화:**
+  - `game/images/background/` 교체 `.jpeg` 19종(`2720x1530`)을 `1920x1080 .webp`로 일괄 변환·원본 삭제 (총 45종 전원 `1920x1080 .webp` 통일)
+  - `scene_chapter_02.rpy`의 `bg park_sunset 01`/`02` 호출과 파일명 100% 매칭 검증 완료 (누락 0개, 미사용 0개)
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.

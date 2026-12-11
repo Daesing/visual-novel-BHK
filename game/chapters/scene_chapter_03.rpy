@@ -12,6 +12,7 @@ label scene_chapter_03:
     sys "'정량적인 내신 100%% 전형으로는 절대 인서울 문턱조차 밟을 수 없다.'"
     sys "살길을 찾아 미친 듯이 입시 요강을 뒤지던 내 눈에,\n단 하나의 거대한 활로가 들어왔다."
 
+    stop music
     # 카메라 서서히 줌인 (집중 연출)
     camera:
         ease 0.8 zoom 1.5 xoffset -500 yoffset -100
@@ -202,7 +203,7 @@ label scene_chapter_03:
     sys "그런데 그날 방과 후——\n초등학교부터 중학교, 고등학교까지 내 인생의 모든 밑바닥과 영광을 함께한 베스트 프렌드, 천호가 나를 옥상으로 불렀다."
 
     # 천호는 핵심 4인 캐릭터이므로 스프라이트 출력
-    show chunho normal at center with dissolve
+    show chunho serious at center with dissolve
 
     ch "야, 김병연. 너 진짜 옥현이 저 새끼 전교회장 되는 꼴 그냥 보고만 있을 거냐?"
     me "야, 어쩔 수 없잖아. 학생회 라인으로 이미 단독 출마 확정인데."
@@ -231,6 +232,8 @@ label scene_chapter_03:
         "쇠뿔도 단김에 뺀다. 판을 뒤엎기로 결심한다.":
             sys "밤새 머릿속이 뜨겁게 달아올랐다.\n이대로 옥현에게 학교를 넘겨준다면 평생 후회할 것 같았다."
             sys "‘그래, 한 번 붙어보자. 누가 진짜 성수고의 주인인지 겨뤄보자고.’"
+
+    stop music fadeout 1.0
 
     # ------------------------------------------------------------------------------
     # 다음 날 전격 등록
@@ -265,7 +268,7 @@ label scene_chapter_03:
 
     # 음악 정지 + 충격 연출
     stop music
-
+    play sound "audio/boom.ogg"
     yh "{size=+6}{color=#c0392b}이번 선거에서 지면…… 나 진짜 학교 자퇴한다.{/color}{/size}" with vpunch
 
     $ renpy.pause(0.5)

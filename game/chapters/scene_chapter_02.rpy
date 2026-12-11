@@ -65,7 +65,7 @@ label scene_chapter_02:
     # ==============================================================================
     # 4. 해 질 무렵 놀이터, 그네 위의 전화
     # ==============================================================================
-    scene bg park_sunset with fade
+    scene bg park_sunset 01 with fade
     # play music "audio/bgm_sunset_calm.ogg" fadeout 1.5 fadein 1.5
 
     sys "어느 노을이 짙게 깔리던 늦은 오후."
@@ -76,7 +76,7 @@ label scene_chapter_02:
     window hide
     play sound "audio/phone_ring.ogg"
     $ renpy.pause(1.0)
-    scene bg park_call with dissolve
+    scene bg park_sunset 02 with dissolve
     $ renpy.pause(0.8)
     sys "주머니에서 울리는 휴대폰.\n화면에 뜬 이름은 다름 아닌 '차서진'이었다."
     stop sound fadeout 0.5
@@ -568,7 +568,7 @@ label scene_chapter_02:
 
     show seojin outside at center with dissolve
 
-    sys "가로등 불빛을 등진 서진이의 얼굴은 전에 없이 굳어 있었고,\n공기 중에는 묘한 긴장감이 감돌았다."
+    sys "가로등 불빛을 등진 서진이의 눈에서는 눈물이 흐르고 있었고,\n공기 중에는 묘한 긴장감이 감돌았다."
 
     sj "……병연아."
     me "어, 서진아. 이 시간에 여기까지 웬일이야?"
