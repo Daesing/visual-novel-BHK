@@ -7,18 +7,24 @@ label scene_hidden_chapter:
 
     sys "2018년 8월 8일(18일이었나)."
     sys "우리 집 근처 청소년수련관에서 내 전 여자친구 차서진의 공연이 있던 날."
-    sys "공연 시작 몇 시간 전, 서진이에게 연락이 왔다." 
-    
-    sj "자기야, 나 오늘 공연 있는데 잠깐 자기 집에서 쉬다 가도 돼?"
+    play sound "audio/phone_ring.ogg"
+    sys "공연 시작 몇 시간 전, 서진이에게 연락이 왔다."
+    stop sound
+    play sound "audio/phone_pickup.ogg"
+    $renpy.pause(1.0)
+    me "어 서진아 왜 전화했어?"
+    sj "병연아, 나 오늘 공연 있는데 잠깐 자기 집에서 쉬다 가도 돼?"
     
     sys "우리 집 근처이기도 했고 나도 공연을 보러 갈 생각이었으니, 당연히 우리 집으로 오라고 했다."
     me "응, 그래 서진아. 공연 전까지 우리 집 와서 잠깐 쉬다가 가."
 
     # 부모님 동선 확인 (빠른 전화 연출)
-    sys "전화를 끊자마자 나는 머릿속을 빠르게 굴리며 곧바로 아빠와 엄마에게 전화를 걸었다."
     play sound "audio/phone_dial.ogg"
+    sys "전화를 끊자마자 나는 머릿속을 빠르게 굴리며 곧바로 아빠와 엄마에게 전화를 걸었다."
+    stop sound
+    $renpy.pause(1.0)
     me "어, 아빠. 오늘 몇 시쯤 들어오셔? 아, 일 때문에 사무실에 계신다고?"
-    me "응, 알겠어. 엄마는? 교회 권사 모임? 아, 늦게 들어오시는구나. 알겠어!"
+    me "응, 엄마는? 교회 권사 모임? 아, 늦게 들어오시는구나. 알겠어!"
 
     sys "완벽했다. 아빠는 일 때문에 사무실에, 엄마는 교회 권사 모임에 나가셔서 당분간 집에 아무도 들어오지 않는다는 것을 확인했다."
     sys "나는 안심하고 서진이를 집으로 들였다."
@@ -33,7 +39,7 @@ label scene_hidden_chapter:
     sys "서진이가 우리 집에 도착했고, 처음에는 평소와 다름없이 소소한 얘기들을 나누며 시간을 보내고 있었다."
     sys "하지만 적막한 집 안, 단둘이 마주 앉아 있는 공간의 온도는 평소와 사뭇 달랐다."
 
-    show seojin normal at center with dissolve
+    show seojin shy at center with dissolve
     sj "......"
     me "......"
 
@@ -42,7 +48,6 @@ label scene_hidden_chapter:
     sys "어느새 대화는 잦아들었고, 가까워진 숨결 끝에 우리는 자연스럽게 서로의 체온을 나누기 시작했다..."
 
     # 분위기 암전 연출 (수위 조절 및 다음 사건 암시)
-    hide seojin with dissolve
     scene black with fade
 
     sys "시간이 얼마나 흘렀는지도 모른 채, 좁은 방 안은 두 사람의 가쁜 숨소리와 살결이 부딪히는 소리만으로 가득 찼다."
@@ -56,23 +61,24 @@ label scene_hidden_chapter:
 
     # 청각적 대비 (집중 vs 현관 소리)
     play sound "audio/doorlock_open.ogg"
-    sys "그때, 저 멀리 현관 쪽에서 작게 띠리릭— 하고 도어락이 열리는 소리가 울렸다."
+    sys "그때, 저 멀리 현관 쪽에서 작게 철컥 하고 현관문이 열리는 소리가 울렸다."
     sys "그러나 귓가를 울리는 심장 박동과 서로의 거친 신음에 파묻혀, 그 불길한 전조는 우리 둘 중 누구의 귀에도 닿지 못했다."
     sys "복도를 가로질러 내 방문 앞까지 다가오는 발소리조차 눈치채지 못한 채, 우리는 어느덧 가장 격렬한 절정을 향해 달려가고 있었다."
 
     # 0.1초의 정적 후 터지는 대참사 (vpunch + hpunch 교차 타격)
     play sound "audio/door_slam_open.ogg"
-    scene bg bedroom with vpunch
+    scene bg bedroom_2 with vpunch
     sys "바로 그 순간— 내 방문이 쾅—! 하고 거칠게 열렸다." with vpunch
-
     sys "방문을 열면 침대가 정면으로 세로로 길게 놓여 있는 구조."
     sys "숨을 곳도, 가릴 틈도 없었다." with hpunch
     sys "심지어 그 순간의 나는 실오라기 하나 걸치지 않은, 말 그대로 완전한 알몸 상태였다."
 
+    show sister surprised_1 at center with dissolve
     sys "이불조차 헝클어져 바닥에 나뒹구는 침대 위, 적나라하게 얽혀 있던 나와—"
     sys "방문 손잡이를 쥔 채 멈춰 선 첫째 누나의 시선이, 허공에서 정면으로 부딪혔다." with hpunch
 
     me "......?!"
+    show sister surprised_2 at center with dissolve
     "첫째 누나" "......!!"
 
     sys "공기가 얼어붙었다. 방 안의 열기가 단 0.1초 만에 영하로 곤두박질치는 기분."
@@ -81,6 +87,7 @@ label scene_hidden_chapter:
 
     # 정적을 깨는 쾅! 소리
     play sound "audio/door_slam_close.ogg"
+    scene bg bedroom_1 with dissolve
     sys "그 영원 같던 1초의 정적이 깨진 건, 누나의 다급한 손길이었다." with vpunch
     sys "누나는 비명 대신 숨을 들이켜며 문을 열자마자 곧바로 쾅—! 하고 닫아버렸고, 다급한 발소리를 남긴 채 자기 방으로 도망치듯 사라졌다."
 
@@ -95,7 +102,7 @@ label scene_hidden_chapter:
 
     # 누나 방으로 화면 전환
     scene bg sister_room with fade
-    # play sound "audio/door_open.ogg"
+
 
     sys "조심스럽게 누나 방 문을 열었을 때, 나를 기다리고 있던 건—"
     sys "8월 한여름 무더위인데도 불구하고, 이불을 머리끝까지 푹 뒤집어쓰고 있는 누나였다."
@@ -117,13 +124,14 @@ label scene_hidden_chapter:
     # 이불을 걷고 일어나는 누나
     sys "숨 막히는 정적 속에서, 잠시 뒤 이불이 걷혔다."
     sys "목까지 새빨개진 얼굴로 일어난 누나가, 차마 내 눈을 제대로 마주치지 못한 채 낮은 목소리로 입을 열었다."
-
+    
+    show sister shy at center with dissolve
     "첫째 누나" "......하아. 일단 쟤부터 빨리 보내. 지금 당장." with hpunch
 
     me "어, 알겠어! 금방 보내고 다시 올게!"
 
     # 서진이를 배웅하는 짧은 씬 전환
-    scene bg bedroom with dissolve
+    scene bg bedroom_1 with dissolve
     show seojin sad at center with dissolve
 
     me "서진아, 미안한데 일단 먼저 공연장 가 있어야겠다. 내가 이따 연락할게."
@@ -139,6 +147,7 @@ label scene_hidden_chapter:
     sys "큰누나와 나는 무려 10살 차이. 내게 큰누나는 단순한 누나를 넘어, 어릴 때부터 나를 업어 키운 거의 엄마와도 같은 존재였다."
     sys "심장을 졸이며 처분을 기다리던 그때, 누나가 한숨을 푹 내쉬며 의외의 첫마디를 꺼냈다."
 
+    show sister normal at center with dissolve
     "첫째 누나" "......병연아, 맥주 한 잔 할까?" with hpunch
 
     me "......어?"

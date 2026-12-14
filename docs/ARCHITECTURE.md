@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — BHK_lifestory (성수고 피카레스크)
 
-> 최종 분석 기준: `D:\Daesing\visual-novel-BHK\game\` 전수 조사 (`.rpy` 12개, 배경 45개, 캐릭터 스프라이트 11개, 오디오 28개)
+> 최종 분석 기준: `D:\Daesing\visual-novel-BHK\game\` 전수 조사 (`.rpy` 12개, 배경 46개, 캐릭터 스프라이트 15개, 오디오 28개)
 
 ---
 
@@ -30,8 +30,8 @@ D:\Daesing\visual-novel-BHK\
     │   └── scene_hidden_chapter.rpy # 히든 챕터: 잊을 수 없는 그 날의 기억 (220줄)
     ├── images\
     │   ├── end_letter.webp          # 엔딩 보너스 손편지 이미지 (1920x1080 .webp)
-    │   ├── background\              # 배경 및 컷신성 이미지 (45개: 전원 1920x1080 .webp)
-    │   └── character\               # 캐릭터 스탠딩 스프라이트 (11개: chunho 5, seojin 6 / 전원 700x1000 RGBA .webp)
+    │   ├── background\              # 배경 및 컷신성 이미지 (46개: 전원 1920x1080 .webp)
+    │   └── character\               # 캐릭터 스탠딩 스프라이트 (15개: chunho 5, seojin 6, sister 4 / 전원 700x1000 RGBA .webp)
     ├── audio\                       # BGM 7개 + SFX 21개 (총 28개: 전원 .ogg)
     ├── gui\                         # GUI 이미지 리소스 (`main_menu.png` 1920x1080, `overlay/main_menu.png` 672x1080, `textbox.png` 1640x230, `namebox.png` 80x40, 다크 차콜·앰버 골드 `button/choice_*`·`button/slot_*`)
     ├── cache\ / saves\ / tl\ / libs\ # 엔진 런타임·세이브·번역·라이브러리 폴더
@@ -42,9 +42,9 @@ D:\Daesing\visual-novel-BHK\
 | 구분 | 경로 | 파일 수 | 비고 |
 | --- | --- | ---: | --- |
 | 스크립트 | `game/*.rpy`, `game/chapters/*.rpy` | 12 | 코어 5 + 챕터 7 |
-| 배경 이미지 | `game/images/background/` | 45 | `bg ` 접두사, 전원 `1920x1080 .webp` 통일 |
+| 배경 이미지 | `game/images/background/` | 46 | `bg ` 접두사, 전원 `1920x1080 .webp` 통일 |
 | 보너스/CG 이미지 | `game/images/` | 1 | `end_letter.webp` (`1920x1080 .webp`, `ending_letter` 전용) |
-| 캐릭터 스프라이트 | `game/images/character/` | 11 | `chunho` 5종, `seojin` 6종 (`seojin outside.webp` 포함) |
+| 캐릭터 스프라이트 | `game/images/character/` | 15 | `chunho` 5종, `seojin` 6종, `sister` 4종 (전원 `700x1000 RGBA .webp`) |
 | 오디오 | `game/audio/` | 28 | BGM 7 + SFX 21 (전원 `.ogg` 통일, 전부 활성 사용) |
 
 ---
@@ -168,8 +168,8 @@ flowchart TD
 
 ### 4.1 배경 (`bg `) 현황
 
-- **보유 파일:** 45개 (`game/images/background/`, 전원 `1920x1080 .webp` 규격 통일)
-- **정상 매칭 사용:** **45개 전부 사용** (미사용 배경 **0개**, 누락된 배경 호출 **0종**)
+- **보유 파일:** 46개 (`game/images/background/`, 전원 `1920x1080 .webp` 규격 통일)
+- **정상 매칭 사용:** **46개 전부 사용** (미사용 배경 **0개**, 누락된 배경 호출 **0종**)
 
 ### 4.2 이벤트 컷신 (`cg_`) 현황
 
@@ -178,9 +178,10 @@ flowchart TD
 
 ### 4.3 캐릭터 스탠딩 스프라이트 현황
 
-- **보유 파일 (11개, 전원 `700x1000 RGBA .webp`):**
+- **보유 파일 (15개, 전원 `700x1000 RGBA .webp`):**
   - `chunho`: `normal`(4회), `serious`(6회), `angry`(2회), `sad`(1회), `happy`(3회) — **전부 사용** (`.webp`)
   - `seojin`: `happy`(4회), `normal`(3회), `sad`(2회), `shy`(1회), `angry`(1회), **`outside`(0회 — 미사용)** (전원 `.webp`)
+  - `sister`: `surprised_1`(1회), `surprised_2`(1회), `shy`(1회), `normal`(1회) — **전부 사용** (`scene_hidden_chapter.rpy`, 전원 `.webp`)
 - **미사용 스프라이트 (1개):** `game/images/character/seojin outside.webp`
 - **누락된 스프라이트 호출 (1종):** `pe_senior` (`scene_chapter_02.rpy:296` `show pe_senior`, `303` `hide pe_senior`)
 
@@ -233,6 +234,11 @@ flowchart TD
 - [x] **배경 이미지 교체분 19종 `1920x1080 .webp` 일괄 변환 및 동기화:**
   - `game/images/background/` 교체 `.jpeg` 19종(`2720x1530`)을 `1920x1080 .webp`로 일괄 변환·원본 삭제 (총 45종 전원 `1920x1080 .webp` 통일)
   - `scene_chapter_02.rpy`의 `bg park_sunset 01`/`02` 호출과 파일명 100% 매칭 검증 완료 (누락 0개, 미사용 0개)
+- [x] **신규 캐릭터 스프라이트 `sister surprised_1, 2` 규격 통일 및 스케일 보정:**
+  - `game/images/character/sister surprised_1.png`, `sister surprised_2.png`(`1752x2336 RGBA`)을 비율 유지 크롭으로 `700x1000 RGBA .webp` 변환·원본 `.png` 삭제 및 `surprised_2` 인물 비율·위치 보정
+- [x] **히든 챕터 신규 배경(`bg bedroom_1, 2`)·캐릭터(`sister normal, shy`) 규격 통일:**
+  - `bg bedroom_1.jpeg`, `bg bedroom_2.jpeg`(`2720x1530`)을 `1920x1080 .webp`로 변환·원본 삭제 (배경 총 46종 전원 `1920x1080 .webp` 통일)
+  - `sister normal.png`, `sister shy.png`(`1696x2422 RGBA`)을 `700x1000 RGBA .webp`로 변환·원본 삭제 (캐릭터 총 15종 전원 `700x1000 RGBA .webp` 통일)
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.
