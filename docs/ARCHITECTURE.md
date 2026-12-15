@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — BHK_lifestory (성수고 피카레스크)
 
-> 최종 분석 기준: `D:\Daesing\visual-novel-BHK\game\` 전수 조사 (`.rpy` 12개, 배경 46개, 캐릭터 스프라이트 15개, 오디오 28개)
+> 최종 분석 기준: `D:\Daesing\visual-novel-BHK\game\` 전수 조사 (`.rpy` 12개, 배경 46개, 캐릭터 스프라이트 20개, 오디오 28개)
 
 ---
 
@@ -13,7 +13,7 @@ D:\Daesing\visual-novel-BHK\
 │   └── ARCHITECTURE.md              # 본 문서 (아키텍처 및 에셋 현황)
 └── game\
     ├── script.rpy                   # 메인 진입점 (`label start`), 챕터 라우터, 손편지 보너스 엔딩 (`label ending_letter`)
-    ├── definition.rpy               # 캐릭터(17명), 전역 변수(4개), 타건음 콜백, 공용 Transform·전환 효과
+    ├── definition.rpy               # 캐릭터(18명), 전역 변수(4개), 타건음 콜백, 공용 Transform·전환 효과
     ├── options.rpy                  # 게임 메타데이터, 메인메뉴 BGM 정지 콜백(config.label_callbacks, `ending_letter` 예외), 트랜지션, text_cps, 빌드 설정
     ├── gui.rpy                      # 다크 차콜·앰버 골드 톤 GUI 설정 (Pretendard-Medium.otf, 본문 #f1f3f5, 버튼 #e9ecef, 호버/선택 #ffd43b, 비활성 #868e96, 플로팅 대사창 240px·yalign 0.96)
     ├── screens.rpy                  # Ren'Py 기본 스크린 + 다크 차콜/앰버 골드 전수 통일(`confirm`, `choice`, `nvl`, `notify`, `skip_indicator`, `file_slots`, `history`, `help`, `chapter_select`, `password_input_modal`, `game_menu`, `main_menu`, 플로팅 대사창)
@@ -31,7 +31,7 @@ D:\Daesing\visual-novel-BHK\
     ├── images\
     │   ├── end_letter.webp          # 엔딩 보너스 손편지 이미지 (1920x1080 .webp)
     │   ├── background\              # 배경 및 컷신성 이미지 (46개: 전원 1920x1080 .webp)
-    │   └── character\               # 캐릭터 스탠딩 스프라이트 (15개: chunho 5, seojin 6, sister 4 / 전원 700x1000 RGBA .webp)
+    │   └── character\               # 캐릭터 스탠딩 스프라이트 (20개: chunho 5, seojin 9, sister 6 / 전원 700x1000 RGBA .webp)
     ├── audio\                       # BGM 7개 + SFX 21개 (총 28개: 전원 .ogg)
     ├── gui\                         # GUI 이미지 리소스 (`main_menu.png` 1920x1080, `overlay/main_menu.png` 672x1080, `textbox.png` 1640x230, `namebox.png` 80x40, 다크 차콜·앰버 골드 `button/choice_*`·`button/slot_*`)
     ├── cache\ / saves\ / tl\ / libs\ # 엔진 런타임·세이브·번역·라이브러리 폴더
@@ -44,7 +44,7 @@ D:\Daesing\visual-novel-BHK\
 | 스크립트 | `game/*.rpy`, `game/chapters/*.rpy` | 12 | 코어 5 + 챕터 7 |
 | 배경 이미지 | `game/images/background/` | 46 | `bg ` 접두사, 전원 `1920x1080 .webp` 통일 |
 | 보너스/CG 이미지 | `game/images/` | 1 | `end_letter.webp` (`1920x1080 .webp`, `ending_letter` 전용) |
-| 캐릭터 스프라이트 | `game/images/character/` | 15 | `chunho` 5종, `seojin` 6종, `sister` 4종 (전원 `700x1000 RGBA .webp`) |
+| 캐릭터 스프라이트 | `game/images/character/` | 20 | `chunho` 5종, `seojin` 9종, `sister` 6종 (전원 `700x1000 RGBA .webp`) |
 | 오디오 | `game/audio/` | 28 | BGM 7 + SFX 21 (전원 `.ogg` 통일, 전부 활성 사용) |
 
 ---
@@ -128,7 +128,7 @@ flowchart TD
 | `bad_kid_2` | `교육생 B` | 기본 화자색 (`#ffd43b`) | 1 | 1장 보호관찰소 교육생 |
 | `pe_head` | `체육부장` | 기본 화자색 (`#ffd43b`) | 2 | 2장 학생회 체육부장 선배 |
 | `teacher_council` | `학생회 담당 교사` | 기본 화자색 (`#ffd43b`) | 5 | 3장 학생회 서류 반려/면접 교사 |
-| *(미정의 문자열)* | `"첫째 누나"` | 기본 스타일 | 15 | `scene_hidden_chapter.rpy`에서 문자열 화자로 직접 사용 |
+| `sister` | `첫째누나` | 기본 화자색 (`#ffd43b`) | 15 | 히든 챕터(`scene_hidden_chapter.rpy`), 스탠딩 보유 |
 
 ### 3.2 전역 오디오 콜백 (`game/definition.rpy`, `game/options.rpy`)
 
@@ -178,10 +178,10 @@ flowchart TD
 
 ### 4.3 캐릭터 스탠딩 스프라이트 현황
 
-- **보유 파일 (15개, 전원 `700x1000 RGBA .webp`):**
+- **보유 파일 (20개, 전원 `700x1000 RGBA .webp`):**
   - `chunho`: `normal`(4회), `serious`(6회), `angry`(2회), `sad`(1회), `happy`(3회) — **전부 사용** (`.webp`)
-  - `seojin`: `happy`(4회), `normal`(3회), `sad`(2회), `shy`(1회), `angry`(1회), **`outside`(0회 — 미사용)** (전원 `.webp`)
-  - `sister`: `surprised_1`(1회), `surprised_2`(1회), `shy`(1회), `normal`(1회) — **전부 사용** (`scene_hidden_chapter.rpy`, 전원 `.webp`)
+  - `seojin`: `happy`(4회), `normal`(1회), `sad`(0회), `shy`(1회), `angry`(1회), `outside`(1회), `hidden_1`(1회), `hidden_2`(1회), `hidden_3`(2회) (전원 `.webp`)
+  - `sister`: `surprised_1`(1회), `surprised_2`(1회), `shy`(1회), `sigh`(1회), `angry`(1회), `normal`(1회) — **전부 사용** (`scene_hidden_chapter.rpy`, 전원 `.webp`)
 - **미사용 스프라이트 (1개):** `game/images/character/seojin outside.webp`
 - **누락된 스프라이트 호출 (1종):** `pe_senior` (`scene_chapter_02.rpy:296` `show pe_senior`, `303` `hide pe_senior`)
 
@@ -239,10 +239,13 @@ flowchart TD
 - [x] **히든 챕터 신규 배경(`bg bedroom_1, 2`)·캐릭터(`sister normal, shy`) 규격 통일:**
   - `bg bedroom_1.jpeg`, `bg bedroom_2.jpeg`(`2720x1530`)을 `1920x1080 .webp`로 변환·원본 삭제 (배경 총 46종 전원 `1920x1080 .webp` 통일)
   - `sister normal.png`, `sister shy.png`(`1696x2422 RGBA`)을 `700x1000 RGBA .webp`로 변환·원본 삭제 (캐릭터 총 15종 전원 `700x1000 RGBA .webp` 통일)
+- [x] **신규 캐릭터 스프라이트 5종 규격 통일 및 `sister` 캐릭터 정의·치환:**
+  - `seojin hidden_1~3.png`, `sister angry.png`, `sister sigh.png`(`1696x2422 RGBA`)을 `700x1000 RGBA .webp`로 변환·원본 `.png` 삭제 (캐릭터 총 20종 전원 `700x1000 RGBA .webp` 통일)
+  - `definition.rpy`에 `define sister = Character("첫째누나")` 추가 및 `scene_hidden_chapter.rpy`의 `"첫째 누나"` 문자열 화자 15건을 `sister`로 일괄 치환
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.
 2. **미사용 스프라이트 2개:** `game/images/character/seojin angry.webp`, `game/images/character/seojin outside.webp` (보존 중).
 3. **`screens.rpy` `chapter_select` 버튼 스타일 중복:** 5개 `textbutton`의 반복 속성을 `style_prefix` 등으로 단순화 가능.
-4. **소소한 코드 일관성:** `scene_chapter_01.rpy:75`(`hide chunho normal`), `scene_chapter_02.rpy:437,446`(동일 배경 중복 전환), `$renpy.pause(...)` 공백 스타일, 미등록 화자 `"첫째 누나"` `Character` 등록 여부.
+4. **소소한 코드 일관성:** `scene_chapter_01.rpy:75`(`hide chunho normal`), `scene_chapter_02.rpy:437,446`(동일 배경 중복 전환), `$renpy.pause(...)` 공백 스타일.
 5. **주석 처리된 미구현 오디오 33곳:** 추후 사운드 제작 계획에 따라 활성화 또는 일괄 정리 검토.

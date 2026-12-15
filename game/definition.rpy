@@ -46,6 +46,9 @@ define bad_kid_2 = Character("교육생 B")
 define pe_head = Character("체육부장")             # 체육부장 선배
 define teacher_council = Character("학생회 담당 교사")
 
+# 히든 챕터
+define sister = Character("첫째누나")
+
 
 # 전역 상태 변수
 default bike_choice = ""  # 1장 자전거 사건 경찰 통화 응답 ("honest" / "lie")
