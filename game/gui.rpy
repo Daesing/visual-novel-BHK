@@ -65,7 +65,7 @@ define gui.text_font = "fonts/Pretendard-Medium.otf"
 define gui.name_text_font = "fonts/Pretendard-Medium.otf"
 
 ## 인터페이스에 사용됩니다.
-define gui.interface_text_font = "fonts/Pretendard-Medium.otf"
+define gui.interface_text_font = "fonts/MaruBuri-SemiBold.ttf"
 
 ## 일반 대사의 글자 크기와 줄 간격입니다.
 define gui.text_size = 34

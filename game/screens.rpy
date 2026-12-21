@@ -358,8 +358,6 @@ screen navigation():
 
             textbutton _("메인 메뉴") action MainMenu()
 
-        textbutton _("버전정보") action ShowMenu("about")
-
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
             ## 도움말 메뉴는 모바일 디바이스와 맞지 않아 불필요합니다.
@@ -415,17 +413,30 @@ screen main_menu():
         vbox:
             style "main_menu_vbox"
 
-            text "[config.name!t]":
+            text _("그날의 교실 오늘의 한잔"):
                 style "main_menu_title"
 
-            text "[config.version]":
-                style "main_menu_version"
+            null height 8
+            add Solid("#f59f00") xsize 64 ysize 2
+            null height 6
+
+            hbox:
+                spacing 12
+
+                text "BHY Lifestory":
+                    style "main_menu_subtitle"
+                    yalign 1.0
+
+                text "v[config.version]":
+                    style "main_menu_version"
+                    yalign 0.9
 
 
 style main_menu_frame is empty
 style main_menu_vbox is vbox
 style main_menu_text is gui_text
 style main_menu_title is main_menu_text
+style main_menu_subtitle is main_menu_text
 style main_menu_version is main_menu_text
 
 style main_menu_frame:
@@ -437,10 +448,10 @@ style main_menu_frame:
 style main_menu_vbox:
     xpos gui.navigation_xpos
     xanchor 0.0
-    ypos 110
+    ypos 105
     yanchor 0.0
-    xmaximum 600
-    spacing 6
+    xmaximum 900
+    spacing 4
 
 style main_menu_text:
     properties gui.text_properties("main_menu", accent=True)
@@ -448,13 +459,23 @@ style main_menu_text:
 
 style main_menu_title:
     properties gui.text_properties("title")
-    size 54
-    color "#f59f00"
+    font "fonts/MaruBuri-Bold.ttf"
+    size 50
+    color "#ffd43b"
+    outlines [(2, "#0d0f17cc", 0, 2)]
+
+style main_menu_subtitle:
+    font "fonts/MaruBuri-SemiBold.ttf"
+    size 24
+    color "#dee2e6"
+    kerning 1.5
+    outlines [(1, "#0d0f17cc", 0, 1)]
 
 style main_menu_version:
     properties gui.text_properties("version")
-    size 24
-    color "#dee2e6"
+    font "fonts/MaruBuri-SemiBold.ttf"
+    size 18
+    color "#868e96"
 
 
 ## Game Menu 스크린 ###############################################################
@@ -579,6 +600,7 @@ style game_menu_label:
     ysize 180
 
 style game_menu_label_text:
+    font "fonts/MaruBuri-Bold.ttf"
     size 75
     color gui.accent_color
     yalign 0.5

@@ -18,7 +18,9 @@ D:\Daesing\visual-novel-BHK\
     ├── gui.rpy                      # 다크 차콜·앰버 골드 톤 GUI 설정 (Pretendard-Medium.otf, 본문 #f1f3f5, 버튼 #e9ecef, 호버/선택 #ffd43b, 비활성 #868e96, 플로팅 대사창 240px·yalign 0.96)
     ├── screens.rpy                  # Ren'Py 기본 스크린 + 다크 차콜/앰버 골드 전수 통일(`confirm`, `choice`, `nvl`, `notify`, `skip_indicator`, `file_slots`, `history`, `help`, `chapter_select`, `password_input_modal`, `game_menu`, `main_menu`, 플로팅 대사창, 캡슐 퀵메뉴, 2×2 카드형 환경설정)
     ├── fonts\
-    │   └── Pretendard-Medium.otf    # 본문/이름/UI 공용 한글 폰트 (활성 적용)
+    │   ├── Pretendard-Medium.otf    # 본문/이름/선택지 대사 한글 폰트 (활성 적용)
+    │   ├── MaruBuri-Bold.ttf        # 메인 타이틀·게임 메뉴 헤더 전용 명조 폰트
+    │   └── MaruBuri-SemiBold.ttf    # 전체 UI/인터페이스(`gui.interface_text_font`) 공용 명조 폰트
     ├── SourceHanSansLite.ttf        # 기존 기본 폰트 (보존)
     ├── chapters\                    # 스토리 챕터 스크립트 (7개)
     │   ├── scene_opening.rpy        # 프롤로그 (강당 콜드 오픈)
@@ -154,7 +156,7 @@ flowchart TD
 | `define` | `config.name` / `build.name` | `options.rpy:14, 38` | `"BHK_lifestory"` | 게임 타이틀 및 빌드명 |
 | `define` | `config.version` | `options.rpy:25` | `"1.0"` | 게임 버전 |
 | `define` | `config.save_directory` | `options.rpy:142` | `"BHK_lifestory-1794362783"` | 세이브 경로 |
-| `define` | `gui.*_font` | `gui.rpy:62,65,68` | `"fonts/Pretendard-Medium.otf"` | 본문·이름·인터페이스 공용 폰트 |
+| `define` | `gui.*_font` | `gui.rpy:62,65,68` | 본문·이름 `Pretendard-Medium.otf` / UI `MaruBuri-SemiBold.ttf` | 대사 가독성(고딕)과 메뉴·설정 감성(명조) 이원화 |
 | `define` | `gui.text_size` / `gui.text_line_spacing` | `gui.rpy:71,72` | `34` / `8` | 대사 글자 크기 및 줄 간격 (`screens.rpy` `say_dialogue`에 바인딩) |
 | `define` | `gui.text_color` / `gui.accent_color` | `gui.rpy:55,28` | `'#f1f3f5'` / `'#ffd43b'` | 다크 차콜·앰버 골드 톤 기본 텍스트·화자/강조 색상 (`idle '#e9ecef'`, `hover/selected '#ffd43b'`, `insensitive '#868e96'`) |
 | `define` | `gui.textbox_*` / `gui.name_*` / `gui.dialogue_*` | `gui.rpy:102~138` | `height 240`, `yalign 0.96`, `name (180,-28)`, `dialogue (220,58,w1480)` | 1640×230 플로팅 카드 대사창·경계선 위 이름표·중앙 균형 대사 정렬 |
@@ -250,6 +252,12 @@ flowchart TD
   - `game/gui/slider/horizontal_*.png` 4종을 슬림 다크 트랙(`#2b3040`)·앰버 게이지(`#f59f00`)·원형 골드 핸들(`#ffd43b`) 이미지로 교체하고 `screens.rpy` `style slider`에 `left_bar`/`right_bar`·`thumb_offset 12` 적용
   - `screens.rpy` `screen quick_menu`를 대사창 우측 하단 일체형 다크 캡슐 바(`Frame("gui/namebox.png", 16, 10)`, 구분점 `·`, 간결한 라벨 8종)로 개편하고 `gui.rpy` 퀵 버튼 크기/여백 정비
   - `screens.rpy` `screen preferences`를 2×2 다크 카드 그리드(`화면 모드`, `넘기기`, `텍스트 & 진행`, `사운드`) + 앰버 골드 테두리 필 토글 버튼(`pref_toggle_button`) + 580px 슬림 골드 슬라이더 구조로 개편
+- [x] **메인화면 배경 이미지 교체 (`main_menu.jpeg` → `1920x1080 main_menu.png`):**
+  - `game/gui/main_menu.jpeg`(`2688x1512`)을 `1920x1080 PNG`(`game/gui/main_menu.png`)로 변환·원본 삭제 및 메인화면 리소스(`main_menu.png`, `overlay/main_menu.png`, `bgm_main_menu.ogg`) 무결성 확인
+- [x] **메인 타이틀·서브타이틀 및 마루 부리 폰트 적용:**
+  - `options.rpy` `config.name`을 `"그날의 교실 오늘의 한잔"`으로 변경
+  - `screens.rpy` `screen main_menu`에 가로 1줄 타이틀(`그날의 교실 오늘의 한잔`, `MaruBuri-Bold.ttf` 50px `#ffd43b`), 앰버 포인트 라인, 서브타이틀+버전 가로 배치(`BHY Lifestory v1.0`, `MaruBuri-SemiBold.ttf`) 적용
+  - `gui.rpy` `gui.interface_text_font`를 `MaruBuri-SemiBold.ttf`로 전환해 불러오기·환경설정·조작방법 등 전체 UI 폰트를 마루 부리로 통일(`game_menu_label_text`는 `MaruBuri-Bold.ttf`), `screen navigation`에서 `버전정보` 버튼 제거
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.
