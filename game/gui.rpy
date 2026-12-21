@@ -240,8 +240,8 @@ define config.thumbnail_width = 384
 define config.thumbnail_height = 216
 
 ## 저장 슬롯의 그리드(grid)에서 행(rows)과 열(columns)의 갯수입니다.
-define gui.file_slot_cols = 3
-define gui.file_slot_rows = 2
+define gui.file_slot_cols = 1
+define gui.file_slot_rows = 6
 
 
 ## 위치와 간격 ######################################################################

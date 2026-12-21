@@ -1,4 +1,5 @@
 label scene_final:
+    $ save_name = "최종장 · 강당 공약발표회"
 
     sys "성수고등학교 강당. 전교생 수백 명의 시선이 단상 위로 쏠려 있다."
     sys "방금 전, 기호 1번 옥현의 공약 발표가 끝났다."
@@ -65,6 +66,7 @@ label scene_final:
     sys "손끝에 식은땀이 배어 나왔다. 친구를 배신하면서까지 판을 깔아놓고도, 막상 결과가 다가오자 숨이 막힐 듯한 압박감이 밀려왔다."
 
     # 다음 날 개표 시작
+    $ save_name = "최종장 · 개표 대역전과 당선"
     scene bg counting_room with dissolve
     stop sound
 
@@ -140,6 +142,7 @@ label scene_final:
     sys "그리고 이후 전설의 전교회장 자퇴빵썰로 아직까지 회자되는 주인공이 되었다"
 
     # 3. 현재 시점 복귀 — 소주 한 잔과 회고 (엔딩)
+    $ save_name = "최종장 · 소주 한 잔과 회고"
     scene bg izakaya with fade
     # 잔 따르는 소리 등 잔잔한 BGM 전환 추천
     play music "audio/bgm_main_menu.ogg" fadein 2.0

@@ -258,6 +258,9 @@ flowchart TD
   - `options.rpy` `config.name`을 `"그날의 교실 오늘의 한잔"`으로 변경
   - `screens.rpy` `screen main_menu`에 가로 1줄 타이틀(`그날의 교실 오늘의 한잔`, `MaruBuri-Bold.ttf` 50px `#ffd43b`), 앰버 포인트 라인, 서브타이틀+버전 가로 배치(`BHY Lifestory v1.0`, `MaruBuri-SemiBold.ttf`) 적용
   - `gui.rpy` `gui.interface_text_font`를 `MaruBuri-SemiBold.ttf`로 전환해 불러오기·환경설정·조작방법 등 전체 UI 폰트를 마루 부리로 통일(`game_menu_label_text`는 `MaruBuri-Bold.ttf`), `screen navigation`에서 `버전정보` 버튼 제거
+- [x] **소챕터 `save_name` 기점 15곳 추가 및 역전재판 스타일 세로 6칸 세이브/로드 UI 개편:**
+  - `scene_opening`, `scene_chapter_01~03`, `scene_final`, `scene_hidden_chapter` 주요 기점 15곳에 `$ save_name = "..."` 추가 (저장 시 현재 소챕터명 자동 기록)
+  - `gui.rpy`(`file_slot_cols = 1`, `file_slot_rows = 6`) 및 `screens.rpy` `screen file_slots`를 썸네일 없는 세로 6칸 직사각형 리스트(`01`~`06` 번호·소챕터명·일시·개별 삭제 버튼 `×` + `일반/자동/퀵` 탭)로 개편
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.

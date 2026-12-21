@@ -672,93 +672,137 @@ screen load():
 
 screen file_slots(title):
 
-    default page_name_value = FilePageNameInputValue(pattern=_("{} 페이지"), auto=_("자동 세이브"), quick=_("퀵세이브"))
-
     use game_menu(title):
 
-        fixed:
+        vbox:
+            spacing 28
+            xalign 0.5
+            yalign 0.45
 
-            ## input이 세이브/로드 버튼보다 먼저 엔터에 반응하도록 합니다.
-            order_reverse True
-
-            ## 페이지 제목을 플레이어가 수정할 수 있음.
-            button:
-                style "page_label"
-
-                key_events True
+            ## 세로 6칸 역전재판 스타일 직사각형 슬롯 리스트
+            vbox:
+                spacing 14
                 xalign 0.5
-                action page_name_value.Toggle()
 
-                input:
-                    style "page_label_text"
-                    value page_name_value
-
-            ## 파일 슬롯 그리드.
-            grid gui.file_slot_cols gui.file_slot_rows:
-                style_prefix "slot"
-
-                xalign 0.5
-                yalign 0.5
-
-                spacing gui.slot_spacing
-
-                for i in range(gui.file_slot_cols * gui.file_slot_rows):
+                for i in range(6):
 
                     $ slot = i + 1
+                    $ has_save = FileLoadable(slot)
+                    $ slot_title = FileSaveName(slot) or _("저장된 기록")
 
-                    button:
-                        action FileAction(slot)
+                    hbox:
+                        spacing 12
+                        xalign 0.5
 
-                        has vbox
+                        button:
+                            style "slot_bar_button"
+                            action FileAction(slot)
 
-                        add FileScreenshot(slot) xalign 0.5
+                            fixed:
+                                xfill True
+                                yfill True
 
-                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("빈 슬롯")):
-                            style "slot_time_text"
+                                hbox:
+                                    xalign 0.0
+                                    yalign 0.5
+                                    spacing 24
 
-                        text FileSaveName(slot):
-                            style "slot_name_text"
+                                    text "{:02d}".format(slot):
+                                        style "slot_num_text"
+                                        yalign 0.5
 
-                        key "save_delete" action FileDelete(slot)
+                                    add Solid("#2b3040") xsize 1 ysize 44 yalign 0.5
 
-            ## 페이지 이동 버튼.
-            vbox:
-                style_prefix "page"
+                                    if has_save:
+                                        text slot_title:
+                                            style "slot_chapter_text"
+                                            yalign 0.5
+                                    else:
+                                        text _("— 빈 슬롯 —"):
+                                            style "slot_empty_text"
+                                            yalign 0.5
 
+                                if has_save:
+                                    text FileTime(slot, format=_("{#file_time}%Y.%m.%d  %H:%M"), empty=""):
+                                        style "slot_time_bar_text"
+                                        xalign 1.0
+                                        yalign 0.5
+
+                            key "save_delete" action FileDelete(slot)
+
+                        if has_save:
+                            textbutton "×":
+                                style "slot_delete_button"
+                                action FileDelete(slot)
+                        else:
+                            null width 56
+
+            ## 일반 / 자동 / 퀵 전환 탭
+            hbox:
+                style_prefix "pref_toggle"
                 xalign 0.5
-                yalign 1.0
+                spacing 14
 
-                hbox:
-                    xalign 0.5
+                textbutton _("일반") action FilePage(1)
 
-                    spacing gui.page_spacing
+                if config.has_autosave:
+                    textbutton _("{#auto_page}자동") action FilePage("auto")
 
-                    textbutton _("<") action FilePagePrevious()
-                    key "save_page_prev" action FilePagePrevious()
+                if config.has_quicksave:
+                    textbutton _("{#quick_page}퀵") action FilePage("quick")
 
-                    if config.has_autosave:
-                        textbutton _("{#auto_page}자동") action FilePage("auto")
 
-                    if config.has_quicksave:
-                        textbutton _("{#quick_page}퀵") action FilePage("quick")
+style slot_bar_button is button
+style slot_num_text is gui_text
+style slot_chapter_text is gui_text
+style slot_empty_text is gui_text
+style slot_time_bar_text is gui_text
+style slot_delete_button is button
+style slot_delete_button_text is button_text
 
-                    ## 범위(1, 10)는 1부터 9까지 숫자를 제공합니다.
-                    for page in range(1, 10):
-                        textbutton "[page]" action FilePage(page)
+style slot_bar_button:
+    xsize 1180
+    ysize 92
+    xpadding 32
+    ypadding 14
+    idle_background Frame("gui/button/choice_idle_background.png", 12, 12)
+    hover_background Frame("gui/button/choice_hover_background.png", 12, 12)
+    selected_idle_background Frame("gui/button/choice_hover_background.png", 12, 12)
+    selected_hover_background Frame("gui/button/choice_hover_background.png", 12, 12)
+    activate_sound "audio/sfx_click.ogg"
 
-                    textbutton _(">") action FilePageNext()
-                    key "save_page_next" action FilePageNext()
+style slot_num_text:
+    font "fonts/MaruBuri-Bold.ttf"
+    size 28
+    color "#ffd43b"
+    min_width 44
 
-                if config.has_sync:
-                    if CurrentScreenName() == "save":
-                        textbutton _("동기화 업로드"):
-                            action UploadSync()
-                            xalign 0.5
-                    else:
-                        textbutton _("동기화 다운로드"):
-                            action DownloadSync()
-                            xalign 0.5
+style slot_chapter_text:
+    size 27
+    idle_color "#f1f3f5"
+    hover_color "#ffd43b"
 
+style slot_empty_text:
+    size 25
+    idle_color "#6c757d"
+    hover_color "#adb5bd"
+
+style slot_time_bar_text:
+    size 21
+    color "#adb5bd"
+
+style slot_delete_button:
+    xsize 56
+    ysize 92
+    idle_background Frame("gui/button/choice_idle_background.png", 12, 12)
+    hover_background Frame("gui/button/choice_hover_background.png", 12, 12)
+
+style slot_delete_button_text:
+    size 28
+    xalign 0.5
+    yalign 0.5
+    idle_color "#868e96"
+    hover_color "#ff6b6b"
 
 style page_label is gui_label
 style page_label_text is gui_label_text

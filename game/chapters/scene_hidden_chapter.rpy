@@ -1,4 +1,5 @@
 label scene_hidden_chapter:
+    $ save_name = "히든 · 잊을 수 없는 그 날의 기억"
 
     scene black with fade
     sys "모든 이야기를 지켜봐 준 당신에게만 공개하는 기록."
