@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — BHK_lifestory (성수고 피카레스크)
 
-> 최종 분석 기준: `D:\Daesing\visual-novel-BHK\game\` 전수 조사 (`.rpy` 12개, 배경 46개, 캐릭터 스프라이트 20개, 오디오 28개)
+> 최종 분석 기준: `D:\Daesing\visual-novel-BHK\game\` 전수 조사 (`.rpy` 12개, 배경 51개, 캐릭터 스프라이트 20개, 오디오 34개)
 
 ---
 
@@ -30,9 +30,9 @@ D:\Daesing\visual-novel-BHK\
     │   └── scene_hidden_chapter.rpy # 히든 챕터: 잊을 수 없는 그 날의 기억 (220줄)
     ├── images\
     │   ├── end_letter.webp          # 엔딩 보너스 손편지 이미지 (1920x1080 .webp)
-    │   ├── background\              # 배경 및 컷신성 이미지 (46개: 전원 1920x1080 .webp)
+    │   ├── background\              # 배경 및 컷신성 이미지 (51개: 전원 1920x1080 .webp)
     │   └── character\               # 캐릭터 스탠딩 스프라이트 (20개: chunho 5, seojin 9, sister 6 / 전원 700x1000 RGBA .webp)
-    ├── audio\                       # BGM 7개 + SFX 21개 (총 28개: 전원 .ogg)
+    ├── audio\                       # BGM 9개 + SFX 25개 (총 34개: 전원 .ogg)
     ├── gui\                         # GUI 이미지 리소스 (`main_menu.png` 1920x1080, `overlay/main_menu.png` 672x1080, `textbox.png` 1640x230, `namebox.png` 80x40, 다크 차콜·앰버 골드 `button/choice_*`·`button/slot_*`)
     ├── cache\ / saves\ / tl\ / libs\ # 엔진 런타임·세이브·번역·라이브러리 폴더
 ```
@@ -42,10 +42,10 @@ D:\Daesing\visual-novel-BHK\
 | 구분 | 경로 | 파일 수 | 비고 |
 | --- | --- | ---: | --- |
 | 스크립트 | `game/*.rpy`, `game/chapters/*.rpy` | 12 | 코어 5 + 챕터 7 |
-| 배경 이미지 | `game/images/background/` | 46 | `bg ` 접두사, 전원 `1920x1080 .webp` 통일 |
+| 배경 이미지 | `game/images/background/` | 51 | `bg ` 접두사, 전원 `1920x1080 .webp` 통일 |
 | 보너스/CG 이미지 | `game/images/` | 1 | `end_letter.webp` (`1920x1080 .webp`, `ending_letter` 전용) |
 | 캐릭터 스프라이트 | `game/images/character/` | 20 | `chunho` 5종, `seojin` 9종, `sister` 6종 (전원 `700x1000 RGBA .webp`) |
-| 오디오 | `game/audio/` | 28 | BGM 7 + SFX 21 (전원 `.ogg` 통일, 전부 활성 사용) |
+| 오디오 | `game/audio/` | 34 | BGM 9 + SFX 25 (전원 `.ogg` 통일, 활성 33 + 미사용 1) |
 
 ---
 
@@ -168,8 +168,8 @@ flowchart TD
 
 ### 4.1 배경 (`bg `) 현황
 
-- **보유 파일:** 46개 (`game/images/background/`, 전원 `1920x1080 .webp` 규격 통일)
-- **정상 매칭 사용:** **46개 전부 사용** (미사용 배경 **0개**, 누락된 배경 호출 **0종**)
+- **보유 파일:** 51개 (`game/images/background/`, 전원 `1920x1080 .webp` 규격 통일)
+- **정상 매칭 사용:** **51개 전부 사용** (미사용 배경 **0개**, 누락된 배경 호출 **0종**)
 
 ### 4.2 이벤트 컷신 (`cg_`) 현황
 
@@ -187,10 +187,10 @@ flowchart TD
 
 ### 4.4 오디오 현황
 
-- **보유 파일 (28개 — 전원 `.ogg` 통일, 전부 활성 사용, 미사용 0개):**
-  - BGM (7개): `bgm_daily.ogg`, `bgm_dark.ogg`, `bgm_main_menu.ogg`, `bgm_mystery.ogg`, `bgm_pcbang.ogg`, `bgm_sad.ogg`, `bisang.ogg`
-  - SFX/Ambience (21개): `boom.ogg`, `clock_ticking.ogg`, `crowded.ogg`, `door_slam_close.ogg`, `door_slam_open.ogg`, `doorlock_open.ogg`, `footsteps_stage.ogg`, `gavel_bang.ogg`, `keyboard.ogg`(전역 콜백), `phone_dial.ogg`, `phone_pickup.ogg`, `phone_ring.ogg`, `sfx_applause_cheer.ogg`, `sfx_car_door.ogg`, `sfx_click.ogg`, `sfx_footsteps_stairs.ogg`, `sfx_grab.ogg`, `sfx_heartbeat.ogg`, `sfx_katalk.ogg`, `sfx_pen_scratch.ogg`, `sfx_phone_beep.ogg`
-- **활성 오디오 누락:** **0종** (단, 로컬 미커밋 변경분 `scene_final.rpy:149`의 `audio/main_menu.mp3` 확인 필요)
+- **보유 파일 (34개 — 전원 `.ogg` 통일, 활성 33개 / 미사용 1개):**
+  - BGM (9개): `bgm awakening.ogg`, `bgm_daily.ogg`, `bgm_dark.ogg`, `bgm_main_menu.ogg`, `bgm_mystery.ogg`, `bgm_pcbang.ogg`, `bgm_sad.ogg`, `bgm_suspense_daily.ogg`, `bisang.ogg`
+  - SFX/Ambience (25개): `boom.ogg`, `clock_ticking.ogg`, `crowded.ogg`, `door_slam_close.ogg`, `door_slam_open.ogg`, `doorlock_open.ogg`, `footsteps_stage.ogg`, `gavel_bang.ogg`, `keyboard.ogg`(전역 콜백), `phone_dial.ogg`, `phone_pickup.ogg`, `phone_ring.ogg`, `sfx_applause_cheer.ogg`, `sfx_bass_drop.ogg`, `sfx_car_door.ogg`, `sfx_click.ogg`, `sfx_finger_snap.ogg`(미사용), `sfx_footsteps_stairs.ogg`, `sfx_grab.ogg`, `sfx_heartbeat.ogg`, `sfx_idea.ogg`, `sfx_katalk.ogg`, `sfx_pen_scratch.ogg`, `sfx_phone_beep.ogg`, `sliding_door.ogg`
+- **활성 오디오 누락:** **0종**
 - **주석 처리된 미구현 오디오 호출:** 총 **20종 / 33곳** (`bgm_school_life.ogg`, `bgm_troubled_romance.ogg`, `bgm_suspense_daily.ogg`, `bgm_victory_rise.ogg`, `sfx_car_brake.ogg`, `sfx_pen_slam.ogg` 등 챕터 1~히든 전반에 산재).
 
 ---
@@ -242,6 +242,10 @@ flowchart TD
 - [x] **신규 캐릭터 스프라이트 5종 규격 통일 및 `sister` 캐릭터 정의·치환:**
   - `seojin hidden_1~3.png`, `sister angry.png`, `sister sigh.png`(`1696x2422 RGBA`)을 `700x1000 RGBA .webp`로 변환·원본 `.png` 삭제 (캐릭터 총 20종 전원 `700x1000 RGBA .webp` 통일)
   - `definition.rpy`에 `define sister = Character("첫째누나")` 추가 및 `scene_hidden_chapter.rpy`의 `"첫째 누나"` 문자열 화자 15건을 `sister`로 일괄 치환
+- [x] **신규 배경 6종 `1920x1080 .webp` 변환 및 오디오 6종 `.ogg` 통일·코드 반영:**
+  - `game/images/background/` 신규 `.jpeg` 6종(`bg bedroom_1`, `bg bulletin board`, `bg council_poster`, `bg strategy_night`, `bg third_grade_classroom`, `bg writing_paper`)을 비율 유지 중앙 크롭으로 `1920x1080 .webp` 변환·원본 삭제 (배경 총 51종 전원 `1920x1080 .webp` 통일, 누락·미사용 0개)
+  - `game/audio/` 신규 `.mp3` 6종(`bgm awakening`, `bgm_suspense_daily`, `sfx_bass_drop`, `sfx_finger_snap`, `sfx_idea`, `sliding_door`)을 `.ogg`(Vorbis)로 변환·원본 삭제 (오디오 총 34종 전원 `.ogg` 통일)
+  - `game/chapters/scene_chapter_03.rpy`의 `.mp3` 호출 경로 6곳(`bgm_suspense_daily.ogg`, `bgm awakening.ogg` 2곳, `sfx_bass_drop.ogg`, `sfx_idea.ogg`, `sliding_door.ogg`)을 `.ogg`로 반영 완료
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.

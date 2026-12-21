@@ -4,7 +4,7 @@ label scene_chapter_03:
     # 1. 엎질러진 물, 그리고 '학종'이라는 돌파구
     # ==============================================================================
     scene bg council_poster with fade
-    play music "audio/bgm_suspense_daily.mp3" fadeout 1.5 fadein 1.5
+    play music "audio/bgm_suspense_daily.ogg" fadeout 1.5 fadein 1.5
 
     sys "스터디카페 책상에 저주의 포스트잇을 박아 넣은 뒤, 계절이 바뀌어 2학년이 되었다."
     sys "뼈를 깎는 심정으로 펜을 잡았지만, 1학년 때 처참하게 말아먹은 내신 성적표는\n이미 엎질러진 물처럼 주워 담을 수가 없었다."
@@ -198,7 +198,7 @@ label scene_chapter_03:
     # 9. 베스트 프렌드 천호의 승부수, 그리고 전격 후보 등록
     # ==============================================================================
     scene bg rooftop_sunset with fade
-    play music "audio/bgm awakening.mp3" fadeout 1.0 fadein 1.0
+    play music "audio/bgm awakening.ogg" fadeout 1.0 fadein 1.0
 
     sys "그런데 그날 방과 후——\n초등학교부터 중학교, 고등학교까지 내 인생의 모든 밑바닥과 영광을 함께한 베스트 프렌드, 천호가 나를 옥상으로 불렀다."
 
@@ -208,21 +208,20 @@ label scene_chapter_03:
     ch "야, 김병연. 너 진짜 옥현이 저 새끼 전교회장 되는 꼴 그냥 보고만 있을 거냐?"
     me "야, 어쩔 수 없잖아. 학생회 라인으로 이미 단독 출마 확정인데."
 
-    # 천호의 기습 제안
-    ch "내가 부회장으로 나갈게."
-    me "……뭐?"
-    ch "네가 전교회장 후보로 나가. 내가 옆에서 부회장으로 뛸 테니까, 우리 둘이 세트로 들이받자고!"
 
-    # 서브 베이스 쿵 효과음 + 줌인
-    # play sound "audio/sfx_sub_bass_drop.ogg"
+    # 천호의 기습 제안
     camera:
         ease 0.25 zoom 1.3 xoffset -300 yoffset -50
-
+    play sound "audio/sfx_bass_drop.ogg"
+    ch "내가 부회장으로 나갈게."
+    me "……뭐?"
+    ch "네가 전교회장 후보로 나가. 내가 옆에서 부회장으로 뛸 테니까, 우리 둘이 세트로 들이받자고!" 
+    camera:
+        ease 0.6 zoom 1.0 xoffset 0 yoffset 0  
     sys "당시 성수고 선거 규정상 전교회장단 출마는 반드시 회장·부회장 2인 1조 세트로만 등록할 수 있었다."
     sys "내 성격을 누구보다 잘 아는 천호가 판을 엎기 위해 직접 러닝메이트를 자처하고 나선 것이었다."
 
-    camera:
-        ease 0.6 zoom 1.0 xoffset 0 yoffset 0
+    
 
     hide chunho with dissolve
 
@@ -332,7 +331,7 @@ label scene_chapter_03:
     # 12. 냉혹한 판세 분석: 1학년의 배신과 달콤한 포퓰리즘
     # ==============================================================================
     scene bg strategy_night with fade
-    play music "audio/bgm awakening.mp3" fadein 1.0
+    play music "audio/bgm awakening.ogg" fadein 1.0
 
     sys "이제는 감정이 아니라 철저한 전략으로 싸워야 할 때였다.\n나와 천호는 늦은 밤 책상 앞에 머리를 맞대고 1학년부터 3학년까지의 표심을 냉정하게 뜯어보았다."
 
@@ -364,22 +363,15 @@ label scene_chapter_03:
 
     sys "아무리 머리를 쥐어짜도 이 거대한 열세를 뒤집을 뾰족한 수가 떠오르지 않던 그때——"
     stop music
-    play sound "audio/sfx_idea.mp3"
+    play sound "audio/sfx_idea.ogg"
     $renpy.pause(1.0)
     sys "복도 창너머로 3학년 교실 풍경을 바라보던 내 머릿속에, 번개처럼 하나의 생각이 스쳐 지나갔다."
-
-    # 카메라 줌인 (아이디어 각성)
-    camera:
-        ease 0.3 zoom 1.25 yoffset -40
 
     sys "‘잠깐만…… 지금 3학년 선배들한테 전교회장 선거가 무슨 의미지?’"
     sys "내신은 이미 끝났고, 오직 수능이라는 거대한 전쟁을 앞두고 1분 1초가 피 말리는 수험생들."
     sys "그들에게 쉬는 시간마다 교실 문을 박차고 들어와 목청껏 소리를 지르는 선거 유세는\n공부를 방해하는 최악의 소음 공해일 뿐이었다."
 
     sys "‘남들이 다 똑같이 시끄럽게 떠들 때…… 정반대로 가면 어떨까?’"
-
-    camera:
-        ease 0.5 zoom 1.0 yoffset 0
 
     # ------------------------------------------------------------------------------
     # 다음 날 점심시간, 3학년 교실 유세 대결
@@ -391,12 +383,13 @@ label scene_chapter_03:
     sys "옥현과 용화 조는 기존 방식 그대로 3학년 교실 문을 열고 들어가\n우렁찬 목소리로 공약 종이를 읊어대며 선배들의 눈살을 찌푸리게 만들었다."
 
     sys "그들이 빠져나간 직후——\n나는 천호와 함께 숨을 고르고 3학년 1반 교실 문을 조심스럽게 열었다."
+    play sound "audio/sliding_door.ogg"
+    $renpy.pause(1.5)
 
+    sys "문제집을 풀다 고개를 든 3학년 형, 누나들의 피곤하고 싸늘한 시선이 쏟아졌다."
+    sys "나는 평소처럼 목청을 높이는 대신, 최대한 조용하고 정중한 목소리로 입을 열었다."
     # 천호 스프라이트 출력
     show chunho normal at right with dissolve
-
-    sys "문제집을 풀다 고개를 든 3학년 형, 누나들의 피곤하고 싸늘한 시선이 쏟아졌다.\n나는 평소처럼 목청을 높이는 대신, 최대한 조용하고 정중한 목소리로 입을 열었다."
-
     me "기호 2번 회장 후보 김병연, 부회장 후보 맹천호입니다."
     me "선배님들 소중한 시간 뺏어서 정말 죄송합니다. 딱 10초만 들어가겠습니다."
     me "저희 기호 2번이고, 관심 한 번씩만 가져주십시오. 바쁘시니까 공약은 칠판 옆에 조용히 붙여두고 바로 나가겠습니다. 감사합니다!"
@@ -409,11 +402,10 @@ label scene_chapter_03:
     # ------------------------------------------------------------------------------
     # 환호 및 박수 효과음 + BGM 상승 전환
     play sound "audio/sfx_applause_cheer.ogg"
-    # play music "audio/bgm_victory_rise.ogg" fadein 1.5
     with vpunch
 
     sys "내 말이 채 끝나기도 전에 교실 문을 닫고 나오려는 그 찰나——"
-    sys "정적에 잠겨 있던 3학년 교실 안에서 폭발적인 박수와 환호성이 터져 나왔다!"
+    sys "정적에 잠겨 있던 3학년 교실 안에서 폭발적인 박수와 환호성이 터져 나왔다."
 
     sys "‘야, 쟤네 뭐냐? 진짜 센스 지린다!’\n‘뭘 좀 아네! 수험생 배려해주는 건 기호 2번밖에 없네, 무조건 2번 찍자!’"
 
