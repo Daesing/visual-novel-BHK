@@ -61,9 +61,11 @@ style vscrollbar:
     thumb Frame("gui/scrollbar/vertical_[prefix_]thumb.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
 
 style slider:
-    ysize gui.slider_size
-    base_bar Frame("gui/slider/horizontal_[prefix_]bar.png", gui.slider_borders, tile=gui.slider_tile)
+    ysize 24
+    right_bar Frame("gui/slider/horizontal_idle_bar.png", 6, 0, tile=False)
+    left_bar Frame("gui/slider/horizontal_hover_bar.png", 6, 0, tile=False)
     thumb "gui/slider/horizontal_[prefix_]thumb.png"
+    thumb_offset 12
 
 style vslider:
     xsize gui.slider_size
@@ -246,18 +248,28 @@ screen quick_menu():
 
     if quick_menu:
 
-        hbox:
-            style_prefix "quick"
-            style "quick_menu"
+        frame:
+            style "quick_menu_frame"
 
-            textbutton _("되감기") action Rollback()
-            textbutton _("대사록") action ShowMenu('history')
-            textbutton _("넘기기") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("자동진행") action Preference("auto-forward", "toggle")
-            textbutton _("저장하기") action ShowMenu('save')
-            textbutton _("Q.저장하기") action QuickSave()
-            textbutton _("Q.불러오기") action QuickLoad()
-            textbutton _("설정") action ShowMenu('preferences')
+            hbox:
+                style_prefix "quick"
+                style "quick_menu"
+
+                textbutton _("되감기") action Rollback()
+                text "·" style "quick_sep"
+                textbutton _("대사록") action ShowMenu('history')
+                text "·" style "quick_sep"
+                textbutton _("자동") action Preference("auto-forward", "toggle")
+                text "·" style "quick_sep"
+                textbutton _("스킵") action Skip() alternate Skip(fast=True, confirm=True)
+                text "·" style "quick_sep"
+                textbutton _("저장") action ShowMenu('save')
+                text "·" style "quick_sep"
+                textbutton _("Q.저장") action QuickSave()
+                text "·" style "quick_sep"
+                textbutton _("Q.로드") action QuickLoad()
+                text "·" style "quick_sep"
+                textbutton _("설정") action ShowMenu('preferences')
 
 
 ## 플레이어가 UI(스크린)을 일부러 숨기지 않는 한 퀵메뉴가 게임 내에 오버레이로
@@ -267,19 +279,36 @@ init python:
 
 default quick_menu = True
 
+style quick_menu_frame is empty
 style quick_menu is hbox
 style quick_button is default
 style quick_button_text is button_text
+style quick_sep is text
+
+style quick_menu_frame:
+    background Frame("gui/namebox.png", 16, 10)
+    xalign 0.915
+    yalign 0.985
+    xpadding 16
+    ypadding 4
 
 style quick_menu:
-    xalign 0.5
-    yalign 1.0
+    spacing 2
+    yalign 0.5
+
+style quick_sep:
+    size 17
+    color "#495057"
+    yalign 0.5
 
 style quick_button:
     properties gui.button_properties("quick_button")
+    yalign 0.5
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
+    selected_idle_color "#ffd43b"
+    selected_hover_color "#fff3bf"
 
 
 ################################################################################
@@ -766,79 +795,166 @@ screen preferences():
     use game_menu(_("환경설정"), scroll="viewport"):
 
         vbox:
+            spacing 28
 
+            ## 상단 2카드: 화면 모드 / 넘기기
             hbox:
-                box_wrap True
+                spacing 28
 
                 if renpy.variant("pc") or renpy.variant("web"):
 
+                    frame:
+                        style "pref_card"
+                        yminimum 205
+
+                        vbox:
+                            spacing 18
+
+                            label _("화면 모드") style "pref_card_label"
+                            add Solid("#2b3040") xsize 596 ysize 1
+
+                            hbox:
+                                style_prefix "pref_toggle"
+                                spacing 14
+
+                                textbutton _("창 화면") action Preference("display", "window")
+                                textbutton _("전체 화면") action Preference("display", "fullscreen")
+
+                frame:
+                    style "pref_card"
+                    yminimum 205
+
                     vbox:
-                        style_prefix "radio"
-                        label _("화면 모드")
-                        textbutton _("창 화면") action Preference("display", "window")
-                        textbutton _("전체 화면") action Preference("display", "fullscreen")
+                        spacing 18
 
-                vbox:
-                    style_prefix "check"
-                    label _("넘기기")
-                    textbutton _("읽지 않은 지문") action Preference("skip", "toggle")
-                    textbutton _("선택지 이후") action Preference("after choices", "toggle")
-                    textbutton _("화면 전환 효과") action InvertSelected(Preference("transitions", "toggle"))
+                        label _("넘기기") style "pref_card_label"
+                        add Solid("#2b3040") xsize 596 ysize 1
 
-                ## "radio_pref" 나 "check_pref" 를 추가하여 그 외에도 환경설정
-                ## 항목을 추가할 수 있습니다.
+                        hbox:
+                            style_prefix "pref_toggle"
+                            spacing 12
+                            box_wrap True
 
-            null height (4 * gui.pref_spacing)
+                            textbutton _("읽지 않은 지문") action Preference("skip", "toggle")
+                            textbutton _("선택지 이후") action Preference("after choices", "toggle")
+                            textbutton _("화면 전환 효과") action InvertSelected(Preference("transitions", "toggle"))
 
+            ## 하단 2카드: 텍스트 & 진행 / 사운드
             hbox:
                 style_prefix "slider"
-                box_wrap True
+                spacing 28
 
-                vbox:
+                frame:
+                    style "pref_card"
+                    yminimum 320
 
-                    label _("텍스트 속도")
+                    vbox:
+                        spacing 16
 
-                    bar value Preference("text speed")
+                        label _("텍스트 & 진행") style "pref_card_label"
+                        add Solid("#2b3040") xsize 596 ysize 1
 
-                    label _("자동 진행 시간")
+                        vbox:
+                            spacing 10
+                            label _("텍스트 속도") style "pref_item_label"
+                            bar value Preference("text speed")
 
-                    bar value Preference("auto-forward time")
+                        null height 8
 
-                vbox:
+                        vbox:
+                            spacing 10
+                            label _("자동 진행 시간") style "pref_item_label"
+                            bar value Preference("auto-forward time")
 
-                    if config.has_music:
-                        label _("배경음 음량")
+                frame:
+                    style "pref_card"
+                    yminimum 320
 
-                        hbox:
-                            bar value Preference("music volume")
+                    vbox:
+                        spacing 16
 
-                    if config.has_sound:
+                        label _("사운드") style "pref_card_label"
+                        add Solid("#2b3040") xsize 596 ysize 1
 
-                        label _("효과음 음량")
+                        if config.has_music:
+                            vbox:
+                                spacing 10
+                                label _("배경음 음량") style "pref_item_label"
+                                bar value Preference("music volume")
 
-                        hbox:
-                            bar value Preference("sound volume")
+                        if config.has_sound:
+                            vbox:
+                                spacing 10
+                                label _("효과음 음량") style "pref_item_label"
+                                hbox:
+                                    spacing 12
+                                    bar value Preference("sound volume")
+                                    if config.sample_sound:
+                                        textbutton _("테스트") action Play("sound", config.sample_sound) style "pref_toggle_button"
 
-                            if config.sample_sound:
-                                textbutton _("테스트") action Play("sound", config.sample_sound)
+                        if config.has_voice:
+                            vbox:
+                                spacing 10
+                                label _("음성 음량") style "pref_item_label"
+                                hbox:
+                                    spacing 12
+                                    bar value Preference("voice volume")
+                                    if config.sample_voice:
+                                        textbutton _("테스트") action Play("voice", config.sample_voice) style "pref_toggle_button"
+
+                        if config.has_music or config.has_sound or config.has_voice:
+                            null height 6
+                            textbutton _("모두 음소거"):
+                                action Preference("all mute", "toggle")
+                                style "pref_toggle_button"
 
 
-                    if config.has_voice:
-                        label _("음성 음량")
+style pref_card is frame
+style pref_card_label is gui_label
+style pref_card_label_text is gui_label_text
+style pref_item_label is gui_label
+style pref_item_label_text is gui_label_text
+style pref_toggle_button is button
+style pref_toggle_button_text is button_text
 
-                        hbox:
-                            bar value Preference("voice volume")
+style pref_card:
+    background Frame("gui/namebox.png", 16, 16)
+    xsize 660
+    xpadding 32
+    ypadding 26
 
-                            if config.sample_voice:
-                                textbutton _("테스트") action Play("voice", config.sample_voice)
+style pref_card_label:
+    top_margin 0
+    bottom_margin 0
 
-                    if config.has_music or config.has_sound or config.has_voice:
-                        null height gui.pref_spacing
+style pref_card_label_text:
+    size 28
+    color "#ffd43b"
+    bold True
 
-                        textbutton _("모두 음소거"):
-                            action Preference("all mute", "toggle")
-                            style "mute_all_button"
+style pref_item_label:
+    top_margin 4
+    bottom_margin 0
 
+style pref_item_label_text:
+    size 22
+    color "#e9ecef"
+
+style pref_toggle_button:
+    idle_background Frame("gui/button/choice_idle_background.png", 12, 12)
+    hover_background Frame("gui/button/choice_hover_background.png", 12, 12)
+    selected_idle_background Frame("gui/button/choice_hover_background.png", 12, 12)
+    selected_hover_background Frame("gui/button/choice_hover_background.png", 12, 12)
+    xpadding 22
+    ypadding 10
+
+style pref_toggle_button_text:
+    size 22
+    idle_color "#adb5bd"
+    hover_color "#ffd43b"
+    selected_idle_color "#ffd43b"
+    selected_hover_color "#fff3bf"
+    insensitive_color gui.insensitive_color
 
 style pref_label is gui_label
 style pref_label_text is gui_label_text
@@ -905,7 +1021,7 @@ style check_button_text:
     insensitive_color gui.insensitive_color
 
 style slider_slider:
-    xsize 525
+    xsize 580
 
 style slider_button:
     properties gui.button_properties("slider_button")

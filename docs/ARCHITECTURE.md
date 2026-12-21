@@ -16,7 +16,7 @@ D:\Daesing\visual-novel-BHK\
     ├── definition.rpy               # 캐릭터(18명), 전역 변수(4개), 타건음 콜백, 공용 Transform·전환 효과
     ├── options.rpy                  # 게임 메타데이터, 메인메뉴 BGM 정지 콜백(config.label_callbacks, `ending_letter` 예외), 트랜지션, text_cps, 빌드 설정
     ├── gui.rpy                      # 다크 차콜·앰버 골드 톤 GUI 설정 (Pretendard-Medium.otf, 본문 #f1f3f5, 버튼 #e9ecef, 호버/선택 #ffd43b, 비활성 #868e96, 플로팅 대사창 240px·yalign 0.96)
-    ├── screens.rpy                  # Ren'Py 기본 스크린 + 다크 차콜/앰버 골드 전수 통일(`confirm`, `choice`, `nvl`, `notify`, `skip_indicator`, `file_slots`, `history`, `help`, `chapter_select`, `password_input_modal`, `game_menu`, `main_menu`, 플로팅 대사창)
+    ├── screens.rpy                  # Ren'Py 기본 스크린 + 다크 차콜/앰버 골드 전수 통일(`confirm`, `choice`, `nvl`, `notify`, `skip_indicator`, `file_slots`, `history`, `help`, `chapter_select`, `password_input_modal`, `game_menu`, `main_menu`, 플로팅 대사창, 캡슐 퀵메뉴, 2×2 카드형 환경설정)
     ├── fonts\
     │   └── Pretendard-Medium.otf    # 본문/이름/UI 공용 한글 폰트 (활성 적용)
     ├── SourceHanSansLite.ttf        # 기존 기본 폰트 (보존)
@@ -33,7 +33,7 @@ D:\Daesing\visual-novel-BHK\
     │   ├── background\              # 배경 및 컷신성 이미지 (51개: 전원 1920x1080 .webp)
     │   └── character\               # 캐릭터 스탠딩 스프라이트 (20개: chunho 5, seojin 9, sister 6 / 전원 700x1000 RGBA .webp)
     ├── audio\                       # BGM 9개 + SFX 25개 (총 34개: 전원 .ogg)
-    ├── gui\                         # GUI 이미지 리소스 (`main_menu.png` 1920x1080, `overlay/main_menu.png` 672x1080, `textbox.png` 1640x230, `namebox.png` 80x40, 다크 차콜·앰버 골드 `button/choice_*`·`button/slot_*`)
+    ├── gui\                         # GUI 이미지 리소스 (`main_menu.png` 1920x1080, `overlay/main_menu.png` 672x1080, `textbox.png` 1640x230, `namebox.png` 80x40, 다크 차콜·앰버 골드 `button/choice_*`·`button/slot_*`·`slider/horizontal_*`)
     ├── cache\ / saves\ / tl\ / libs\ # 엔진 런타임·세이브·번역·라이브러리 폴더
 ```
 
@@ -246,6 +246,10 @@ flowchart TD
   - `game/images/background/` 신규 `.jpeg` 6종(`bg bedroom_1`, `bg bulletin board`, `bg council_poster`, `bg strategy_night`, `bg third_grade_classroom`, `bg writing_paper`)을 비율 유지 중앙 크롭으로 `1920x1080 .webp` 변환·원본 삭제 (배경 총 51종 전원 `1920x1080 .webp` 통일, 누락·미사용 0개)
   - `game/audio/` 신규 `.mp3` 6종(`bgm awakening`, `bgm_suspense_daily`, `sfx_bass_drop`, `sfx_finger_snap`, `sfx_idea`, `sliding_door`)을 `.ogg`(Vorbis)로 변환·원본 삭제 (오디오 총 34종 전원 `.ogg` 통일)
   - `game/chapters/scene_chapter_03.rpy`의 `.mp3` 호출 경로 6곳(`bgm_suspense_daily.ogg`, `bgm awakening.ogg` 2곳, `sfx_bass_drop.ogg`, `sfx_idea.ogg`, `sliding_door.ogg`)을 `.ogg`로 반영 완료
+- [x] **퀵메뉴 캡슐 바(안 A) 및 2×2 다크 카드형 환경설정(안 1) 리뉴얼:**
+  - `game/gui/slider/horizontal_*.png` 4종을 슬림 다크 트랙(`#2b3040`)·앰버 게이지(`#f59f00`)·원형 골드 핸들(`#ffd43b`) 이미지로 교체하고 `screens.rpy` `style slider`에 `left_bar`/`right_bar`·`thumb_offset 12` 적용
+  - `screens.rpy` `screen quick_menu`를 대사창 우측 하단 일체형 다크 캡슐 바(`Frame("gui/namebox.png", 16, 10)`, 구분점 `·`, 간결한 라벨 8종)로 개편하고 `gui.rpy` 퀵 버튼 크기/여백 정비
+  - `screens.rpy` `screen preferences`를 2×2 다크 카드 그리드(`화면 모드`, `넘기기`, `텍스트 & 진행`, `사운드`) + 앰버 골드 테두리 필 토글 버튼(`pref_toggle_button`) + 580px 슬림 골드 슬라이더 구조로 개편
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.

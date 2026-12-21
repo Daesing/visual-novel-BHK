@@ -188,11 +188,11 @@ define gui.confirm_button_text_xalign = 0.5
 
 define gui.page_button_borders = Borders(15, 6, 15, 6)
 
-define gui.quick_button_borders = Borders(15, 4, 15, 6)
-define gui.quick_button_text_size = 21
+define gui.quick_button_borders = Borders(10, 4, 10, 4)
+define gui.quick_button_text_size = 19
 define gui.quick_button_text_idle_color = '#adb5bd'
 define gui.quick_button_text_hover_color = '#ffd43b'
-define gui.quick_button_text_selected_color = gui.accent_color
+define gui.quick_button_text_selected_color = '#ffd43b'
 
 ## 당신은 또한 설정된 이름의 변수를 추가함으로써 당신만의 커스텀을 추가할 수 있
 ## 습니다. 예를 들어, 다음 행의 주석 표시를 제거하여 탐색(navigation) 버튼의 너
