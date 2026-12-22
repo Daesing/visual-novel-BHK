@@ -54,7 +54,7 @@ label scene_final:
     sys "강당 전체가 숨을 들이켜는 소리가 들렸다."
     sys "단순한 학생회장 선거가 아니라, 진짜 목숨을 건 판으로 끌고 들어가는 순간이었다."
 
-    scene bg student_council_room with fade
+    scene black with fade
     play sound "audio/clock_ticking.ogg" loop
 
     sys "그 이후, 본격적인 투표가 시작되었다."
@@ -68,13 +68,14 @@ label scene_final:
     # 다음 날 개표 시작
     $ save_name = "최종장 · 개표 대역전과 당선"
     scene bg counting_room with dissolve
-    stop sound
-
+    stop sound fadeout(0.5)
+    play sound "audio/sfx_paper_flutter.mp3"
     sys "다음 날, 마침내 개표가 시작되었다."
     sys "한 표, 두 표. 차가운 종이 스치는 소리와 함께 투표 결과가 집계되기 시작했다."
-
+    stop sound fadeout(0.5)
     # 1. 2학년 집계 결과 (6:4 열세)
     sys "먼저 공개된 2학년의 집계 결과."
+    play sound "audio/boom.ogg"
     sys "6 대 4." with hpunch
     sys "우리 쪽이 살짝 밀리는 형태였다."
 
@@ -83,14 +84,16 @@ label scene_final:
 
     # 2. 1학년 집계 결과 (5:5 동점)
     sys "이어서 1학년의 결과가 발표되었다."
+    play sound "audio/boom.ogg"
     sys "5 대 5, 동점."
     sys "여전히 우리가 뒤처진 상태. 말 그대로 한치 앞을 볼 수 없는 살얼음판이었다."
 
     # 3. 대망의 3학년 집계 결과 (7:3 압승)
+    play sound "audio/sfx_heartbeat.ogg"
     sys "그리고 대망의 3학년."
     sys "여기서도 비기거나 밀리면, 나는 내 발로 자퇴서를 쓰고 이 학교를 떠나야 한다."
     sys "그렇게 절망적인 생각을 스치듯 한 것도 잠시—"
-
+    stop sound
     sys "3학년의 집계 결과, 7 대 3." with vpunch
     sys "압도적인 표차였다."
 
@@ -109,6 +112,7 @@ label scene_final:
 
     # 1. 승태, 천호와의 당선 뒤풀이
     scene bg pub_night with fade
+    play music "audio/bgm_suspense_daily.ogg" fadein(0.5)
     # 잔 부딪히는 효과음 (있을 경우 주석 해제)
     # play sound "audio/glass_clink.ogg"
 
@@ -140,13 +144,14 @@ label scene_final:
 
     sys "그렇게 발로 뛰며 하나씩 부딪힌 끝에, 나는 성수고등학교 역사상 최초로 '모든 공약을 실천한 전교회장'으로 이름을 남기게 되었다." with vpunch
     sys "그리고 이후 전설의 전교회장 자퇴빵썰로 아직까지 회자되는 주인공이 되었다"
-
+    scene black with fade
+    stop music fadeout(2.0)
+    $renpy.pause(1.0)
     # 3. 현재 시점 복귀 — 소주 한 잔과 회고 (엔딩)
     $ save_name = "최종장 · 소주 한 잔과 회고"
+    play music "audio/bgm_main_menu.ogg"
     scene bg izakaya with fade
-    # 잔 따르는 소리 등 잔잔한 BGM 전환 추천
-    play music "audio/bgm_main_menu.ogg" fadein 2.0
-
+    $renpy.pause(1.0)
     sys "......"
     sys "그리고 다시, 현재의 나로 돌아왔다."
     sys "차가운 소주 한 잔을 털어 넣으며, 지나온 시간을 가만히 되짚어 본다."
@@ -182,7 +187,7 @@ label scene_final:
             me "차서진, 너 환승했던 그 놈이랑은 잘 사귀고 있냐? 설마 나보다 스펙 좋은 건 아니겠지?"
             me "그리고 옥현아, 너 그때 3학년 표 7대 3으로 털렸을 때 표정 나 아직도 가끔 술안주로 꺼내 먹는다."
             me "야, 다들 잘 들어! 내가 그때 화장실 비데 안 깔아줬으면 성수고 겨울에 다 얼어 죽었어!"
-            sys "소주잔을 흔들며 구구절절 뒤끝을 늘어놓는 내 모습에, 옆 테이블 손님들마저 조용히 시선을 돌렸다."
+            sys "소주잔을 흔들며 구구절절 뒤끝을 늘어놓는 내 모습에 내가 창피해진걸까."
             sys "세월이 흘러도, 전교회장을 지내고 어른이 되어도—— 내 안의 찌질한 피카레스크 DNA는 끝내 성숙해지지 못했다."
             scene black with fade
             centered "[[NORMAL END. 찌질함은 영원하다]"

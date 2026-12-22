@@ -336,7 +336,7 @@ screen navigation():
             textbutton _("챕터 선택") action ShowMenu("chapter_select")
 
             if persistent.ending_cleared:
-                textbutton _("🔓 대성이의 편지") action (Start("ending_letter") if persistent.letter_unlocked else Show("password_input_modal"))
+                textbutton _("🔓 개발자의 편지") action (Start("ending_letter") if persistent.letter_unlocked else Show("password_input_modal"))
             else:
                 textbutton _("🔒 ???") action None
 
