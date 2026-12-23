@@ -413,7 +413,7 @@ screen main_menu():
         vbox:
             style "main_menu_vbox"
 
-            text _("그날의 교실 오늘의 한잔"):
+            text _("나의 과거이야기"):
                 style "main_menu_title"
 
             null height 8

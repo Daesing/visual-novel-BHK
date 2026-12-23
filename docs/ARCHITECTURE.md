@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — BHK_lifestory (성수고 피카레스크)
 
-> 최종 분석 기준: `D:\Daesing\visual-novel-BHK\game\` 전수 조사 (`.rpy` 12개, 배경 51개, 캐릭터 스프라이트 20개, 오디오 34개)
+> 최종 분석 기준: `D:\Daesing\visual-novel-BHK\game\` 전수 조사 (`.rpy` 12개, 배경 51개, 캐릭터 스프라이트 20개, 오디오 35개)
 
 ---
 
@@ -34,7 +34,7 @@ D:\Daesing\visual-novel-BHK\
     │   ├── end_letter.webp          # 엔딩 보너스 손편지 이미지 (1920x1080 .webp)
     │   ├── background\              # 배경 및 컷신성 이미지 (51개: 전원 1920x1080 .webp)
     │   └── character\               # 캐릭터 스탠딩 스프라이트 (20개: chunho 5, seojin 9, sister 6 / 전원 700x1000 RGBA .webp)
-    ├── audio\                       # BGM 9개 + SFX 25개 (총 34개: 전원 .ogg)
+    ├── audio\                       # BGM 9개 + SFX 26개 (총 35개: 전원 .ogg)
     ├── gui\                         # GUI 이미지 리소스 (`main_menu.png` 1920x1080, `overlay/main_menu.png` 672x1080, `textbox.png` 1640x230, `namebox.png` 80x40, 다크 차콜·앰버 골드 `button/choice_*`·`button/slot_*`·`slider/horizontal_*`)
     ├── cache\ / saves\ / tl\ / libs\ # 엔진 런타임·세이브·번역·라이브러리 폴더
 ```
@@ -47,7 +47,7 @@ D:\Daesing\visual-novel-BHK\
 | 배경 이미지 | `game/images/background/` | 51 | `bg ` 접두사, 전원 `1920x1080 .webp` 통일 |
 | 보너스/CG 이미지 | `game/images/` | 1 | `end_letter.webp` (`1920x1080 .webp`, `ending_letter` 전용) |
 | 캐릭터 스프라이트 | `game/images/character/` | 20 | `chunho` 5종, `seojin` 9종, `sister` 6종 (전원 `700x1000 RGBA .webp`) |
-| 오디오 | `game/audio/` | 34 | BGM 9 + SFX 25 (전원 `.ogg` 통일, 활성 33 + 미사용 1) |
+| 오디오 | `game/audio/` | 35 | BGM 9 + SFX 26 (전원 `.ogg` 통일, 활성 34 + 미사용 1) |
 
 ---
 
@@ -189,9 +189,9 @@ flowchart TD
 
 ### 4.4 오디오 현황
 
-- **보유 파일 (34개 — 전원 `.ogg` 통일, 활성 33개 / 미사용 1개):**
+- **보유 파일 (35개 — 전원 `.ogg` 통일, 활성 34개 / 미사용 1개):**
   - BGM (9개): `bgm awakening.ogg`, `bgm_daily.ogg`, `bgm_dark.ogg`, `bgm_main_menu.ogg`, `bgm_mystery.ogg`, `bgm_pcbang.ogg`, `bgm_sad.ogg`, `bgm_suspense_daily.ogg`, `bisang.ogg`
-  - SFX/Ambience (25개): `boom.ogg`, `clock_ticking.ogg`, `crowded.ogg`, `door_slam_close.ogg`, `door_slam_open.ogg`, `doorlock_open.ogg`, `footsteps_stage.ogg`, `gavel_bang.ogg`, `keyboard.ogg`(전역 콜백), `phone_dial.ogg`, `phone_pickup.ogg`, `phone_ring.ogg`, `sfx_applause_cheer.ogg`, `sfx_bass_drop.ogg`, `sfx_car_door.ogg`, `sfx_click.ogg`, `sfx_finger_snap.ogg`(미사용), `sfx_footsteps_stairs.ogg`, `sfx_grab.ogg`, `sfx_heartbeat.ogg`, `sfx_idea.ogg`, `sfx_katalk.ogg`, `sfx_pen_scratch.ogg`, `sfx_phone_beep.ogg`, `sliding_door.ogg`
+  - SFX/Ambience (26개): `boom.ogg`, `clock_ticking.ogg`, `crowded.ogg`, `door_slam_close.ogg`, `door_slam_open.ogg`, `doorlock_open.ogg`, `footsteps_stage.ogg`, `gavel_bang.ogg`, `keyboard.ogg`(전역 콜백), `phone_dial.ogg`, `phone_pickup.ogg`, `phone_ring.ogg`, `sfx_applause_cheer.ogg`, `sfx_bass_drop.ogg`, `sfx_car_door.ogg`, `sfx_click.ogg`, `sfx_finger_snap.ogg`(미사용), `sfx_footsteps_stairs.ogg`, `sfx_grab.ogg`, `sfx_heartbeat.ogg`, `sfx_idea.ogg`, `sfx_katalk.ogg`, `sfx_paper_flutter.ogg`, `sfx_pen_scratch.ogg`, `sfx_phone_beep.ogg`, `sliding_door.ogg`
 - **활성 오디오 누락:** **0종**
 - **주석 처리된 미구현 오디오 호출:** 총 **20종 / 33곳** (`bgm_school_life.ogg`, `bgm_troubled_romance.ogg`, `bgm_suspense_daily.ogg`, `bgm_victory_rise.ogg`, `sfx_car_brake.ogg`, `sfx_pen_slam.ogg` 등 챕터 1~히든 전반에 산재).
 
@@ -261,6 +261,10 @@ flowchart TD
 - [x] **소챕터 `save_name` 기점 15곳 추가 및 역전재판 스타일 세로 6칸 세이브/로드 UI 개편:**
   - `scene_opening`, `scene_chapter_01~03`, `scene_final`, `scene_hidden_chapter` 주요 기점 15곳에 `$ save_name = "..."` 추가 (저장 시 현재 소챕터명 자동 기록)
   - `gui.rpy`(`file_slot_cols = 1`, `file_slot_rows = 6`) 및 `screens.rpy` `screen file_slots`를 썸네일 없는 세로 6칸 직사각형 리스트(`01`~`06` 번호·소챕터명·일시·개별 삭제 버튼 `×` + `일반/자동/퀵` 탭)로 개편
+- [x] **배경 교체(`bg auditorium`) `1920x1080 .webp` 및 신규 효과음(`sfx_paper_flutter`) `.ogg` 변환·코드 반영:**
+  - `game/images/background/bg auditorium.jpeg`(`2304x1728`)을 비율 유지 중앙 크롭으로 `1920x1080 .webp` 변환·교체 후 원본 `.jpeg` 삭제 (배경 총 51종 전원 `1920x1080 .webp` 유지)
+  - `game/audio/sfx_paper_flutter.mp3`를 `.ogg`(Vorbis)로 변환·원본 삭제 (오디오 총 35종 전원 `.ogg` 통일)
+  - `game/chapters/scene_final.rpy:72`의 호출 경로를 `audio/sfx_paper_flutter.ogg`로 수정 완료
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.

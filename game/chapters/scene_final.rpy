@@ -69,7 +69,7 @@ label scene_final:
     $ save_name = "최종장 · 개표 대역전과 당선"
     scene bg counting_room with dissolve
     stop sound fadeout(0.5)
-    play sound "audio/sfx_paper_flutter.mp3"
+    play sound "audio/sfx_paper_flutter.ogg"
     sys "다음 날, 마침내 개표가 시작되었다."
     sys "한 표, 두 표. 차가운 종이 스치는 소리와 함께 투표 결과가 집계되기 시작했다."
     stop sound fadeout(0.5)

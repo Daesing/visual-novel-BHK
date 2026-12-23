@@ -151,8 +151,8 @@ label scene_chapter_01:
 
     sys "요란하게 울리는 휴대폰 화면.\n발신자는 알 수 없는 번호였다."
     stop sound fadeout 0.5
-    stop music fadeout 1.0
-
+    play sound "audio/phone_pickup.ogg"
+    $ renpy.pause(1.0)
     # stop sound
     me "여보세요?"
 
@@ -162,7 +162,7 @@ label scene_chapter_01:
 
     cop "춘천경찰서 생활안전계 이 순경입니다."
     cop "지금 타고 다니는 자전거 본인 거 맞아요? 어디 있습니까?"
-
+    stop music fadeout 1.0
     play sound "audio/boom.ogg"
     camera:
         ease 0.6 zoom 1.3 xoffset -500 yoffset -300
@@ -250,7 +250,7 @@ label scene_chapter_01:
     scene black with Dissolve(0.5)
     $ renpy.pause(1.0)
 
-    play sound "audio/boom.ogg"
+    play sound "audio/boom_low.ogg"
     scene bg court_summon with Dissolve(0.8)
     $ renpy.pause(0.5)
     sys "얼마 지나지 않아 집으로 날아든 하얀 우편 봉투 하나."
