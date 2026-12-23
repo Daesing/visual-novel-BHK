@@ -8,6 +8,8 @@
 
 ```text
 D:\Daesing\visual-novel-BHK\
+├── README.md                        # 프로젝트 개요, 챕터 구성 및 실행 안내
+├── title.JPG                        # README 상단 타이틀 배너 이미지
 ├── AGENTS.md                        # 프로젝트 개발 규칙 (포니테일 법칙)
 ├── docs\
 │   └── ARCHITECTURE.md              # 본 문서 (아키텍처 및 에셋 현황)
