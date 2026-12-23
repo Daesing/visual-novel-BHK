@@ -7,19 +7,19 @@ label start:
     scene black with fade
 
     # 1. 오프닝
-    call scene_opening
+    call scene_opening from _call_scene_opening
 
     # 2. 1장: 삼육초와 중학교의 방황
-    call scene_chapter_01
+    call scene_chapter_01 from _call_scene_chapter_01
 
     # 3. 2장: 고교 진학, 멘헤라 연애, 나락
-    call scene_chapter_02
+    call scene_chapter_02 from _call_scene_chapter_02
 
     # 4. 3장: 전교회장 선거전
-    call scene_chapter_03
+    call scene_chapter_03 from _call_scene_chapter_03
 
     # 5. 마지막장: 전교회장 당선 및 엔딩
-    call scene_final
+    call scene_final from _call_scene_final
 
     return
 
@@ -45,7 +45,7 @@ label ending_letter:
     "대성" "실화 고증 살리느라 머리 좀 썼는데, 엔딩까지 다 보셨으니 이제 진짜 민간인 복귀 신고 완료네요."
     "대성" "내일이 바로 크리스마스인데 행복하고 따뜻한 연말 잘 보내시고, 곧 다가올 2027년 새해 복도 많이 받으세요!"
     "대성" "밖에서도 늘 꽃길만 걸으시고, 나중에 시간 맞으면 꼭 맛있는 거 먹으면서 또 봅시다."
-    "대성" "PS. 전역하시고 나중에 결혼하시면 청첩장 무조건 보내주셔야 합니다. 제 자리 하나 비워두세요!"
+    "대성" "PS. 나중에 결혼할 때 되면 한 번 불러주세요. 꼭 놀러 가겠습니다."
 
     centered "{b}{size=40}{color=#ffd43b}[[2026. 12. 24. 병장 김병연 만기 전역을 진심으로 축하합니다 - Fin.]{/color}{/size}{/b}"
     return

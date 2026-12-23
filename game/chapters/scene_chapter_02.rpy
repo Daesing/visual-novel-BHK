@@ -13,7 +13,7 @@ label scene_chapter_02:
     sys "그 뼈아픈 다짐을 가슴에 새긴 채, 나는 악착같이 펜을 잡았고——"
     sys "어느덧 계절이 돌아 성수고등학교의 교복을 입게 되었다."
 
-    scene bg highschool_classroom with fade
+    scene bg highschool_classroom_day with fade
 
     sys "다시 시작된 학교생활."
     sys "중학교 시절의 어두운 그림자를 지우기 위해 성실하게 하루하루를 채워나갔다."
@@ -104,9 +104,10 @@ label scene_chapter_02:
     sj "천호 얘기 좀 그만해."
     me "……어?"
     sj "나도 천호 멋있고 좋은 애인 거 알아. 근데……"
+    $renpy.pause(0.5)
 
-    sj "{size=+20}{cps=10}사실 나 너 좋아해."
-    sj "{size=+20}{cps=10}나랑 사귈래?"
+    sj "{size=+20}{cps=10}{color=#ff4d4d}사실 나 너 좋아해."
+    sj "{size=+20}{cps=10}{color=#ff4d4d}나랑 사귈래?"
 
     # 적막 속 화면 흔들림
     camera:
@@ -115,7 +116,7 @@ label scene_chapter_02:
     with vpunch
     $ renpy.pause(1.0)
 
-    play music "audio/bgm_mystery.ogg" fadein 1.0
+    
     sys "순간 심장이 덜컥 내려앉으며 얼굴이 터질 듯 달아올랐다."
     sys "머릿속이 하얘지다 못해 폭발할 것 같았다.\n기쁨보다 먼저 덮쳐온 것은 천호에 대한 거대한 죄책감과 당혹감이었다."
 
@@ -182,7 +183,7 @@ label scene_chapter_02:
     # ==============================================================================
     # 8. 종례 후 교실, 그리고 차가운 투명인간 취급
     # ==============================================================================
-    scene bg highschool_classroom with fade
+    scene bg highschool_classroom_night with fade
     play music "audio/bgm_sad.ogg" fadein 1.0
     sys "종례를 알리는 종소리가 울리자마자,\n나는 가방을 팽개치듯 메고 천호의 반으로 달려갔다."
     me "……천호야. 할 말 있어. 잠깐만 나와봐."
@@ -190,7 +191,7 @@ label scene_chapter_02:
     # 싸늘한 정적과 함께 천호의 냉담한 대답
     show chunho serious at center with dissolve
     $ renpy.pause(0.5)
-    ch "나 너랑 할 말 없는데."
+    ch "……뭐?"
     ch "석식 먹으러 간다."
 
     hide chunho with dissolve
@@ -360,14 +361,14 @@ label scene_chapter_02:
     $ renpy.pause(1.0)
     
 
-    sj "{size=+4}{color=#c0392b}{cps=10}……너 진짜 너무한다.{/color}{/size}"
+    sj "{size=+4}{color=#c0392b}{cps=10}……너 진짜 너무한다.{/cps}{/color}{/size}"
     me "……어?"
 
     # 카메라 줌인
     camera:
         ease 0.25 zoom 1.35 xoffset -280 yoffset -180
     play sound "audio/boom.ogg"
-    sj "{size=+6}{color=#c0392b}{cps=10}그깟 시험이 나보다 중요해?!{/color}{/size}"
+    sj "{size=+6}{color=#c0392b}{cps=10}그깟 시험이 나보다 중요해?!{/cps}{/color}{/size}"
     sj "내가 이렇게 아파서 죽어갈 것 같은데, 넌 그 빌어먹을 시험공부가 먼저야?!"
     sj "됐어. 넌 날 사랑하는 게 아니었어. 끊어!"
 
@@ -403,9 +404,8 @@ label scene_chapter_02:
     scene black with fade
 
     sys "며칠 뒤 손에 쥐어진 1학년 기말 성적표."
-    sys "내신 평균 등급{size=+8}{color=#c0392b}{w=1.0} 4.9등급.{/color}{/size}"
-
-    with vpunch
+    play sound "audio/boom_low.ogg"
+    sys "내신 평균 등급{size=+8}{color=#c0392b} 4.9등급.{/color}{/size}" with vpunch
     $ renpy.pause(0.5)
 
     sys "태어나서 단 한 번도 받아본 적 없는, 바닥을 기어 다니는 처참한 숫자."
@@ -476,7 +476,7 @@ label scene_chapter_02:
 
     sys "하지만…… 서진이는 내 생각보다 훨씬 뒤끝이 길고 독한 구석이 있었다."
 
-    scene bg highschool_classroom with fade
+    scene bg highschool_classroom_day with fade
 
     sys "다음 날, 성수여고 교실 안."
     sys "아이들이 모여 앉은 자리에서 서진이의 입을 통해 흘러나온 이야기는\n내 의도와는 완전히 다른 괴물이 되어 있었다."
@@ -560,7 +560,7 @@ label scene_chapter_02:
     sys "서진이의 말에 나는 잠시 망설였지만,\n결국 모자를 눌러쓴 채 집 앞 골목으로 나가 기다렸다."
 
     # play sound "audio/sfx_car_brake.ogg"
-    scene bg alley_wait_02 with flash
+    scene bg waiting_02 with flash
     stop music fadeout 1.5
 
     sys "가로등 불빛 아래 서서 기다린 지 얼마 지나지 않아,\n어둠을 가르고 택시 한 대가 집 앞 골목에 멈춰 섰다."

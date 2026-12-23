@@ -3,13 +3,13 @@ label scene_opening:
     # ---------------------------------------------------------
     # 1. COLD OPEN: 강당 선거 단상 (시끄럽고 혼란스러운 현장)
     # ---------------------------------------------------------
-    call speech_announce
-    call speech_stage
+    call speech_announce from _call_speech_announce_1
+    call speech_stage from _call_speech_stage_1
 
     # ---------------------------------------------------------
     # 2. 정적과 내면 독백
     # ---------------------------------------------------------
-    call speech_doubt
+    call speech_doubt from _call_speech_doubt
 
     $ renpy.pause(0.8)
 

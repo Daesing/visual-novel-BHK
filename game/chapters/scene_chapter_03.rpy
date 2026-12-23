@@ -64,7 +64,7 @@ label scene_chapter_03:
     sys "순간 1학년 때 복도에서 꽁냥거리다 체육차장 면접에서 어이없이 미끄러졌던 굴욕이 떠올랐다."
     sys "‘학생회 경력까지 생기부에 박아 넣을 수 있다면, 내 서사는 완벽해진다.’"
 
-    scene bg teachers_office with dissolve
+    scene bg teachers_office_day with dissolve
     sys "들뜬 마음으로 지원서를 작성해 교무실 문을 두드렸다."
     me "선생님, 학생회 지원서 제출하러 왔습니다!"
 
@@ -107,7 +107,7 @@ label scene_chapter_03:
     # 5. "너 야망이 있구나" — 면접 1등 합격
     # ==============================================================================
     stop sound fadeout 0.5
-    scene bg teachers_office with fade
+    scene bg teachers_office_night with fade
 
     sys "해 질 무렵, 잉크 냄새가 가시지 않은 A4 두 장을 들고 다시 교무실로 향했다."
 
@@ -142,7 +142,7 @@ label scene_chapter_03:
     # 6. 1등 합격 이후의 질주, 그리고 다가온 전교회장 선거 시즌
     # ==============================================================================
     stop music fadeout 1.5
-    scene bg highschool_classroom with fade
+    scene bg highschool_classroom_day with fade
     # play music "audio/bgm_school_life.ogg" fadein 2.0
 
     sys "학생회에 입성한 뒤, 나는 말 그대로 물 만난 고기처럼 학교를 휘젓고 다녔다."
@@ -239,7 +239,7 @@ label scene_chapter_03:
     # ------------------------------------------------------------------------------
     # 다음 날 전격 등록
     # ------------------------------------------------------------------------------
-    scene bg teachers_office with fade
+    scene bg teachers_office_day with fade
 
     sys "결심이 서자 망설임은 사치였다.\n쇠뿔도 단김에 빼라고, 나는 다음 날 아침 1교시가 시작되기도 전에 교무실로 직행해 후보 등록 서류를 내리꽂았다."
 
@@ -269,7 +269,7 @@ label scene_chapter_03:
 
     # 음악 정지 + 충격 연출
     stop music
-    play sound "audio/boom.ogg"
+    play sound "audio/boom_low.ogg"
     yh "{size=+6}{color=#c0392b}이번 선거에서 지면…… 나 진짜 학교 자퇴한다.{/color}{/size}" with vpunch
 
     $ renpy.pause(0.5)
@@ -366,7 +366,7 @@ label scene_chapter_03:
 
     sys "아무리 머리를 쥐어짜도 이 거대한 열세를 뒤집을 뾰족한 수가 떠오르지 않던 그때——"
     stop music
-    play sound "audio/sfx_idea.ogg"
+    play sound "audio/sfx_finger_snap.ogg"
     $renpy.pause(1.0)
     sys "복도 창너머로 3학년 교실 풍경을 바라보던 내 머릿속에, 번개처럼 하나의 생각이 스쳐 지나갔다."
 

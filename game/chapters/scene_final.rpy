@@ -9,13 +9,12 @@ label scene_final:
     sys "박수 소리는 어정쩡했고, 강당 뒤편에서는 벌써부터 지루하다는 듯 하품을 하는 3학년들의 모습이 보였다."
     sys "어중간한 '성실함'이나 '봉사 정신' 따위로는 절대 이 판을 뒤집을 수 없다."
 
-    call speech_announce
+    call speech_announce from _call_speech_announce
 
-    call speech_stage(last_line="단상 위, 핀 조명 아래에 서서 마이크를 쥐었을 때")
+    call speech_stage(last_line="단상 위, 핀 조명 아래에 서서 마이크를 쥐었을 때") from _call_speech_stage
 
     # 단상 위로 걸어 올라가는 발걸음 연출
     scene bg auditorium with dissolve
-
     sys "수군거리는 소리가 파도처럼 번졌다."
     sys "저 미친놈이 진짜 나왔네, 쟤 그 삭발한 애 아니야? 하는 수군거림."
     sys "나는 준비해 온 A4 용지 대본을 주머니에 쑤셔 넣었다. 그리고 양손으로 연단 끝을 꽉 쥐었다."
@@ -40,6 +39,7 @@ label scene_final:
     sys "나는 고개를 들어 강당 맨 뒷줄에 팔짱을 끼고 앉아 있는 3학년들과, 앞줄의 선생님들, 그리고 저 멀리 구석에서 나를 노려보고 있을 놈들까지 한 번에 훑어보았다."
 
     me "그런데 솔직히 까놓고 얘기합시다."
+    play sound "audio/boom_low.ogg"
     me "여러분, 그 공약들... 작년에도, 재작년에도 똑같이 들었던 얘기 아닙니까?" with hpunch
 
     sys "앞줄에 앉아 있던 1학년 몇몇이 흠칫하며 어깨를 움츠렸다. 3학년 쪽에서는 피식하고 웃음이 터져 나오는 소리가 들렸다."
@@ -94,6 +94,8 @@ label scene_final:
     sys "여기서도 비기거나 밀리면, 나는 내 발로 자퇴서를 쓰고 이 학교를 떠나야 한다."
     sys "그렇게 절망적인 생각을 스치듯 한 것도 잠시—"
     stop sound
+    play sound "audio/sfx_idea.ogg"
+    $ renpy.pause(0.5)
     sys "3학년의 집계 결과, 7 대 3." with vpunch
     sys "압도적인 표차였다."
 
@@ -143,7 +145,7 @@ label scene_final:
     sys "어른들 눈에는 별거 아닌 것처럼 보였을지 몰라도, 매일 학교에서 생활하는 학생들에게는 엄청난 호평을 받았다."
 
     sys "그렇게 발로 뛰며 하나씩 부딪힌 끝에, 나는 성수고등학교 역사상 최초로 '모든 공약을 실천한 전교회장'으로 이름을 남기게 되었다." with vpunch
-    sys "그리고 이후 전설의 전교회장 자퇴빵썰로 아직까지 회자되는 주인공이 되었다"
+    sys "그리고 이후 전설의 전교회장 자퇴빵썰로 아직까지 회자되는 주인공이 되었다."
     scene black with fade
     stop music fadeout(2.0)
     $renpy.pause(1.0)
@@ -202,7 +204,7 @@ label scene_final:
     # 엔딩 크레딧 및 타이틀 복귀
     scene black with fade
     centered "{size=+10}THE END{/size}\n\n성수고 피카레스크 : 김병연의 기록"
-
+    play sound "audio/sfx_katalk.ogg"
     sys "히든챕터 {size=+10}\"잊을 수 없는 그 날의 기억\"{/size}이 해금 되었습니다"
     $ persistent.clear = True
 
@@ -210,7 +212,7 @@ label scene_final:
         "바로 이어서 하시겠습니까?"
 
         "히든챕터 \"잊을 수 없는 그 날의 기억\"을 플레이한다 ":
-            call scene_hidden_chapter
+            call scene_hidden_chapter from _call_scene_hidden_chapter
 
         "타이틀로 돌아간다":
             $ persistent.ending_cleared = True

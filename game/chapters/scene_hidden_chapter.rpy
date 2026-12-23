@@ -203,6 +203,7 @@ label scene_hidden_chapter:
     
     # 현재 시점 회고 및 생일 선물 반전 에피소드
     scene black with fade
+    play music "audio/bgm_main_menu.ogg" fadein 1.0
     sys "......"
     sys "그날의 기억은 내 인생에서 평생 잊을 수가 없다."
     sys "지금 와서 돌이켜보면 그저 철없던 어린 날의 해프닝이었지만, 당시의 내게는 한동안 방문 소리만 나도 심장이 철렁 내려앉는 트라우마로 남을 만큼 강렬한 사건이었다."
@@ -225,5 +226,6 @@ label scene_hidden_chapter:
     scene black with fade
     centered "{size=+10}HIDDEN CHAPTER CLEAR{/size}\n\n잊을 수 없는 그날의 기록"
     $ persistent.ending_cleared = True
+    play sound "audio/sfx_katalk.ogg"
     centered "{color=#ffd43b}[[CLEAR! 모든 이야기가 기록되었습니다]{/color}\n\n메인화면에 보너스 메뉴가 해금되었습니다.\n비밀번호 : {b}{color=#ffd43b}261224{/color}{/b}"
     return
