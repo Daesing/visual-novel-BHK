@@ -272,6 +272,8 @@ flowchart TD
 - [x] **Ren'Py `lint` 텍스트 태그 크래시 수정 및 오디오 포맷 정상화:**
   - `game/chapters/scene_chapter_02.rpy:364, 371`의 `{cps=10}` 미닫힘 태그에 `{/cps}` 추가하여 런타임 예외 해소
   - `game/audio/boom.ogg`, `game/audio/boom_low.ogg`(MP3 헤더 혼입)를 정식 Ogg Vorbis(`OggS`)로 재인코딩 완료 (오디오 총 36종 전원 정상 `.ogg` 통일)
+- [x] **배경 교체분 7종 `1920x1080 .webp` 일괄 변환·정리:**
+  - `game/images/background/` `.jpeg` 7종(`bg bicycle`, `bg courtroom`, `bg dark_house`, `bg lecture_room`, `bg middle_school_classroom`, `bg room_night`, `bg street_night`, `2688x1512`)을 `1920x1080 .webp`로 일괄 변환하고 원본 `.jpeg` 삭제 (배경 총 53종 전원 `1920x1080 .webp` 통일, 누락·미사용 0개)
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.
