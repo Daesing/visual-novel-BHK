@@ -33,9 +33,8 @@ Ren'Py 엔진으로 제작된 선형 스토리 기반 비주얼 노벨 프로젝
 
 ## 실행 방법
 
-1. [Ren'Py SDK](https://www.renpy.org/)를 설치하고 실행합니다.
-2. Ren'Py 런처의 **환경설정 → 프로젝트 디렉토리**에서 이 저장소의 상위 폴더를 지정하거나 프로젝트를 불러옵니다.
-3. 프로젝트 목록에서 `visual-novel-BHK`를 선택하고 **프로젝트 실행(Launch Project)** 을 클릭합니다.
+1. Repository tag에서 최신 버전 다운로드
+2. ZIP파일 압축해제 후 파일 내 BHY_lifestory.exe 실행
 
 ---
 

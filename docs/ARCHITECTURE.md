@@ -287,6 +287,8 @@ flowchart TD
   - `screens.rpy`에 `chapter_select_button` / `chapter_select_button_text` 스타일과 `style_prefix "chapter_select"`를 적용해 7개 버튼의 반복 속성 정리
 - [x] **배드/노멀 엔딩 직후 선택지 즉시 복귀 기능 추가:**
   - `scene_chapter_02.rpy`(`bad_end_02` → `bad_end_02_choice`) 및 `scene_final.rpy`(`bad_end_01` → `bad_end_01_choice`, `NORMAL END` → `normal_end_choice`)에 `"다시 선택지로 돌아가시겠습니까?"` 선택 메뉴를 추가해 배경 복원 후 직전 선택지부터 재시작 또는 타이틀 복귀 지원
+- [x] **세이브 `퀵` 탭 및 게임 하단 `Q.저장`/`Q.로드` 버튼 제거:**
+  - `screens.rpy` `file_slots`에서 `퀵` 탭 제거(`일반` / `자동`만 유지) 및 `quick_menu`에서 `Q.저장`·`Q.로드` 제거
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.

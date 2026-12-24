@@ -265,10 +265,6 @@ screen quick_menu():
                 text "·" style "quick_sep"
                 textbutton _("저장") action ShowMenu('save')
                 text "·" style "quick_sep"
-                textbutton _("Q.저장") action QuickSave()
-                text "·" style "quick_sep"
-                textbutton _("Q.로드") action QuickLoad()
-                text "·" style "quick_sep"
                 textbutton _("설정") action ShowMenu('preferences')
 
 
@@ -737,7 +733,7 @@ screen file_slots(title):
                         else:
                             null width 56
 
-            ## 일반 / 자동 / 퀵 전환 탭
+            ## 일반 / 자동 전환 탭
             hbox:
                 style_prefix "pref_toggle"
                 xalign 0.5
@@ -747,9 +743,6 @@ screen file_slots(title):
 
                 if config.has_autosave:
                     textbutton _("{#auto_page}자동") action FilePage("auto")
-
-                if config.has_quicksave:
-                    textbutton _("{#quick_page}퀵") action FilePage("quick")
 
 
 style slot_bar_button is button
