@@ -1,3 +1,33 @@
+transform credits_scroll:
+    xalign 0.5
+    ypos 1.05
+    yanchor 0.0
+    linear 14.0 ypos -0.05 yanchor 1.0
+
+image ending_credits_roll = Text(
+    "{font=fonts/MaruBuri-Bold.ttf}{size=52}{color=#ffd43b}나의 과거이야기{/color}{/size}{/font}\n"
+    "{size=26}{color=#adb5bd}성수고 피카레스크 : 김병연의 기록{/color}{/size}\n\n\n\n"
+    "{size=24}{color=#f59f00}CAST{/color}{/size}\n\n"
+    "주연  김병연\n\n"
+    "맹천호  ·  차서진  ·  옥현\n"
+    "용화  ·  승태  ·  선생님 박\n"
+    "준호  ·  이 순경  ·  판사  ·  임 선생\n"
+    "체육부장  ·  학생회 담당 교사  ·  첫째누나\n\n\n\n"
+    "{size=24}{color=#f59f00}STAFF{/color}{/size}\n\n"
+    "기획 · 각본 · 제작   이대성\n"
+    "원작 실화 제공    김병연\n\n\n\n"
+    "{size=24}{color=#f59f00}SPECIAL THANKS{/color}{/size}\n\n"
+    "성수고등학교의 그 시절 모든 기억들\n"
+    "그리고 이 이야기를 끝까지 함께해 준 당신에게\n\n\n\n"
+    "{font=fonts/MaruBuri-Bold.ttf}{size=38}{color=#ffd43b}2026. 12. 24.{/color}{/size}{/font}\n"
+    "{size=30}병장 김병연 만기 전역을 진심으로 축하합니다{/size}",
+    text_align=0.5,
+    font="fonts/MaruBuri-SemiBold.ttf",
+    size=30,
+    color="#f1f3f5",
+    line_spacing=12,
+)
+
 label scene_final:
     $ save_name = "최종장 · 강당 공약발표회"
 
@@ -203,6 +233,13 @@ label scene_final:
 
     # 엔딩 크레딧 및 타이틀 복귀
     scene black with fade
+    window hide
+    $ renpy.notify("클릭하면 크레딧을 건너뛸 수 있습니다.")
+    show ending_credits_roll at credits_scroll
+    $ renpy.pause(14.5)
+    hide ending_credits_roll with dissolve
+    window show
+
     centered "{size=+10}THE END{/size}\n\n성수고 피카레스크 : 김병연의 기록"
     play sound "audio/sfx_katalk.ogg"
     sys "히든챕터 {size=+10}\"잊을 수 없는 그 날의 기억\"{/size}이 해금 되었습니다"

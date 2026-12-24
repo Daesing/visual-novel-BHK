@@ -281,10 +281,13 @@ flowchart TD
   - `scene_final.rpy`(`NORMAL END`, `BAD END 01`) 및 `scene_chapter_02.rpy`(`BAD END 02`)에 진엔딩·보너스 메뉴 유도 안내 문구 추가
 - [x] **주요 인물 4인 화자 이름 색상 구분:**
   - `definition.rpy`에 다크 차콜 대사창 대비를 맞춘 화자 색상 적용 (`병연` `#ffd43b`, `천호` `#74c0fc`, `차서진` `#ffa8a8`, `첫째누나` `#d0bfff`; 기타 조연은 기본 `#ffd43b` 유지)
+- [x] **영화 스타일 엔딩 크레딧 스크롤 추가:**
+  - `scene_final.rpy`에 `credits_scroll` Transform 및 `ending_credits_roll` Text 이미지(타이틀·CAST·STAFF·SPECIAL THANKS·전역 축하)를 추가해 진엔딩 직후 14초 스크롤 재생(클릭 스킵 지원) 후 `THE END`·히든 챕터 해금으로 연결
+- [x] **`chapter_select` 버튼 스타일 중복 축소:**
+  - `screens.rpy`에 `chapter_select_button` / `chapter_select_button_text` 스타일과 `style_prefix "chapter_select"`를 적용해 7개 버튼의 반복 속성 정리
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.
 2. **미사용 스프라이트 2개:** `game/images/character/seojin angry.webp`, `game/images/character/seojin outside.webp` (보존 중).
-3. **`screens.rpy` `chapter_select` 버튼 스타일 중복:** 5개 `textbutton`의 반복 속성을 `style_prefix` 등으로 단순화 가능.
-4. **소소한 코드 일관성:** `scene_chapter_01.rpy:75`(`hide chunho normal`), `scene_chapter_02.rpy:437,446`(동일 배경 중복 전환), `$renpy.pause(...)` 공백 스타일.
-5. **주석 처리된 미구현 오디오 33곳:** 추후 사운드 제작 계획에 따라 활성화 또는 일괄 정리 검토.
+3. **소소한 코드 일관성:** `scene_chapter_01.rpy:75`(`hide chunho normal`), `scene_chapter_02.rpy:437,446`(동일 배경 중복 전환), `$renpy.pause(...)` 공백 스타일.
+4. **주석 처리된 미구현 오디오 33곳:** 추후 사운드 제작 계획에 따라 활성화 또는 일괄 정리 검토.

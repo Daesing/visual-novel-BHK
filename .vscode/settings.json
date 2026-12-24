@@ -148,6 +148,18 @@
                 "settings": {
                     "foreground": "#ff3b3b"
                 }
+            },
+            {
+                "scope": "renpy.meta.color.#f59f00",
+                "settings": {
+                    "foreground": "#f59f00"
+                }
+            },
+            {
+                "scope": "renpy.meta.color.#adb5bd",
+                "settings": {
+                    "foreground": "#adb5bd"
+                }
             }
         ]
     }

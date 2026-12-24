@@ -1853,6 +1853,14 @@ style slider_slider:
     variant "small"
     xsize 900
 
+style chapter_select_button is button:
+    xalign 0.5
+
+style chapter_select_button_text is button_text:
+    size 32
+    idle_color "#e9ecef"
+    hover_color "#ffd43b"
+
 screen chapter_select():
     tag menu
 
@@ -1862,6 +1870,7 @@ screen chapter_select():
     vbox:
         align (0.5, 0.5)
         spacing 25
+        style_prefix "chapter_select"
 
         text "CHAPTER SELECT" size 52 color "#f59f00" xalign 0.5 bold True
         text "선택한 챕터만 단독 재생되며, 종료 시 타이틀로 돌아갑니다." size 22 color "#adb5bd" xalign 0.5
@@ -1869,58 +1878,19 @@ screen chapter_select():
         null height 15
 
         # 각 버튼 클릭 시 메인메뉴 BGM을 페이드아웃하고 해당 챕터의 label로 즉시 게임 시작
-        textbutton "PROLOGUE : 강당 단상 위":
-            xalign 0.5
-            text_size 32
-            text_idle_color "#e9ecef"
-            text_hover_color "#ffd43b"
-            action [Stop("music", fadeout=1.0), Start("scene_opening")]
-
-        textbutton "CHAPTER 01 : 철없던 시절과 소년재판소":
-            xalign 0.5
-            text_size 32
-            text_idle_color "#e9ecef"
-            text_hover_color "#ffd43b"
-            action [Stop("music", fadeout=1.0), Start("scene_chapter_01")]
-
-        textbutton "CHAPTER 02 : 성수고 입학과 지독한 첫사랑":
-            xalign 0.5
-            text_size 32
-            text_idle_color "#e9ecef"
-            text_hover_color "#ffd43b"
-            action [Stop("music", fadeout=1.0), Start("scene_chapter_02")]
-
-        textbutton "CHAPTER 03 : 전설의 성수고 전교회장 자퇴빵":
-            xalign 0.5
-            text_size 32
-            text_idle_color "#e9ecef"
-            text_hover_color "#ffd43b"
-            action [Stop("music", fadeout=1.0), Start("scene_chapter_03")]
-
-        textbutton "CHAPTER FINAL : 전교회장 당선 및 엔딩":
-            xalign 0.5
-            text_size 32
-            text_idle_color "#e9ecef"
-            text_hover_color "#ffd43b"
-            action [Stop("music", fadeout=1.0), Start("scene_final")]
+        textbutton "PROLOGUE : 강당 단상 위" action [Stop("music", fadeout=1.0), Start("scene_opening")]
+        textbutton "CHAPTER 01 : 철없던 시절과 소년재판소" action [Stop("music", fadeout=1.0), Start("scene_chapter_01")]
+        textbutton "CHAPTER 02 : 성수고 입학과 지독한 첫사랑" action [Stop("music", fadeout=1.0), Start("scene_chapter_02")]
+        textbutton "CHAPTER 03 : 전설의 성수고 전교회장 자퇴빵" action [Stop("music", fadeout=1.0), Start("scene_chapter_03")]
+        textbutton "CHAPTER FINAL : 전교회장 당선 및 엔딩" action [Stop("music", fadeout=1.0), Start("scene_final")]
 
         # 엔딩 클리어(persistent.clear) 시 히든 챕터 해금
         if persistent.clear:
-            textbutton "CHAPTER HIDDEN : 잊을 수 없는 그 날의 기억":
-                xalign 0.5
-                text_size 32
-                text_idle_color "#e9ecef"
-                text_hover_color "#ffd43b"
-                action [Stop("music", fadeout=1.0), Start("scene_hidden_chapter")]
+            textbutton "CHAPTER HIDDEN : 잊을 수 없는 그 날의 기억" action [Stop("music", fadeout=1.0), Start("scene_hidden_chapter")]
 
         null height 30
 
-        textbutton "뒤로 가기":
-            xalign 0.5
-            text_size 26
-            text_idle_color "#e9ecef"
-            text_hover_color "#ffd43b"
-            action Return()
+        textbutton "뒤로 가기" text_size 26 action Return()
 
 
 init python:
