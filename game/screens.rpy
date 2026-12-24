@@ -1864,10 +1864,18 @@ screen chapter_select():
         spacing 25
 
         text "CHAPTER SELECT" size 52 color "#f59f00" xalign 0.5 bold True
+        text "선택한 챕터만 단독 재생되며, 종료 시 타이틀로 돌아갑니다." size 22 color "#adb5bd" xalign 0.5
 
-        null height 20
+        null height 15
 
         # 각 버튼 클릭 시 메인메뉴 BGM을 페이드아웃하고 해당 챕터의 label로 즉시 게임 시작
+        textbutton "PROLOGUE : 강당 단상 위":
+            xalign 0.5
+            text_size 32
+            text_idle_color "#e9ecef"
+            text_hover_color "#ffd43b"
+            action [Stop("music", fadeout=1.0), Start("scene_opening")]
+
         textbutton "CHAPTER 01 : 철없던 시절과 소년재판소":
             xalign 0.5
             text_size 32
@@ -1952,6 +1960,7 @@ screen password_input_modal():
             spacing 28
 
             text "비밀번호를 입력하세요." size 34 color "#ffd43b" bold True xalign 0.5
+            text "힌트: 전역일 6자리 (YYMMDD)" size 22 color "#adb5bd" xalign 0.5
 
             frame:
                 background Solid("#0d0f17")

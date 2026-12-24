@@ -34,6 +34,7 @@ label ending_letter:
         centered "{color=#ffd43b}game/images/end_letter.webp 파일을 찾을 수 없습니다.{/color}"
 
     window hide
+    $ renpy.notify("편지를 다 읽으셨다면 화면을 클릭해 주세요.")
     $ renpy.pause()
 
     if renpy.loadable("images/end_letter.webp"):

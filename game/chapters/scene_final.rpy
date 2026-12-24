@@ -192,7 +192,7 @@ label scene_final:
             sys "소주잔을 흔들며 구구절절 뒤끝을 늘어놓는 내 모습에 내가 창피해진걸까."
             sys "세월이 흘러도, 전교회장을 지내고 어른이 되어도—— 내 안의 찌질한 피카레스크 DNA는 끝내 성숙해지지 못했다."
             scene black with fade
-            centered "[[NORMAL END. 찌질함은 영원하다]"
+            centered "[[NORMAL END. 찌질함은 영원하다]\n\n{size=24}{color=#adb5bd}다른 선택지로 진엔딩과 보너스 메뉴를 확인해 보세요.{/color}{/size}"
             return
 
     # 새로운 파트너와 앞으로의 삶
@@ -236,6 +236,6 @@ label bad_end_01:
     sys "그날 나는 후보 자격을 박탈당했고, 졸업할 때까지 ‘성수고 마이크 자폭남’으로 길이길이 기억되었다."
 
     scene black with fade
-    centered "[[BAD END 01. 전교생 앞 이불킥 엔딩]"
+    centered "[[BAD END 01. 전교생 앞 이불킥 엔딩]\n\n{size=24}{color=#adb5bd}다른 선택지로 진엔딩과 보너스 메뉴를 확인해 보세요.{/color}{/size}"
     return
 

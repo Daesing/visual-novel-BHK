@@ -26,9 +26,9 @@ define sys = Character(None, italic=True)
 define nvl_sys = Character(None, kind=nvl)
 
 # 주요 인물
-define me = Character("병연")
-define ch = Character("천호")
-define sj = Character("차서진")
+define me = Character("병연", color="#ffd43b")
+define ch = Character("천호", color="#74c0fc")
+define sj = Character("차서진", color="#ffa8a8")
 define ok = Character("옥현")
 define yh = Character("용화")
 define st = Character("승태")
@@ -47,7 +47,7 @@ define pe_head = Character("체육부장")             # 체육부장 선배
 define teacher_council = Character("학생회 담당 교사")
 
 # 히든 챕터
-define sister = Character("첫째누나")
+define sister = Character("첫째누나", color="#d0bfff")
 
 
 # 전역 상태 변수

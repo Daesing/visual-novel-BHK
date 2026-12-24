@@ -735,6 +735,6 @@ label bad_end_02:
 
     stop music fadeout 1.0
     scene black with fade
-    centered "[[BAD END 02. PC방 밤샘과 재수 엔딩]"
+    centered "[[BAD END 02. PC방 밤샘과 재수 엔딩]\n\n{size=24}{color=#adb5bd}다른 선택지로 진엔딩과 보너스 메뉴를 확인해 보세요.{/color}{/size}"
     $ renpy.full_restart()
     return

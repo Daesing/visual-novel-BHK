@@ -117,9 +117,9 @@ flowchart TD
 | --- | --- | --- | ---: | --- |
 | `sys` | `None` (나레이션) | `italic=True` | 483 | 시스템·지문·독백 공용 |
 | `nvl_sys` | `None` (NVL) | `kind=nvl` | 3 | 2장 스터디카페 포스트잇 독백 전용 |
-| `me` | `병연` | 기본 화자색 (`#ffd43b`) | 104 | 주인공 (김병연) |
-| `ch` | `천호` | 기본 화자색 (`#ffd43b`) | 16 | 절친 (맹천호), 스탠딩 보유 |
-| `sj` | `차서진` | 기본 화자색 (`#ffd43b`) | 34 | 전 여자친구, 스탠딩 보유 |
+| `me` | `병연` | `#ffd43b` (앰버 골드) | 104 | 주인공 (김병연) |
+| `ch` | `천호` | `#74c0fc` (스카이 블루) | 16 | 절친 (맹천호), 스탠딩 보유 |
+| `sj` | `차서진` | `#ffa8a8` (코랄 로즈) | 34 | 전 여자친구, 스탠딩 보유 |
 | `ok` | `옥현` | 기본 화자색 (`#ffd43b`) | 3 | 3장 학생회 회장 경쟁 후보 |
 | `yh` | `용화` | 기본 화자색 (`#ffd43b`) | 3 | 3장 부회장 경쟁 후보 (절친) |
 | `st` | `승태` | 기본 화자색 (`#ffd43b`) | 5 | 3장·파이널 핵심 조력자 |
@@ -132,7 +132,7 @@ flowchart TD
 | `bad_kid_2` | `교육생 B` | 기본 화자색 (`#ffd43b`) | 1 | 1장 보호관찰소 교육생 |
 | `pe_head` | `체육부장` | 기본 화자색 (`#ffd43b`) | 2 | 2장 학생회 체육부장 선배 |
 | `teacher_council` | `학생회 담당 교사` | 기본 화자색 (`#ffd43b`) | 5 | 3장 학생회 서류 반려/면접 교사 |
-| `sister` | `첫째누나` | 기본 화자색 (`#ffd43b`) | 15 | 히든 챕터(`scene_hidden_chapter.rpy`), 스탠딩 보유 |
+| `sister` | `첫째누나` | `#d0bfff` (라벤더 퍼플) | 15 | 히든 챕터(`scene_hidden_chapter.rpy`), 스탠딩 보유 |
 
 ### 3.2 전역 오디오 콜백 (`game/definition.rpy`, `game/options.rpy`)
 
@@ -274,6 +274,13 @@ flowchart TD
   - `game/audio/boom.ogg`, `game/audio/boom_low.ogg`(MP3 헤더 혼입)를 정식 Ogg Vorbis(`OggS`)로 재인코딩 완료 (오디오 총 36종 전원 정상 `.ogg` 통일)
 - [x] **배경 교체분 7종 `1920x1080 .webp` 일괄 변환·정리:**
   - `game/images/background/` `.jpeg` 7종(`bg bicycle`, `bg courtroom`, `bg dark_house`, `bg lecture_room`, `bg middle_school_classroom`, `bg room_night`, `bg street_night`, `2688x1512`)을 `1920x1080 .webp`로 일괄 변환하고 원본 `.jpeg` 삭제 (배경 총 53종 전원 `1920x1080 .webp` 통일, 누락·미사용 0개)
+- [x] **플레이 동선 및 UX 4종 개선:**
+  - `screens.rpy` `chapter_select`에 단독 재생 안내 문구 및 `PROLOGUE : 강당 단상 위`(`Start("scene_opening")`) 버튼 추가
+  - `screens.rpy` `password_input_modal`에 전역일 힌트(`힌트: 전역일 6자리 (YYMMDD)`) 추가
+  - `script.rpy` `ending_letter` 손편지 감상 구간에 `renpy.notify` 클릭 안내 추가
+  - `scene_final.rpy`(`NORMAL END`, `BAD END 01`) 및 `scene_chapter_02.rpy`(`BAD END 02`)에 진엔딩·보너스 메뉴 유도 안내 문구 추가
+- [x] **주요 인물 4인 화자 이름 색상 구분:**
+  - `definition.rpy`에 다크 차콜 대사창 대비를 맞춘 화자 색상 적용 (`병연` `#ffd43b`, `천호` `#74c0fc`, `차서진` `#ffa8a8`, `첫째누나` `#d0bfff`; 기타 조연은 기본 `#ffd43b` 유지)
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.
