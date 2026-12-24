@@ -49,6 +49,7 @@ label scene_final:
     sys "저 미친놈이 진짜 나왔네, 쟤 그 삭발한 애 아니야? 하는 수군거림."
     sys "나는 준비해 온 A4 용지 대본을 주머니에 쑤셔 넣었다. 그리고 양손으로 연단 끝을 꽉 쥐었다."
 
+    label bad_end_01_choice:
     menu:
         "수백 명의 시선이 단상 위로 꽂히는 일촉즉발의 순간. 어떻게 할까?"
 
@@ -208,6 +209,7 @@ label scene_final:
     me "그때의 지독했던 경험이 내 사람 보는 눈높이도 올려주었으니, 이제는 전혀 후회하지 않는다."
     hide seojin with dissolve
 
+    label normal_end_choice:
     menu:
         "길었던 학창 시절의 이야기가 이제 막을 내리려 한다."
 
@@ -222,8 +224,17 @@ label scene_final:
             sys "소주잔을 흔들며 구구절절 뒤끝을 늘어놓는 내 모습에 내가 창피해진걸까."
             sys "세월이 흘러도, 전교회장을 지내고 어른이 되어도—— 내 안의 찌질한 피카레스크 DNA는 끝내 성숙해지지 못했다."
             scene black with fade
-            centered "[[NORMAL END. 찌질함은 영원하다]\n\n{size=24}{color=#adb5bd}다른 선택지로 진엔딩과 보너스 메뉴를 확인해 보세요.{/color}{/size}"
-            return
+            centered "[[NORMAL END. 찌질함은 영원하다]"
+
+            menu:
+                "다시 선택지로 돌아가시겠습니까?"
+
+                "네, 선택지로 돌아간다.":
+                    scene bg izakaya with fade
+                    jump normal_end_choice
+
+                "아니요, 타이틀로 돌아간다.":
+                    return
 
     # 새로운 파트너와 앞으로의 삶
     sys "그리고 지금 내 옆에는, 내 인생 평생을 함께할 든든한 파트너를 만났다."
@@ -273,6 +284,15 @@ label bad_end_01:
     sys "그날 나는 후보 자격을 박탈당했고, 졸업할 때까지 ‘성수고 마이크 자폭남’으로 길이길이 기억되었다."
 
     scene black with fade
-    centered "[[BAD END 01. 전교생 앞 이불킥 엔딩]\n\n{size=24}{color=#adb5bd}다른 선택지로 진엔딩과 보너스 메뉴를 확인해 보세요.{/color}{/size}"
-    return
+    centered "[[BAD END 01. 전교생 앞 이불킥 엔딩]"
+
+    menu:
+        "다시 선택지로 돌아가시겠습니까?"
+
+        "네, 선택지로 돌아간다.":
+            scene bg auditorium with fade
+            jump bad_end_01_choice
+
+        "아니요, 타이틀로 돌아간다.":
+            return
 

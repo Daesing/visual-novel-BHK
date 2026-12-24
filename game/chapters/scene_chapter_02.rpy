@@ -659,6 +659,7 @@ label scene_chapter_02:
     sys "눈이 뒤집힌 채로 발걸음이 향한 곳은 언제나처럼 그 삭막한 스터디카페였다."
     sys "가방을 던지듯 내려놓고, 핏발 선 눈으로 책상 앞에 주저앉았다."
 
+    label bad_end_02_choice:
     menu:
         "스탠드 불빛 아래 홀로 앉은 독서실 책상. 지금 이 순간, 나는 무엇을 선택할 것인가."
 
@@ -735,6 +736,15 @@ label bad_end_02:
 
     stop music fadeout 1.0
     scene black with fade
-    centered "[[BAD END 02. PC방 밤샘과 재수 엔딩]\n\n{size=24}{color=#adb5bd}다른 선택지로 진엔딩과 보너스 메뉴를 확인해 보세요.{/color}{/size}"
-    $ renpy.full_restart()
-    return
+    centered "[[BAD END 02. PC방 밤샘과 재수 엔딩]"
+
+    menu:
+        "다시 선택지로 돌아가시겠습니까?"
+
+        "네, 선택지로 돌아간다.":
+            scene bg study_cafe_desk_01 with fade
+            jump bad_end_02_choice
+
+        "아니요, 타이틀로 돌아간다.":
+            $ renpy.full_restart()
+            return

@@ -285,6 +285,8 @@ flowchart TD
   - `scene_final.rpy`에 `credits_scroll` Transform 및 `ending_credits_roll` Text 이미지(타이틀·CAST·STAFF·SPECIAL THANKS·전역 축하)를 추가해 진엔딩 직후 14초 스크롤 재생(클릭 스킵 지원) 후 `THE END`·히든 챕터 해금으로 연결
 - [x] **`chapter_select` 버튼 스타일 중복 축소:**
   - `screens.rpy`에 `chapter_select_button` / `chapter_select_button_text` 스타일과 `style_prefix "chapter_select"`를 적용해 7개 버튼의 반복 속성 정리
+- [x] **배드/노멀 엔딩 직후 선택지 즉시 복귀 기능 추가:**
+  - `scene_chapter_02.rpy`(`bad_end_02` → `bad_end_02_choice`) 및 `scene_final.rpy`(`bad_end_01` → `bad_end_01_choice`, `NORMAL END` → `normal_end_choice`)에 `"다시 선택지로 돌아가시겠습니까?"` 선택 메뉴를 추가해 배경 복원 후 직전 선택지부터 재시작 또는 타이틀 복귀 지원
 
 ### 잔여 선택 정리 대상 (미승인 / 추후 에셋 추가 시)
 1. **미제작 에셋 1종:** 캐릭터 스프라이트 `pe_senior` (`scene_chapter_02.rpy:296, 303`) — 에셋 추가 또는 텍스트 연출로 대체 필요.
